@@ -979,7 +979,7 @@ a:hover, .btn-primary:hover{
 :root {
   /* Core palette */
   --c-primary : #3C4246;  /* 深灰 – 主色 */
-  --c-bg      : #B7B3AA;  /* 暖灰 – 底色 */
+  --c-bg      : #F7F4F2;  /* 暖灰 – 底色 */
   --c-accent  : #C99A5B;  /* 铜金 – 强调 */
 
   /* Typography */
@@ -1219,3 +1219,45 @@ body{padding:0 130px;}             /* 120px rail + 10px 缓冲 */
 }
 .mod-title{font-size:1.7rem;margin:0 0 .6rem}
 
+/* Navigation — charcoal and champagne gold */
+body > nav {
+  background: #3C4246;
+  padding: 1.1rem 2rem;
+  flex-wrap: wrap;
+  row-gap: .8rem;
+}
+
+body > nav .nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .8rem 1.25rem;
+}
+
+body > nav .brand a,
+body > nav .nav-links a {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: none;
+  color: #F0C697;
+  text-decoration: none;
+}
+
+body > nav .brand a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+body > nav .nav-links a {
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+body > nav .brand a:is(:hover, :focus-visible),
+body > nav .nav-links a:is(:hover, :focus-visible) {
+  color: #FFE4B5;
+  opacity: 1;
+  filter: none;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
