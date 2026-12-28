@@ -1,223 +1,701 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
 {% block title %}About — Fanmei Wang, PhD{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-  :root{
-    --brand-teal:#004F59;
-    --page-bg:#E6E0D4;        /* 背景底色：更深一点，卡片更突出 */
-    --card-radius:14px;
-    --card-shadow:0 10px 24px rgba(0,0,0,.08);
-    --badge-h:38px;           /* 软件图标高度（卡片内） */
-    --org-h:72px;             /* 机构 LOGO 高度（底部一排，更大） */
-    --gap:14px;               /* 图标间距 */
+
+  /* ====================================================
+     1. 页面整体背景
+  ==================================================== */
+
+  html, body {
+    height: auto;
+    margin: 0;
+    background: #F6F6F6;
   }
 
-  /* 覆盖全站背景（如 main.css 有设置，这里会覆盖） */
-  body{ background:var(--page-bg); }
+  body {
+    padding: 0;
 
-  .container    {max-width:1100px;margin:0 auto;padding:0 1rem;}
-  .profile-card {display:grid;grid-template-columns:260px 1fr;gap:2rem;
-                 background:#fff;border-radius:var(--card-radius);
-                 padding:2.2rem 3rem; box-shadow:var(--card-shadow); margin-top:1.2rem;}
-  @media (max-width: 900px){
-    .profile-card{grid-template-columns:1fr}
-    .profile-photo img{margin:0 auto}
-  }
-  .profile-photo img{width:100%;border-radius:10px;object-fit:cover;
-                     box-shadow:0 4px 12px rgba(0,0,0,.12);}
-  .profile-name {margin:0 0 1rem;font-size:2.6rem;color:var(--brand-teal);}
+    min-height: 100vh;
+    min-height: 100dvh;
 
-  /* 社交链接（已换成 LinkedIn/GitHub/Email/Medium） */
-  .profile-social a{
-    margin-right:1rem; font-size:1.3rem; color:var(--brand-teal);
-    transition:transform .12s ease, opacity .2s ease;
-  }
-  .profile-social a:hover{ opacity:.85; transform:translateY(-1px); }
-  .sr-only{
-    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
-    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* ===== 软件技能：单排水平循环，放在卡片内部 ===== */
-  .soft-wrap{ grid-column:1 / -1; margin-top:18px; }
-  .marquee-strip{
-    position:relative; overflow:hidden; width:100%;
-    background:linear-gradient(180deg,#fff, #fbfdfd);
-    border-radius:12px; padding:.6rem 0;
-    box-shadow:0 4px 12px rgba(0,0,0,.05) inset;
-  }
-  .marquee-run{
-    display:flex; align-items:center; gap:var(--gap);
-    animation: marqueeX 60s linear infinite;
-    filter:grayscale(.25) opacity(.95);
-  }
-  .marquee-strip:hover .marquee-run{ animation-play-state: paused; filter:none; }
-  /* 从左到右循环（反向动画） */
-  .marquee-strip.ltr .marquee-run{ animation-direction: reverse; }
-  @keyframes marqueeX { to{ transform: translateX(-50%); } }
 
-  .soft-badge{
-    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
-    background:#fff; border-radius:12px; padding:8px 10px;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
-    transition:transform .12s ease, filter .2s ease;
-  }
-  .soft-badge:hover{ transform:translateY(-2px) scale(1.03); }
-  .soft-badge img{ height:var(--badge-h); width:auto; object-fit:contain; }
-  .soft-badge .label{ display:none; font-size:.8rem; color:var(--brand-teal); padding:0 .4rem; }
-  .soft-badge.fallback{ padding:0 .6rem; border:1px dashed rgba(0,0,0,.18); background:#f6fbfb; }
-  .soft-badge.fallback .label{ display:inline-block; }
+  /* ====================================================
+     2. 页面主体及页脚位置
+  ==================================================== */
 
-  /* ===== 机构 LOGO：底部一排（更大，不换行；窄屏可横向滑动） ===== */
-  .orgs-wrap{ margin:18px 0 42px 0; }
-  .org-strip{
-    display:flex; align-items:center; gap:18px;
-    flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling: touch;
-    padding:12px 0;
-  }
-  .org-logo{
-    flex:0 0 auto; height:var(--org-h); width:auto; object-fit:contain;
-    background:#fff; border-radius:10px; padding:10px 12px;
-    box-shadow:0 2px 8px rgba(0,0,0,.10);
+  body > #content {
+    flex: 1 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding-block: clamp(1.5rem, 4vh, 3rem);
   }
 
-  /* 减少动态：尊重用户偏好 */
-  @media (prefers-reduced-motion: reduce){
-    .marquee-run{ animation:none; }
+  body > .site-footer {
+    margin-top: 0 !important;
+    flex-shrink: 0;
+    padding-inline: 0;
   }
 
-  /* 小屏适配 */
-  @media (max-width: 640px){
-    :root{ --badge-h: 32px; --org-h: 56px; --gap: 12px; }
+  .fm-about,
+  body > .site-footer > .container {
+
+    width: min(92%, 104rem);
+    max-width: none;
+
+    margin: 0 auto;
+
+    box-sizing: border-box;
   }
+
+
+  /* ====================================================
+     3. About 页面整体字体
+  ==================================================== */
+
+  .fm-about {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #363E43;
+  }
+
+  .fm-about * {
+    box-sizing: border-box;
+  }
+
+
+  /* ====================================================
+     4. 个人简介的纯白色背景
+  ==================================================== */
+
+  .fm-sheet {
+
+    padding: clamp(1.4rem, 4vw, 3.25rem);
+    padding-bottom: 1.7rem;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E5E7E9;
+    border-radius: 16px;
+
+    box-shadow:
+      0 4px 18px rgba(0, 0, 0, .045);
+  }
+
+
+  /* ====================================================
+     5. 左侧头像及右侧简介布局
+  ==================================================== */
+
+  .fm-intro {
+
+    display: grid;
+
+    grid-template-columns:
+      clamp(16.5rem, 20vw, 22rem)
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: clamp(2.5rem, 4vw, 4.5rem);
+  }
+
+
+  /* ====================================================
+     6. 个人头像
+  ==================================================== */
+
+  .fm-portrait {
+
+    display: block;
+
+    width: min(18rem, 100%);
+    aspect-ratio: 1;
+
+    object-fit: cover;
+
+    margin: 0 auto;
+
+    border: 5px solid #FFFFFF;
+    border-radius: 50%;
+
+    box-shadow:
+      0 0 0 1px #C59A42,
+      0 8px 22px rgba(41, 47, 51, .12);
+  }
+
+
+  /* ====================================================
+     7. 头像下方的联系方式
+  ==================================================== */
+
+  .fm-contact {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    margin-top: 1.25rem;
+  }
+
+  .fm-contact a {
+
+    padding: 0 .7rem;
+
+    color: #3C4246;
+    background: none;
+
+    font-size: 1.1rem;
+    line-height: 1.4;
+
+    text-decoration: none;
+  }
+
+  .fm-contact a + a {
+    border-left: 1px solid #D4B881;
+  }
+
+  .fm-contact a:hover,
+  .fm-contact a:focus-visible {
+
+    color: #805A12;
+
+    text-decoration: underline;
+    text-underline-offset: .22em;
+
+    opacity: 1;
+    filter: none;
+  }
+
+
+  /* ====================================================
+     8. 姓名标题
+  ==================================================== */
+
+  .fm-bio h1 {
+
+    margin: 0 0 1.3rem;
+
+    font-family: inherit;
+
+    font-size: clamp(2.3rem, 3vw, 3.2rem);
+    font-weight: 700;
+
+    line-height: 1.15;
+    letter-spacing: -.025em;
+
+    color: #292F33;
+  }
+
+
+  /* ====================================================
+     9. 个人简介正文
+  ==================================================== */
+
+  .fm-bio p {
+
+    margin: 0;
+
+    font-family: inherit;
+
+    font-size: clamp(1.25rem, 1.25vw, 1.5rem);
+
+    line-height: 1.65;
+
+    color: #363E43;
+  }
+
+  .fm-bio p + p {
+    margin-top: 1rem;
+  }
+
+  .fm-bio strong {
+    color: #292F33;
+  }
+
+
+  /* ====================================================
+     10. 软件图标展示区域
+  ==================================================== */
+
+  .fm-tools {
+
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+
+    border-top: 1px solid #E7DCC7;
+
+    overflow-x: auto;
+  }
+
+  .fm-track,
+  .fm-set {
+
+    display: flex;
+    align-items: center;
+
+    width: max-content;
+  }
+
+  .fm-set {
+
+    flex: none;
+
+    gap: 2.25rem;
+    padding-right: 2.25rem;
+  }
+
+  .fm-set img {
+
+    width: auto;
+    height: 2.5rem;
+
+    max-width: 8.5rem;
+
+    object-fit: contain;
+  }
+
+  .fm-set[aria-hidden] {
+    display: none;
+  }
+
+
+  /* ====================================================
+     11. 软件图标自动滚动
+     鼠标悬停时暂停
+  ==================================================== */
+
+  @media screen and (min-width: 58rem)
+  and (prefers-reduced-motion: no-preference) {
+
+    .fm-tools:not(:focus-within) {
+      overflow: hidden;
+    }
+
+    .fm-tools:not(:focus-within)
+    .fm-set[aria-hidden] {
+      display: flex;
+    }
+
+    .fm-tools:not(:focus-within)
+    .fm-track {
+
+      animation: fm-roll 65s linear infinite;
+    }
+
+    .fm-tools:not(:focus-within):hover
+    .fm-track {
+
+      animation-play-state: paused;
+    }
+
+  }
+
+  @keyframes fm-roll {
+
+    from {
+      transform: translateX(-50%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+
+  }
+
+
+  /* ====================================================
+     12. 学校、研究机构及专业组织 Logo
+  ==================================================== */
+
+  .fm-logos {
+
+    display: grid;
+
+    grid-template-columns:
+      2.8fr
+      1fr
+      1.7fr
+      1.7fr
+      2fr
+      2fr
+      1.8fr;
+
+    align-items: center;
+
+    gap: clamp(1rem, 2vw, 2rem);
+
+    margin: 2.5rem 1rem 0;
+  }
+
+  .fm-logos img {
+
+    width: 100%;
+    min-width: 0;
+
+    height: 4.8rem;
+
+    object-fit: contain;
+
+    mix-blend-mode: multiply;
+  }
+
+
+  /* ====================================================
+     13. 较窄屏幕导航栏适配
+  ==================================================== */
+
+  @media (max-width: 75rem) {
+
+    body > nav,
+    body > nav .nav-links {
+
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+
+      gap: .6rem 1rem;
+    }
+
+  }
+
+
+  /* ====================================================
+     14. 平板电脑及手机端适配
+  ==================================================== */
+
+  @media (max-width: 58rem) {
+
+    .fm-about {
+      width: 94%;
+    }
+
+    .fm-intro {
+
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 1.5rem;
+    }
+
+    .fm-portrait {
+      width: min(12rem, 100%);
+    }
+
+    .fm-contact a {
+
+      font-size: 1rem;
+
+      padding: 0 .5rem;
+    }
+
+    .fm-bio h1 {
+
+      font-size: 2rem;
+
+      text-align: center;
+    }
+
+    .fm-bio p {
+      font-size: 1.125rem;
+    }
+
+    .fm-set img {
+      height: 2rem;
+    }
+
+    .fm-logos {
+
+      display: flex;
+      overflow-x: auto;
+
+      margin: 1.5rem .5rem 0;
+
+      gap: 1.5rem;
+    }
+
+    .fm-logos img {
+
+      flex: none;
+
+      width: auto;
+      height: 3.5rem;
+    }
+
+    body > .site-footer > .container {
+      flex-wrap: wrap;
+    }
+
+  }
+
 </style>
 {% endblock %}
 
+
 {% block content %}
 
-{# 软件图标文件名：按你目录的最终命名 #}
-{% set SOFTWARE = [
-  {'label':'HTML5','file':'html5.png'},
-  {'label':'CSS3','file':'css3.png'},
-  {'label':'Jinja2','file':'jinja2.png'},
-  {'label':'Flask','file':'flask.png'},
-  {'label':'Git','file':'git.png'},
-  {'label':'GitHub','file':'github.png'},
-  {'label':'Python','file':'python.png'},
-  {'label':'Jupyter','file':'jupyter.png'},
-  {'label':'NumPy','file':'numpy.png'},
-  {'label':'Pandas','file':'pandas.png'},
-  {'label':'scikit‑learn','file':'sklearn.png'},
-  {'label':'SQL','file':'sql.png'},
-  {'label':'Spyder','file':'spyder.jpeg'},
-  {'label':'PyTorch','file':'pytorch.png'},
-  {'label':'TensorFlow','file':'tensorflow.png'},
-  {'label':'Hugging Face','file':'huggingface.png'},
-  {'label':'OpenAI','file':'openai.png'},
-  {'label':'Power BI','file':'powerbi.png'},
-  {'label':'SPSS','file':'spss.png'},
-  {'label':'SAS','file':'sas.png'},
-  {'label':'NVivo','file':'nvivo.png'},
+
+{# ========================================================
+   软件图标
+   保留原来全部21个软件图标
+   图片位置 static/img/badges/
+======================================================== #}
+
+{% set tools = [
+
+  ("HTML5",        "html5.png"),
+  ("CSS3",         "css3.png"),
+  ("Jinja2",       "jinjia2.png"),
+  ("Flask",        "flask.png"),
+  ("Git",          "git.png"),
+  ("GitHub",       "github.png"),
+  ("Python",       "python.png"),
+  ("Jupyter",      "jupyter.png"),
+  ("NumPy",        "numpy.png"),
+  ("Pandas",       "pandas.png"),
+  ("scikit-learn", "sklearn.png"),
+  ("SQL",          "sql.png"),
+  ("Spyder",       "spyder.jpeg"),
+  ("PyTorch",      "pytorch.png"),
+  ("TensorFlow",   "tensorflow.png"),
+  ("Hugging Face", "huggingface.png"),
+  ("OpenAI",       "openai.png"),
+  ("Power BI",     "powerbi.png"),
+  ("SPSS",         "spss.png"),
+  ("SAS",          "sas.png"),
+  ("NVivo",        "nvivo.png")
+
 ] %}
 
-{# 底部组织 LOGO 文件名（与 /static/img/logos 下文件一致；大小写敏感） #}
-{% set LOGOS = [
-  'pku.png','ustb.png','georgian.png','laurentian.png','fairbank.png','hrpa.jpeg','psdata.png'
+
+{# ========================================================
+   学校、研究机构和专业组织 Logo
+   图片位置 static/img/logos/
+======================================================== #}
+
+{% set logos = [
+
+  (
+    "Peking University",
+    "pku.png"
+  ),
+
+  (
+    "University of Science and Technology Beijing",
+    "ustb.png"
+  ),
+
+  (
+    "Georgian College",
+    "georgian.png"
+  ),
+
+  (
+    "Laurentian University",
+    "laurentian.png"
+  ),
+
+  (
+    "Fairbank Center for Chinese Studies, Harvard University",
+    "fairbank.png"
+  ),
+
+  (
+    "Human Resources Professionals Association",
+    "hrpa.jpeg"
+  ),
+
+  (
+    "Public Service Data Challenge",
+    "psdata.png"
+  )
+
 ] %}
 
-<main class="container">
 
-  <!-- ===== 卡片：头像 + 简介 + 社交链接 + 软件技能（同一白底框内） ===== -->
-  <section class="profile-card">
-    <div class="profile-photo">
-      <img src="{{ url_for('static', filename='img/about/profile1.png') }}"
-           alt="Fanmei Wang">
-    </div>
+<div class="fm-about">
 
-    <div class="profile-text">
-      <h1 class="profile-name">Fanmei&nbsp;Wang, PhD</h1>
 
-      <p>Engaging and creative Data & AI practitioner, and a Certified Human Resources Professional (CHRP), currently working for the Government of Canada.
-	  
-	  <p>Prior to this role, I accumulated over 15&nbsp;years of experience teaching and conducting research in Human Resources Management (HRM) at universities and world-renowned research institutions. In addition to my subject-matter expertise, I have taught both quantitative and qualitative methods at the graduate level. My research focuses on diversity and cultural sensitivity; ethnic and racial minority experiences in HRM fields; and related policies.</p>
+  <!-- ====================================================
+       个人简介白色背景开始
+  ===================================================== -->
 
-      <p>Over the past two years, I have expanded from analytics into data and AI architecture and full-stack delivery, building an end-to-end Python data pipeline with YAML-driven configuration, a contract-first approach for column standards and transformations, and a transformation engine with an EXPR-based DSL (registry + parser) for reusable, maintainable logic. I also build and ship full-stack web applications and Python APIs (FastAPI/Flask), including a bilingual language training platform for the 2025 Public Service Data and AI Challenge.<p>
-	  
-      <p>In parallel to delivery, I keep a steady build‑and‑learn stream—rule‑based and LLM‑powered MVPs/PoCs, NLP/ML experiments on structured and text data, and cloud Data & AI patterns exercised under real constraints (privacy, governance, cost, and performance). I document evaluation, trade‑offs, and explainability so prototypes can graduate into reliable tools.That is what I mean by research‑grade data, production‑grade AI; HRM is my home field, but the rigor travels.</p>
+  <section
+    class="fm-sheet"
+    aria-labelledby="fm-name"
+  >
 
-      <!-- 社交链接（LinkedIn / GitHub / Email / Medium） -->
-      <div class="profile-social">
-        <a href="https://www.linkedin.com/in/fanmeiwang/"
-           target="_blank" rel="noopener" aria-label="LinkedIn">
-          <i class="fab fa-linkedin-in"></i><span class="sr-only">LinkedIn</span>
-        </a>
-        <a href="https://github.com/FanmeiWang"
-           target="_blank" rel="noopener" aria-label="GitHub">
-          <i class="fab fa-github"></i><span class="sr-only">GitHub</span>
-        </a>
-        <a href="mailto:emilyfmwang@gmail.com" aria-label="Email">
-          <i class="fa-solid fa-envelope"></i><span class="sr-only">Email</span>
-        </a>
-        <a href="https://medium.com/@emilyfmwang"
-           target="_blank" rel="noopener" aria-label="Medium">
-          <i class="fab fa-medium"></i><span class="sr-only">Medium</span>
-        </a>
-      </div>
-    </div>
 
-    <!-- 软件技能：卡片内部的一排循环 -->
-    <div class="soft-wrap">
-      <div class="marquee-strip ltr">
-        <div class="marquee-run">
-          {% for s in SOFTWARE %}
-            <span class="soft-badge" title="{{ s.label }}">
-              <img
-                src="{{ url_for('static', filename='img/badges/' ~ s.file) }}"
-                alt="{{ s.label }}"
-                onerror="this.parentElement.classList.add('fallback');
-                         this.parentElement.querySelector('.label').style.display='inline-block';
-                         this.remove();">
-              <span class="label">{{ s.label }}</span>
-            </span>
-          {% endfor %}
-          {% for s in SOFTWARE %}
-            <span class="soft-badge" title="{{ s.label }}">
-              <img
-                src="{{ url_for('static', filename='img/badges/' ~ s.file) }}"
-                alt="{{ s.label }}"
-                onerror="this.parentElement.classList.add('fallback');
-                         this.parentElement.querySelector('.label').style.display='inline-block';
-                         this.remove();">
-              <span class="label">{{ s.label }}</span>
-            </span>
-          {% endfor %}
+    <div class="fm-intro">
+
+
+      <!-- ================================================
+           左侧个人头像和联系方式
+      ================================================= -->
+
+      <div>
+
+        <img
+          class="fm-portrait"
+          src="{{ url_for('static', filename='img/about/profile1.png') }}"
+          alt="Fanmei Wang"
+        >
+
+
+        <div
+          class="fm-contact"
+          role="group"
+          aria-label="Contact and profiles"
+        >
+
+          <a
+            href="https://www.linkedin.com/in/fanmeiwang/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+
+          <a
+            href="https://github.com/FanmeiWang"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+
+          <a href="mailto:emilyfmwang@gmail.com">
+            Email
+          </a>
+
         </div>
+
       </div>
+
+
+      <!-- ================================================
+           右侧个人简介
+      ================================================= -->
+
+      <div class="fm-bio">
+
+        <h1 id="fm-name">
+          Fanmei Wang, PhD
+        </h1>
+
+
+        <p>
+          I am a <strong>social scientist and data specialist</strong>
+          working in Canada’s federal public service, with a focus on
+          data governance, applied AI, and public sector research.
+        </p>
+
+
+        <p>
+          With a PhD in Sociology from Peking University and over
+          15 years of research and teaching experience, I bring
+          expertise in quantitative and qualitative methodologies
+          to my professional practice. My work spans data quality,
+          data integration, automation, and the responsible
+          application of artificial intelligence.
+        </p>
+
+
+        <p>
+          My current research explores how data systems and AI shape
+          public decision-making, how communities influence the use
+          of their data, and how social science methodologies can
+          inform the development and evaluation of emerging
+          technologies.
+        </p>
+
+      </div>
+
+
     </div>
+
+
+    <!-- ==================================================
+         软件图标自动滚动区域
+    =================================================== -->
+
+    <div
+      class="fm-tools"
+      tabindex="0"
+      role="group"
+      aria-label="Software and tools"
+    >
+
+      <div class="fm-track">
+
+        {% for copy in range(2) %}
+
+          <div
+            class="fm-set"
+            {% if copy %}aria-hidden="true"{% endif %}
+          >
+
+            {% for name, file in tools %}
+
+              <img
+                src="{{ url_for('static', filename='img/badges/' ~ file) }}"
+                alt="{{ name }}"
+                title="{{ name }}"
+                onerror="this.replaceWith(this.alt)"
+              >
+
+            {% endfor %}
+
+          </div>
+
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+
   </section>
 
-  <!-- 底部：组织/院校 LOGO（白框外，一排更大） -->
-  <section class="orgs-wrap" aria-label="Affiliations & organizations">
-    <div class="org-strip">
-      {% for f in LOGOS %}
-        <img class="org-logo"
-             src="{{ url_for('static', filename='img/logos/' ~ f) }}"
-             alt="">
-      {% endfor %}
-    </div>
-  </section>
 
-</main>
+  <!-- ====================================================
+       个人简介白色背景结束
+  ===================================================== -->
+
+
+  <!-- ====================================================
+       学校、研究机构及专业组织 Logo
+  ===================================================== -->
+
+  <div
+    class="fm-logos"
+    role="group"
+    aria-label="Institutions and organizations"
+  >
+
+    {% for name, file in logos %}
+
+      <img
+        src="{{ url_for('static', filename='img/logos/' ~ file) }}"
+        alt="{{ name }}"
+        title="{{ name }}"
+        onerror="this.replaceWith(this.alt)"
+      >
+
+    {% endfor %}
+
+  </div>
+
+
+</div>
+
 {% endblock %}
-
-
-
-
-
-
-
-

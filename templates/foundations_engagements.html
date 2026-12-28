@@ -1,178 +1,2667 @@
 {% extends "base.html" %}
-{% block title %}Foundations & Engagements — Fanmei Wang{% endblock %}
 
-{% block extra_css %}
-<style>
-  :root{
-    --teal:#004F59;               /* 深绿色（与 Public‑Service 页一致） */
-    --ink:#163b40;                /* 正文深灰绿 */
-    --paper:#efe8db;              /* 浅米色卡片底 */
-    --shadow:0 10px 24px rgba(0,0,0,.08);
-  }
-  body{ background:#d9d3c7; }     /* 与站内其它项目页一致的淡米灰底 */
-
-  .wrap{ max-width:1160px; margin:0 auto; padding:18px 16px 68px; }
-
-  /* 标题与引导 */
-  .page-title{
-    margin:24px 0 6px;
-    text-align:center;
-    color:var(--teal);
-    font-size:2.25rem;
-    letter-spacing:.2px;
-  }
-  .lead, .scope{
-    margin:0 auto;
-    max-width:980px;
-    text-align:center;
-    font-weight:700;              /* 加粗 */
-    line-height:1.55;
-    color:#0f3a42;                /* 深灰绿色（可读性更好） */
-  }
-  .lead{ font-size:1.06rem; margin-top:.25rem; }
-  .scope{ font-size:1.02rem; margin:6px auto 18px; }
-
-  /* 两栏布局 */
-  .cols{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:16px;
-  }
-  @media (max-width: 980px){ .cols{ grid-template-columns:1fr; } }
-
-  /* 卡片（浅米色） */
-  .panel{
-    background:var(--paper);
-    border-radius:14px;
-    box-shadow:var(--shadow);
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    min-height:300px;
-  }
-  .panel h2{
-    margin:0;
-    padding:14px 14px;            /* 缩小左右留白 */
-    font-size:1.35rem;
-    color:var(--teal);
-    border-bottom:1px solid rgba(0,0,0,.06);
-  }
-  .panel .body{
-    padding:10px 14px;            /* 缩小左右留白 */
-    max-height:60vh;              /* 可滚动高度 */
-    overflow:auto;                /* 出滚动条 */
-  }
-  /* 轻度美化滚动条（支持的浏览器） */
-  .panel .body::-webkit-scrollbar{ width:10px; }
-  .panel .body::-webkit-scrollbar-thumb{ background:#cdbf9f; border-radius:8px; }
-  .panel .body::-webkit-scrollbar-track{ background:transparent; }
-
-  /* 分组标题与列表 */
-  .group{ margin:8px 0 16px; }
-  .group h3{
-    margin:8px 0 8px;
-    font-size:1.02rem;
-    color:#0e4d55;
-  }
-  .list{
-    margin:0; padding-left:18px;
-    color:var(--ink);
-    font-size:.98rem;
-    line-height:1.55;
-  }
-  .list li{ margin:0 0 .55rem; }
-
-  /* 底部 “Why this still matters” */
-  .why{
-    max-width:980px;
-    margin:18px auto 0;
-    background:#fff;
-    border-radius:12px;
-    box-shadow:0 6px 18px rgba(0,0,0,.06);
-    padding:14px 16px;
-  }
-  .why h3{ margin:0 0 6px; color:var(--teal); font-size:1.1rem; }
-  .why p{ margin:0; color:var(--ink); }
-</style>
+{% block title %}
+Research &amp; Advisory Projects — Fanmei Wang, PhD
 {% endblock %}
 
+
+{% block extra_css %}
+
+<style>
+
+/* ==================================================
+   01. PAGE LAYOUT AND TYPOGRAPHY
+   ================================================== */
+
+html, body {
+  height: auto;
+  margin: 0;
+  background: #F5E9D3;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > #content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  flex: 1 0 auto;
+
+  padding: 1.8rem 0;
+  box-sizing: border-box;
+}
+
+body > .site-footer {
+  margin-top: 0 !important;
+  padding-inline: 0;
+}
+
+.ra-page,
+body > .site-footer > .container {
+  width: min(90%, 130rem);
+  max-width: none;
+
+  margin: 0 auto;
+
+  box-sizing: border-box;
+}
+
+.ra-page {
+
+  --ink: #292F33;
+  --gold: #825A13;
+  --line: #E5D8BE;
+
+  --gap: clamp(1rem, 1.2vw, 1.4rem);
+  --pad: clamp(1.2rem, 1.8vw, 2rem);
+
+  color: #41494F;
+
+  font: 400 clamp(1.075rem, 1.1vw, 1.25rem)/1.45
+        "Trebuchet MS", Arial, sans-serif;
+
+  overflow-wrap: anywhere;
+}
+
+.ra-page *,
+.ra-page *::before,
+.ra-page *::after {
+  box-sizing: border-box;
+}
+
+.ra-page [hidden] {
+  display: none !important;
+}
+
+.ra-page :is(h1, h2, h3, p, ul) {
+  margin: 0;
+  max-width: none;
+}
+
+.ra-page :is(h1, h2, h3, strong) {
+  color: var(--ink);
+}
+
+.ra-page :where(button) {
+  font: inherit;
+  color: inherit;
+
+  background: none;
+  border: 0;
+  padding: 0;
+
+  cursor: pointer;
+}
+
+.ra-page a {
+  background: none;
+
+  color: var(--gold);
+  font-weight: 700;
+
+  text-decoration: none;
+
+  opacity: 1;
+  filter: none;
+}
+
+.ra-page a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.ra-page :focus-visible {
+  outline: 3px solid #986916;
+  outline-offset: 3px;
+}
+
+
+/* ===== Page heading ===== */
+
+.ra-head {
+  display: flex;
+  align-items: center;
+
+  gap: 1.2rem;
+}
+
+.ra-head h1 {
+  font-size: clamp(
+    1.875rem,
+    2.4vw,
+    2.5rem
+  );
+
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.ra-rule {
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #B5862C,
+    #D8BE90
+  );
+}
+
+
+/* ==================================================
+   02. CURRENT RESEARCH
+   ================================================== */
+
+.ra-spot {
+
+  --art: clamp(16rem, 21vw, 24rem);
+
+  position: relative;
+
+  overflow: hidden;
+
+  margin-top: var(--gap);
+
+  padding:
+    1.5rem
+    calc(var(--art) + 3rem)
+    1.5rem
+    var(--pad);
+
+  color: #E9E7E2;
+
+  border: 1px solid #C9A359;
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 87% 48%,
+      #61513966,
+      transparent 32%
+    ),
+    linear-gradient(
+      115deg,
+      #292F34,
+      #373D42 65%,
+      #242A2F
+    );
+
+  box-shadow: 0 8px 24px #44310E24;
+}
+
+
+/* ===== Moving gold border ===== */
+
+.rs-rim {
+
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+
+  stroke: #FFE39F;
+  stroke-width: 5;
+
+  stroke-dasharray: 5 45;
+  stroke-linecap: round;
+
+  filter: drop-shadow(
+    0 0 5px #FFBE45
+  );
+
+  pointer-events: none;
+}
+
+
+/* ===== Current Research title ===== */
+
+.rs-head {
+  display: flex;
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: .6rem;
+}
+
+.ra-spot .rs-head h2 {
+
+  font-size: clamp(
+    1.55rem,
+    1.9vw,
+    2rem
+  );
+
+  color: #F5D296;
+
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+
+/* ===== Pause and resume button ===== */
+
+.ra-spot .rs-pause {
+
+  display: none;
+
+  color: #F5D296;
+
+  font-size: .92rem;
+
+  padding: .3rem .65rem;
+
+  border: 1px solid #C9A35988;
+  border-radius: 6px;
+}
+
+.rs-pause:hover {
+  background: #FFFFFF12;
+}
+
+.ra-spot :focus-visible {
+  outline-color: #FFE2A3;
+}
+
+
+/* ===== Current research introduction ===== */
+
+.ra-spot .rs-intro {
+  margin: .55rem 0 .85rem;
+
+  line-height: 1.45;
+}
+
+
+/* ==================================================
+   03. THREE RESEARCH DIRECTIONS
+   ================================================== */
+
+.ra-tabs {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  position: relative;
+
+  border-bottom: 1px solid #FFFFFF30;
+}
+
+.ra-tabs button {
+
+  min-height: 4.2rem;
+
+  padding: .85rem .45rem;
+
+  color: #EEEDE9;
+
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ra-tabs button:is(
+  :hover,
+  [aria-selected="true"]
+) {
+  color: #FFE09A;
+  background: #FFDA8810;
+}
+
+
+/* ===== Sliding gold indicator ===== */
+
+.ra-tabs::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -1px;
+
+  width: calc(100% / 3);
+  height: 3px;
+
+  border-radius: 4px;
+
+  pointer-events: none;
+
+  transform: translateX(
+    calc(var(--i, 0) * 100%)
+  );
+
+  background: linear-gradient(
+    90deg,
+    #C68D35,
+    #FFF1AE,
+    #E5B458
+  );
+
+  box-shadow: 0 0 9px #E6AF4466;
+}
+
+
+/* ===== Research questions ===== */
+
+.ra-topic {
+  padding-top: 1rem;
+}
+
+.ra-spot .ra-topic h3 {
+
+  color: #FFFFFF;
+
+  line-height: 1.35;
+
+  font-size: clamp(
+    1.2rem,
+    1.4vw,
+    1.55rem
+  );
+
+}
+
+.ra-spot .ra-topic p {
+
+  margin-top: .35rem;
+
+  color: #E2E4E6;
+}
+
+
+/* ==================================================
+   04. GOLD ANIMATED ILLUSTRATIONS
+   ================================================== */
+
+.rs-art {
+
+  position: absolute;
+
+  right: 1.35rem;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: var(--art);
+  height: auto;
+
+  fill: none;
+
+  stroke: #EDC783;
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  pointer-events: none;
+}
+
+
+/* ===== Rotating outer orbit ===== */
+
+.rs-orbit {
+
+  stroke: #F9CD75;
+
+  stroke-dasharray: 7 43;
+}
+
+
+/* ===== Moving data lights ===== */
+
+.rs-light {
+
+  stroke: #FFF9CE;
+  stroke-width: 6;
+
+  stroke-dasharray: .1 99.9;
+
+  filter: drop-shadow(
+    0 0 4px #FFBC36
+  );
+
+}
+
+
+/* ==================================================
+   05. RESEARCH FOUNDATIONS AND ADVISORY EXPERIENCE
+   ================================================== */
+
+.ra-foundations {
+
+  margin-top: 1.5rem;
+
+}
+
+.ra-foundations h2 {
+
+  font-size: clamp(
+    1.2rem,
+    1.35vw,
+    1.45rem
+  );
+
+}
+
+.ra-foundations .ra-bridge {
+
+  margin: .4rem 0 .9rem;
+
+}
+
+
+/* ===== Four photo cards ===== */
+
+.ra-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: var(--gap);
+}
+
+.ra-card {
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: stretch;
+
+  min-width: 0;
+
+  text-align: left;
+
+  overflow: hidden;
+
+  background: #FFFFFF;
+
+  border: 1px solid #E7DDCA;
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 18px rgba(69, 51, 22, .06);
+}
+
+.ra-card:is(:hover, :focus-visible) {
+
+  border-color: #CB9E4B;
+
+  box-shadow:
+    0 10px 24px #815A1B24;
+}
+
+
+/* ===== Card photographs ===== */
+
+.ra-cover {
+
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 1.85 / 1;
+
+  overflow: hidden;
+
+  background: #F3E8D2;
+}
+
+.ra-cover img {
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.ra-card:nth-child(2) img {
+  object-position: 50% 65%;
+}
+
+.ra-card:nth-child(4) img {
+  object-position: 50% 30%;
+}
+
+
+/* ===== Card headings ===== */
+
+.ra-name {
+
+  flex: 1;
+
+  padding: 1.05rem 1.2rem .75rem;
+
+  font-size: clamp(
+    1.22rem,
+    1.4vw,
+    1.58rem
+  );
+
+  line-height: 1.22;
+
+  font-weight: 700;
+
+  color: var(--ink);
+}
+
+
+/* ===== Project number and Explore ===== */
+
+.ra-meta {
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: .6rem;
+
+  margin: 0 1.2rem;
+  padding: .8rem 0 1rem;
+
+  border-top: 1px solid var(--line);
+
+  font-size: 1.02rem;
+}
+
+.ra-meta b {
+  color: var(--gold);
+}
+
+
+/* ===== Publications and Presentations links ===== */
+
+.ra-links {
+
+  display: flex;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: .6rem 2rem;
+
+  margin: 1.3rem 0 .4rem;
+}
+
+
+/* ==================================================
+   06. PROJECT POP-UP WINDOW
+   ================================================== */
+
+html:has(#ra-dialog[open]) {
+
+  overflow: hidden;
+
+}
+
+#ra-dialog {
+
+  width: min(92vw, 64rem);
+
+  max-width: none;
+
+  max-height: 88vh;
+  max-height: 88dvh;
+
+  padding: 0;
+  margin: auto;
+
+  border: 0;
+  border-radius: 18px;
+
+  color: #41494F;
+
+  background: #FFFFFF;
+
+  font: inherit;
+
+  box-shadow: 0 24px 90px #15110A42;
+
+  overflow: hidden;
+}
+
+#ra-dialog[open] {
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+#ra-dialog::backdrop {
+
+  background: rgba(27, 31, 34, .58);
+
+}
+
+
+/* ===== Modal heading and navigation ===== */
+
+.ra-bar,
+.ra-nav {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  flex-shrink: 0;
+
+  padding: 1rem var(--pad);
+}
+
+.ra-bar {
+
+  border-bottom: 1px solid var(--line);
+
+}
+
+.ra-bar h2 {
+
+  font-size: clamp(
+    1.3rem,
+    2vw,
+    1.75rem
+  );
+
+  line-height: 1.2;
+}
+
+
+/* ===== Close button ===== */
+
+.ra-close {
+
+  flex: 0 0 2.6rem;
+
+  height: 2.6rem;
+
+  font-size: 2rem;
+
+  line-height: 1;
+
+  border-radius: 50%;
+}
+
+.ra-close:hover {
+
+  background: #F8EEDC;
+
+}
+
+
+/* ===== Scrollable project content ===== */
+
+.ra-scroll {
+
+  min-height: 0;
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  padding: 1.2rem var(--pad);
+}
+
+.ra-group > p {
+
+  border-left: 3px solid #CB9E4B;
+
+  padding-left: 1rem;
+
+  margin-bottom: 1rem;
+}
+
+.ra-group .ra-related {
+
+  margin: 1rem 0 0;
+
+  font-size: 1.03rem;
+}
+
+.ra-group ul {
+
+  list-style: none;
+
+  padding: 0;
+}
+
+.ra-group li {
+
+  display: grid;
+
+  grid-template-columns:
+    8rem minmax(0, 1fr);
+
+  gap: 1rem;
+
+  padding: .95rem 0;
+
+  border-top: 1px solid #EEE6D7;
+}
+
+.ra-group li:last-child {
+
+  padding-bottom: 0;
+
+}
+
+.ra-year {
+
+  color: var(--gold);
+
+  font-weight: 700;
+}
+
+.ra-record p {
+
+  margin-top: .22rem;
+
+  font-size: 1.03rem;
+}
+
+.ra-record p:last-child {
+
+  color: #6A5837;
+
+}
+
+
+/* ===== Previous and Next buttons ===== */
+
+.ra-nav {
+
+  border-top: 1px solid var(--line);
+
+}
+
+.ra-nav button {
+
+  color: var(--gold);
+
+  font-weight: 700;
+
+  padding: .35rem 0;
+}
+
+.ra-nav button:hover {
+
+  text-decoration: underline;
+
+}
+
+.ra-nav span {
+
+  white-space: nowrap;
+
+}
+
+
+/* ==================================================
+   07. ANIMATION EFFECTS
+   ================================================== */
+
+
+/* ===== Gold travelling lights ===== */
+
+@keyframes rs-travel {
+
+  to {
+    stroke-dashoffset: -100;
+  }
+
+}
+
+
+/* ===== Moving magnifying glass ===== */
+
+@keyframes rs-read {
+
+  0%, 100% {
+
+    transform: translate(-22px, -14px);
+
+  }
+
+  50% {
+
+    transform: translate(20px, 18px);
+
+  }
+
+}
+
+
+/* ===== Fade-in effect ===== */
+
+@keyframes ra-in {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(6px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+
+/* ===== Continuous animations ===== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+
+  .ra-spot .rs-pause {
+
+    display: block;
+
+  }
+
+
+  .rs-rim rect {
+
+    animation:
+      rs-travel 18s linear infinite;
+
+  }
+
+
+  .rs-orbit {
+
+    animation:
+      rs-travel 14s linear infinite;
+
+  }
+
+
+  .rs-light {
+
+    animation:
+      rs-travel 2.8s linear infinite;
+
+  }
+
+
+  .rs-lens {
+
+    animation:
+      rs-read 5s ease-in-out infinite;
+
+  }
+
+
+  .ra-spot:not(.rs-paused) .rs-copy {
+
+    animation:
+      ra-in .35s ease-out;
+
+  }
+
+
+  /* Pause motion */
+
+  .rs-paused :is(
+    .rs-rim rect,
+    .rs-orbit,
+    .rs-light,
+    .rs-lens
+  ) {
+
+    animation-play-state: paused;
+
+  }
+
+
+  /* Research tab transitions */
+
+  .ra-tabs button {
+
+    transition:
+      background .3s,
+      color .3s;
+
+  }
+
+  .ra-tabs::after {
+
+    transition: transform .3s ease;
+
+  }
+
+
+  /* Photo card transitions */
+
+  .ra-card {
+
+    transition:
+      transform .25s,
+      box-shadow .25s,
+      border-color .25s;
+
+  }
+
+  .ra-card img {
+
+    transition: transform .55s ease;
+
+  }
+
+  .ra-card:is(:hover, :focus-visible) {
+
+    transform: translateY(-4px);
+
+  }
+
+  .ra-card:is(:hover, :focus-visible) img {
+
+    transform: scale(1.05);
+
+  }
+
+
+  /* Modal transitions */
+
+  #ra-dialog[open],
+  .ra-group:not([hidden]) {
+
+    animation: ra-in .24s ease-out;
+
+  }
+
+}
+
+
+/* ==================================================
+   08. TABLET AND MOBILE LAYOUT
+   ================================================== */
+
+@media (max-width: 76rem) {
+
+  body > nav,
+  body > nav .nav-links {
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: .6rem 1rem;
+
+  }
+
+  .ra-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+}
+
+
+@media (max-width: 65rem) {
+
+  .ra-spot {
+
+    padding: 1.2rem var(--pad);
+
+  }
+
+  .rs-art {
+
+    position: static;
+
+    display: block;
+
+    transform: none;
+
+    width: min(72%, 15rem);
+
+    margin: .7rem auto 0;
+
+  }
+
+}
+
+
+@media (max-width: 50rem) {
+
+  .ra-page {
+
+    width: 94%;
+
+    --pad: 1.1rem;
+
+  }
+
+  body > #content {
+
+    padding: 1.2rem 0;
+
+  }
+
+  .ra-page > .ra-head {
+
+    flex-direction: column-reverse;
+
+    align-items: start;
+
+    gap: .5rem;
+
+  }
+
+  .ra-rule {
+
+    display: none;
+
+  }
+
+  .ra-tabs {
+
+    grid-template-columns: 1fr;
+
+    grid-auto-rows: 1fr;
+
+  }
+
+  .ra-tabs button {
+
+    min-height: 3rem;
+
+    text-align: left;
+
+    padding: .65rem .85rem;
+
+  }
+
+  .ra-tabs::after {
+
+    top: 0;
+    bottom: auto;
+
+    width: 3px;
+
+    height: calc(100% / 3);
+
+    transform: translateY(
+      calc(var(--i, 0) * 100%)
+    );
+
+  }
+
+  .ra-group li {
+
+    grid-template-columns: 1fr;
+
+    gap: .25rem;
+
+  }
+
+  .ra-nav {
+
+    gap: .4rem;
+
+    font-size: 1rem;
+
+  }
+
+  body > .site-footer > .container {
+
+    flex-wrap: wrap;
+
+  }
+
+}
+
+
+@media (max-width: 35rem) {
+
+  .ra-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .ra-cover {
+
+    aspect-ratio: 16 / 9;
+
+  }
+
+  .ra-links {
+
+    flex-direction: column;
+
+    align-items: center;
+
+  }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+
 {% block content %}
-<div class="wrap">
 
-  <h1 class="page-title">Foundations &amp; Engagements</h1>
-  <p class="lead">
-    {{ page.blurb }}
-  </p>
-  <p class="scope">
-    {{ page.scope }}
-  </p>
 
-  <div class="cols">
+{# ==================================================
+   09. CURRENT RESEARCH CONTENT
+   ================================================== #}
 
-    <!-- 左列：Research Foundations（学术） -->
-    <section class="panel">
-      <h2>Research Foundations</h2>
-      <div class="body">
 
-        <div class="group">
-          <h3>Funded Academic Research Projects</h3>
-          <ul class="list">
-            <li><strong>The Development of Mutual Embeddedness of Social Structure of Ethnic Groups in Multiethnic Countries</strong> — Department of Sociology &amp; IAS, Zhejiang University (Zhejiang, China); <em>PI: Zhixiang Jian</em>; <strong>2020+</strong>.</li>
-            <li><strong>Ethnicity and Human Resources Management Practice in Chinese Minority‑inhabited Regions</strong> — IAS, Zhejiang University (Zhejiang, China); <em>$17,000 CAD (Fellowship grant)</em>; <strong>2019</strong>.</li>
-            <li><strong>Career Development for Ethnic Minority Employees in Organizations in Chinese Ethnic Areas</strong> — Fairbank Center for Chinese Studies, Harvard University (funded by China Scholarship Council); <em>$25,920 CAD</em>; <strong>2017–2018</strong>.</li>
-            <li><strong>Georgia in the Context of the New Silk Road Economic Belt</strong> — China Overseas Development Research Center, CUFE; <em>$4,000 CAD</em>; <strong>2015–2016</strong>.</li>
-            <li><strong>Career Development of Minority Ethnic Group Members in Tibet Autonomous Region</strong> — State Ethnic Affairs Commission of China (Beijing, China); <em>$4,000 CAD</em>; <strong>2013–2014</strong>.</li>
-            <li><strong>Development of and Financial Support for Tibetan Industries with Local Advantages</strong> — China Tibetology Research Center (Beijing, China); <em>PI: Shiding Liu</em>; <strong>2013</strong>.</li>
-            <li><strong>Tibetan Thangka Industry Development Research</strong> — China Tibetology Research Center (Beijing, China); <em>PI: Danzeng‑Lunzhu</em>; <strong>2012</strong>.</li>
-          </ul>
-        </div>
+{% set topics = [
 
-        <div class="group">
-          <h3>Funded International Cooperative Projects</h3>
-          <ul class="list">
-            <li><strong>Strategic Management Teaching Project</strong> — State Administration of Foreign Experts Affairs of China (Beijing, China); <em>$6,000 CAD annually (joint with Maurice Yolles, LJMU, 2015–2016); $10,000 (joint with Paul Iles, GCU, 2017)</em>; <strong>2015–2017</strong>.</li>
-            <li><strong>Cultural Management and Leadership</strong> — State Administration of Foreign Experts Affairs of China (Beijing, China); <em>$6,000 CAD annually (joint with Michael Robin Sebastian Green, University College Cork)</em>; <strong>2016–2017</strong>.</li>
-          </ul>
-        </div>
+  (
 
-      </div>
-    </section>
+    "AI in Public Administration",
 
-    <!-- 右列：Advisory & Pro Bono -->
-    <section class="panel">
-      <h2>Advisory &amp; Pro Bono (Selected)</h2>
-      <div class="body">
+    "Which cases reach an official’s desk first?",
 
-        <div class="group">
-          <h3>Funded Teaching‑Oriented Projects</h3>
-          <ul class="list">
-            <li><strong>Establishment of Teaching Materials for Graduate‑level Courses</strong> — Fundamental Research Funds for the Central Universities, USTB (Beijing, China); <em>$6,000 CAD</em>; <strong>2014–2016</strong>.</li>
-            <li><strong>Teaching Materials Establishment Project Under the 12th Five‑year Plan</strong> — University of Science and Technology Beijing (Beijing, China); <em>$4,000 CAD</em>; <strong>2014–2016</strong>.</li>
-            <li><strong>Establishment of 1st Teaching Demonstration Courses Taught in English</strong> — University of Science and Technology Beijing (Beijing, China); <em>$4,000 CAD</em>; <strong>2012–2014</strong>.</li>
-          </ul>
-        </div>
+    "I study how automated screening and prioritization shape which cases officials review and what evidence they see before making a decision."
 
-        <div class="group">
-          <h3>Funded Enterprise Research Projects</h3>
-          <ul class="list">
-            <li><strong>Mongolian Teaching and Administrative Staff in the Educational and Training Sector of Inner Mongolia</strong> — Hohhot Victory (Hohhot, Inner Mongolia, China); <em>$12,000 CAD</em>; <strong>2016–2017</strong>.</li>
-            <li><strong>Optimization of the HRM System in the Power Transmission and Distribution Industry in Inner Mongolia</strong> — Huabiao Power Transmission &amp; Distribution Industry Engineering Corp. (Hohhot, Inner Mongolia, China); <em>$8,000 CAD</em>; <strong>2016–2017</strong>.</li>
-            <li><strong>Optimization of Performance Management and Corporate Culture</strong> — Hainan Hongta Co., Ltd (Haikou, Hainan, China); <em>$16,000 CAD</em>; <strong>2015–2016</strong>.</li>
-            <li><strong>Establishment of Performance Management and Compensation System</strong> — Beijing Ri‑Chang Catering Corporation (Beijing, China); <em>$4,000 CAD</em>; <strong>2011–2013</strong>.</li>
-          </ul>
-        </div>
+  ),
 
-        <div class="group">
-          <h3>Publications</h3>
-          <ul class="list">
-            <li>Full list available on the <a href="{{ url_for('publications') }}"><strong>Publications</strong></a> page.</li>
-          </ul>
-        </div>
+  (
 
-      </div>
-    </section>
+    "Community AI & Data Governance",
+
+    "Who decides how a community’s data can be used?",
+
+    "I examine how communities can influence the way data is defined, collected and used in AI systems, and what conditions allow them to exercise meaningful autonomy over these processes."
+
+  ),
+
+  (
+
+    "AI-Assisted Research Methods",
+
+    "What gets lost when AI summarizes survey responses?",
+
+    "I compare AI-generated themes with original survey comments to identify missing context and check whether the analysis preserves participants’ meaning."
+
+  )
+
+] %}
+
+
+
+{# ==================================================
+   10. ACADEMIC RESEARCH PROJECTS
+   ================================================== #}
+
+{% set academic = [
+
+  (
+    "Started 2020",
+    "The Development of Mutual Embeddedness of Social Structure of Ethnic Groups in Multiethnic Countries",
+    "Department of Sociology & IAS, Zhejiang University (Zhejiang, China)",
+    "Principal investigator · Zhixiang Jian"
+  ),
+
+  (
+    "2019",
+    "Ethnicity and Human Resources Management Practice in Chinese Minority‑inhabited Regions",
+    "IAS, Zhejiang University (Zhejiang, China)",
+    "Fellowship grant · $17,000 CAD"
+  ),
+
+  (
+    "2017–2018",
+    "Career Development for Ethnic Minority Employees in Organizations in Chinese Ethnic Areas",
+    "Fairbank Center for Chinese Studies, Harvard University",
+    "Funded by the China Scholarship Council · $25,920 CAD"
+  ),
+
+  (
+    "2015–2016",
+    "Georgia in the Context of the New Silk Road Economic Belt",
+    "China Overseas Development Research Center, CUFE",
+    "$4,000 CAD"
+  ),
+
+  (
+    "2013–2014",
+    "Career Development of Minority Ethnic Group Members in Tibet Autonomous Region",
+    "State Ethnic Affairs Commission of China (Beijing, China)",
+    "$4,000 CAD"
+  ),
+
+  (
+    "2013",
+    "Development of and Financial Support for Tibetan Industries with Local Advantages",
+    "China Tibetology Research Center (Beijing, China)",
+    "Principal investigator · Shiding Liu"
+  ),
+
+  (
+    "2012",
+    "Tibetan Thangka Industry Development Research",
+    "China Tibetology Research Center (Beijing, China)",
+    "Principal investigator · Danzeng‑Lunzhu"
+  )
+
+] %}
+
+
+
+{# ==================================================
+   INTERNATIONAL ACADEMIC COLLABORATIONS
+   ================================================== #}
+
+{% set international = [
+
+  (
+    "2015–2017",
+    "Strategic Management Teaching Project",
+    "State Administration of Foreign Experts Affairs of China (Beijing, China)",
+    "2015–2016 · $6,000 CAD annually with Maurice Yolles (LJMU). 2017 · $10,000 with Paul Iles (GCU)."
+  ),
+
+  (
+    "2016–2017",
+    "Cultural Management and Leadership",
+    "State Administration of Foreign Experts Affairs of China (Beijing, China)",
+    "$6,000 CAD annually with Michael Robin Sebastian Green (University College Cork)"
+  )
+
+] %}
+
+
+
+{# ==================================================
+   ORGANIZATIONAL RESEARCH AND CONSULTING
+   ================================================== #}
+
+{% set consulting = [
+
+  (
+    "2016–2017",
+    "Mongolian Teaching and Administrative Staff in the Educational and Training Sector of Inner Mongolia",
+    "Hohhot Victory (Hohhot, Inner Mongolia, China)",
+    "$12,000 CAD"
+  ),
+
+  (
+    "2016–2017",
+    "Optimization of the HRM System in the Power Transmission and Distribution Industry in Inner Mongolia",
+    "Huabiao Power Transmission & Distribution Industry Engineering Corp. (Hohhot, Inner Mongolia, China)",
+    "$8,000 CAD"
+  ),
+
+  (
+    "2015–2016",
+    "Optimization of Performance Management and Corporate Culture",
+    "Hainan Hongta Co., Ltd (Haikou, Hainan, China)",
+    "$16,000 CAD"
+  ),
+
+  (
+    "2011–2013",
+    "Establishment of Performance Management and Compensation System",
+    "Beijing Ri‑Chang Catering Corporation (Beijing, China)",
+    "$4,000 CAD"
+  )
+
+] %}
+
+
+
+{# ==================================================
+   TEACHING INNOVATION PROJECTS
+   ================================================== #}
+
+{% set teaching = [
+
+  (
+    "2014–2016",
+    "Establishment of Teaching Materials for Graduate‑level Courses",
+    "Fundamental Research Funds for the Central Universities, USTB (Beijing, China)",
+    "$6,000 CAD"
+  ),
+
+  (
+    "2014–2016",
+    "Teaching Materials Establishment Project Under the 12th Five‑year Plan",
+    "University of Science and Technology Beijing (Beijing, China)",
+    "$4,000 CAD"
+  ),
+
+  (
+    "2012–2014",
+    "Establishment of 1st Teaching Demonstration Courses Taught in English",
+    "University of Science and Technology Beijing (Beijing, China)",
+    "$4,000 CAD"
+  )
+
+] %}
+
+
+
+{# ==================================================
+   11. FOUR PHOTO CARDS AND DESCRIPTIONS
+   ================================================== #}
+
+{% set groups = [
+
+  (
+
+    "Academic Research",
+
+    "Funded Academic Research",
+
+    "projects_wall/jinshan3.png",
+
+    "I combine fieldwork with quantitative and qualitative analysis to study employment and career development. My research has included work at Harvard University and Zhejiang University.",
+
+    academic
+
+  ),
+
+  (
+
+    "International Collaborations",
+
+    "International Academic Collaborations",
+
+    "projects_wall/harvard1.jpg",
+
+    "I worked with international colleagues on teaching projects in strategic management, cultural management and leadership.",
+
+    international
+
+  ),
+
+  (
+
+    "Research & Consulting",
+
+    "Organizational Research & Consulting",
+
+    "projects_wall/neimeng1.jpg",
+
+    "My advisory work examines how organizations make decisions about staffing, performance and compensation across education, power distribution and food services.",
+
+    consulting
+
+  ),
+
+  (
+
+    "Teaching Innovation",
+
+    "Teaching Innovation & Curriculum Development",
+
+    "teaching/teaching1.png",
+
+    "My teaching projects at the University of Science and Technology Beijing involved graduate course materials and the development of courses taught in English.",
+
+    teaching
+
+  )
+
+] %}
+
+
+
+<!-- ==================================================
+     12. MAIN PAGE AND CURRENT RESEARCH
+     ================================================== -->
+
+<div class="ra-page" id="ra-page">
+
+
+  <!-- Page heading -->
+
+  <div class="ra-head">
+
+
+    <h1>Research &amp; Advisory Projects</h1>
+
+
+    <span class="ra-rule"
+          aria-hidden="true"></span>
+
+
+    <a href="{{ url_for('projects') }}">
+
+      ← All Projects
+
+    </a>
+
 
   </div>
 
+
+
+  <!-- Current Research feature -->
+
+  <section class="ra-research ra-spot"
+           aria-labelledby="ra-research-title">
+
+
+
+    <!-- Animated gold border -->
+
+    <svg class="rs-rim"
+         aria-hidden="true">
+
+      <rect width="100%"
+            height="100%"
+            rx="19"
+            pathLength="100"/>
+
+    </svg>
+
+
+
+    <!-- Research heading -->
+
+    <div class="rs-head">
+
+
+      <h2 id="ra-research-title">
+
+        Current Research
+
+      </h2>
+
+
+      <button type="button"
+              class="rs-pause">
+
+        Pause motion
+
+      </button>
+
+
+    </div>
+
+
+
+    <!-- Research introduction -->
+
+    <p class="rs-intro">
+
+      My current work explores how data and AI
+      shape public decisions, how communities
+      participate in data governance, and how AI
+      can advance social science research.
+
+    </p>
+
+
+
+    <!-- Three research directions -->
+
+    <div class="ra-tabs"
+         role="tablist"
+         aria-labelledby="ra-research-title">
+
+
+      {% for name, question, text in topics %}
+
+
+        <button type="button"
+
+                role="tab"
+
+                id="ra-tab-{{ loop.index }}"
+
+                aria-controls="ra-topic-{{ loop.index }}"
+
+                aria-selected="{{ 'true' if loop.first else 'false' }}"
+
+                tabindex="{{ 0 if loop.first else -1 }}">
+
+
+          {{ name }}
+
+
+        </button>
+
+
+      {% endfor %}
+
+
+    </div>
+
+
+
+    <!-- Research questions and content -->
+
+    {% for name, question, text in topics %}
+
+
+      <div class="ra-topic"
+
+           role="tabpanel"
+
+           tabindex="0"
+
+           id="ra-topic-{{ loop.index }}"
+
+           aria-labelledby="ra-tab-{{ loop.index }}"
+
+           {% if not loop.first %}hidden{% endif %}>
+
+
+
+        <div class="rs-copy">
+
+
+          <h3>{{ question }}</h3>
+
+
+          <p>{{ text }}</p>
+
+
+        </div>
+
+
+
+        <!-- ==========================================
+             GOLD ANIMATED ILLUSTRATIONS
+             ========================================== -->
+
+        <svg class="rs-art"
+
+             viewBox="0 0 360 240"
+
+             aria-hidden="true"
+
+             focusable="false">
+
+
+
+          <!-- Outer orbit -->
+
+          <circle cx="180"
+                  cy="120"
+                  r="108"
+                  opacity=".25"
+                  stroke-width="1"/>
+
+
+          <circle cx="180"
+                  cy="120"
+                  r="99"
+                  opacity=".45"
+                  stroke-dasharray="1 7"/>
+
+
+          <circle class="rs-orbit"
+                  cx="180"
+                  cy="120"
+                  r="108"
+                  pathLength="100"/>
+
+
+
+          {% if loop.index == 1 %}
+
+
+            <!-- ======================================
+                 AI IN PUBLIC ADMINISTRATION
+                 ====================================== -->
+
+
+            {% for d in [
+
+              "M22 74 H44 Q54 74 54 84 V96 Q54 106 64 106 H105",
+
+              "M12 128 H105",
+
+              "M22 182 H44 Q54 182 54 172 V160 Q54 150 64 150 H105"
+
+            ] %}
+
+
+
+              <!-- Incoming data -->
+
+              <path d="{{ d }}"
+                    opacity=".65"/>
+
+
+              <path class="rs-light"
+
+                    d="{{ d }}"
+
+                    pathLength="100"
+
+                    style="animation-delay:-{{ loop.index0 * 0.85 }}s"/>
+
+
+
+              <!-- Outgoing data -->
+
+              <path d="{{ d }}"
+
+                    transform="translate(360 0) scale(-1 1)"
+
+                    opacity=".65"/>
+
+
+              <path class="rs-light"
+
+                    d="{{ d }}"
+
+                    pathLength="100"
+
+                    transform="translate(360 0) scale(-1 1)"
+
+                    style="
+                      animation-direction: reverse;
+                      animation-delay:-{{ loop.index * 0.7 }}s;
+                    "/>
+
+
+            {% endfor %}
+
+
+
+            <!-- Public institution -->
+
+            <path d="
+
+              M103 89
+              L180 48
+              L257 89 Z
+
+              M110 97 H250
+
+              M110 164 H250
+
+              M102 175 H258
+
+            "/>
+
+
+            <circle cx="180"
+                    cy="73"
+                    r="6"
+                    fill="#EDC783"/>
+
+
+
+            <!-- Building columns -->
+
+            {% for x in [120, 156, 192, 228] %}
+
+
+              <rect x="{{ x }}"
+                    y="106"
+                    width="12"
+                    height="49"
+                    rx="2"/>
+
+
+            {% endfor %}
+
+
+
+          {% elif loop.index == 2 %}
+
+
+            <!-- ======================================
+                 COMMUNITY AI AND DATA GOVERNANCE
+                 ====================================== -->
+
+
+            {% for x, y in [
+
+              (180,43),
+
+              (250,80),
+
+              (250,160),
+
+              (180,197),
+
+              (110,160),
+
+              (110,80)
+
+            ] %}
+
+
+
+              <!-- Community data connections -->
+
+              <path d="M{{ x }} {{ y }} L180 120"
+
+                    opacity=".5"/>
+
+
+              <path class="rs-light"
+
+                    d="M{{ x }} {{ y }} L180 120"
+
+                    pathLength="100"
+
+                    style="animation-delay:-{{ loop.index0 * 0.45 }}s"/>
+
+
+
+              <!-- Community members -->
+
+              <g transform="translate({{ x }} {{ y }})"
+
+                 fill="#343A3F">
+
+
+                <circle r="17"/>
+
+
+                <circle cy="-5"
+                        r="4"/>
+
+
+                <path d="
+
+                  M-9 9
+
+                  Q-8 -3 0 2
+
+                  Q8 -3 9 9
+
+                "/>
+
+
+              </g>
+
+
+            {% endfor %}
+
+
+
+            <!-- Central database -->
+
+            <path d="
+
+              M145 96
+
+              V144
+
+              A35 12 0 0 0 215 144
+
+              V96
+
+            "
+
+            fill="#343A3F"/>
+
+
+            <ellipse cx="180"
+
+                     cy="96"
+
+                     rx="35"
+
+                     ry="12"
+
+                     fill="#514837"/>
+
+
+            <path d="
+
+              M145 112
+              A35 12 0 0 0 215 112
+
+              M145 128
+              A35 12 0 0 0 215 128
+
+            "/>
+
+
+
+          {% else %}
+
+
+            <!-- ======================================
+                 AI-ASSISTED RESEARCH METHODS
+                 ====================================== -->
+
+
+            <!-- Survey document -->
+
+            <path d="
+
+              M119 48
+
+              H205
+
+              L236 79
+
+              V188
+
+              H119 Z
+
+              M205 48
+
+              V79
+
+              H236
+
+            "/>
+
+
+
+            <!-- Survey text -->
+
+            <path d="
+
+              M138 76 H183
+
+              M138 97 H216
+
+              M138 117 H202
+
+              M138 137 H216
+
+              M138 157 H178
+
+            "
+
+            opacity=".7"
+
+            stroke-width="3"/>
+
+
+
+            <!-- Moving magnifying glass -->
+
+            <g class="rs-lens">
+
+
+              <circle cx="178"
+
+                      cy="115"
+
+                      r="37"
+
+                      stroke-width="4"
+
+                      fill="#FFD279"
+
+                      fill-opacity=".12"/>
+
+
+              <path d="M204 141 L240 177"
+
+                    stroke-width="8"/>
+
+
+              <path d="M151 108 Q155 94 168 90"
+
+                    stroke="#FFF5CF"
+
+                    stroke-width="3"/>
+
+
+            </g>
+
+
+          {% endif %}
+
+
+        </svg>
+
+
+      </div>
+
+
+    {% endfor %}
+
+
+  </section>
+
+
+
+  <!-- ==================================================
+       13. RESEARCH FOUNDATIONS AND ADVISORY EXPERIENCE
+       ================================================== -->
+
+
+  <section class="ra-foundations"
+           aria-labelledby="ra-foundations-title">
+
+
+
+    <!-- Section heading -->
+
+    <div class="ra-head">
+
+
+      <h2 id="ra-foundations-title">
+
+        Research Foundations &amp; Advisory Experience
+
+      </h2>
+
+
+      <span class="ra-rule"
+            aria-hidden="true"></span>
+
+
+    </div>
+
+
+
+    <!-- Connecting earlier research with current work -->
+
+    <p class="ra-bridge">
+
+      My earlier research on employment, diversity
+      and organizational decision-making provides
+      the foundation for my current work on data
+      governance and AI.
+
+      I draw on years of fieldwork, quantitative
+      and qualitative research, and cross-cultural
+      experience to examine emerging technologies
+      from a social science perspective.
+
+    </p>
+
+
+
+    <!-- Four interactive photo cards -->
+
+    <div class="ra-grid">
+
+
+      {% for name, title, photo, intro, records in groups %}
+
+
+        <button type="button"
+
+                class="ra-card"
+
+                aria-haspopup="dialog"
+
+                aria-controls="ra-dialog">
+
+
+
+          <!-- Card photograph -->
+
+          <span class="ra-cover">
+
+
+            <img
+              src="{{ url_for('static', filename='img/' ~ photo) }}"
+              alt=""
+            >
+
+
+          </span>
+
+
+
+          <!-- Card heading -->
+
+          <span class="ra-name">
+
+
+            {{ name }}
+
+
+          </span>
+
+
+
+          <!-- Number of projects -->
+
+          <span class="ra-meta">
+
+
+            <span>
+
+              {{ records|length }} Projects
+
+            </span>
+
+
+            <b>Explore →</b>
+
+
+          </span>
+
+
+        </button>
+
+
+      {% endfor %}
+
+
+    </div>
+
+
+  </section>
+
+
+
+  <!-- ==================================================
+       RELATED PUBLICATIONS AND PRESENTATIONS
+       ================================================== -->
+
+
+  <div class="ra-links">
+
+
+    <a href="{{ url_for('publications') }}">
+
+      Publications →
+
+    </a>
+
+
+    <a href="{{ url_for('presentations') }}">
+
+      Presentations →
+
+    </a>
+
+
+  </div>
+
+
+
+  <!-- ==================================================
+       14. PROJECT POP-UP WINDOW
+       ================================================== -->
+
+
+  <dialog id="ra-dialog"
+          aria-labelledby="ra-title">
+
+
+
+    <!-- Modal heading -->
+
+    <div class="ra-bar">
+
+
+      <h2 id="ra-title"
+          aria-live="polite"></h2>
+
+
+      <button type="button"
+
+              class="ra-close"
+
+              aria-label="Close"
+
+              autofocus>
+
+
+        ×
+
+
+      </button>
+
+
+    </div>
+
+
+
+    <!-- Scrollable project details -->
+
+    <div class="ra-scroll"
+
+         tabindex="0"
+
+         role="region"
+
+         aria-labelledby="ra-title">
+
+
+
+      {% for name, title, photo, intro, records in groups %}
+
+
+        <div class="ra-group"
+
+             data-title="{{ title }}"
+
+             hidden>
+
+
+
+          <!-- Category introduction -->
+
+          <p>{{ intro }}</p>
+
+
+
+          <!-- Complete project list -->
+
+          <ul>
+
+
+            {% for year, project, organization, note in records %}
+
+
+              <li>
+
+
+                <span class="ra-year">
+
+
+                  {{ year }}
+
+
+                </span>
+
+
+
+                <div class="ra-record">
+
+
+                  <strong>{{ project }}</strong>
+
+
+                  <p>{{ organization }}</p>
+
+
+                  <p>{{ note }}</p>
+
+
+                </div>
+
+
+              </li>
+
+
+            {% endfor %}
+
+
+          </ul>
+
+
+
+          <!-- Related academic contributions -->
+
+          {% if loop.first %}
+
+
+            <p class="ra-related">
+
+
+              I presented my research on career
+              development at Harvard’s Fairbank
+              Center in 2018.
+
+              My 2019 article in
+              <em>China: An International Journal</em>
+              examines career advancement for
+              Tibetan employees in the Tibet
+              Autonomous Region.
+
+
+            </p>
+
+
+          {% endif %}
+
+
+        </div>
+
+
+      {% endfor %}
+
+
+    </div>
+
+
+
+    <!-- Previous and Next navigation -->
+
+    <div class="ra-nav">
+
+
+      <button type="button"
+
+              class="ra-prev"
+
+              aria-label="Previous category">
+
+
+        ← Previous
+
+
+      </button>
+
+
+
+      <span class="ra-count"></span>
+
+
+
+      <button type="button"
+
+              class="ra-next"
+
+              aria-label="Next category">
+
+
+        Next →
+
+
+      </button>
+
+
+    </div>
+
+
+  </dialog>
+
+
 </div>
+
+
+
+<!-- ==================================================
+     15. JAVASCRIPT INTERACTIONS
+     ================================================== -->
+
+
+<script>
+
+(() => {
+
+
+  const page =
+    document.getElementById('ra-page');
+
+
+
+  /* ================================================
+     PAUSE AND RESUME ANIMATIONS
+     ================================================ */
+
+
+  const spot =
+    page.querySelector('.ra-spot');
+
+
+  const pause =
+    spot.querySelector('.rs-pause');
+
+
+  pause.onclick = () => {
+
+
+    const paused =
+      spot.classList.toggle('rs-paused');
+
+
+    pause.textContent =
+      paused
+      ? 'Resume motion'
+      : 'Pause motion';
+
+
+  };
+
+
+
+  /* ================================================
+     CURRENT RESEARCH TABS
+     ================================================ */
+
+
+  const bar =
+    page.querySelector('.ra-tabs');
+
+
+  const tabs =
+    bar.querySelectorAll('[role="tab"]');
+
+
+  const panels =
+    page.querySelectorAll('.ra-topic');
+
+
+
+  /* Select research direction */
+
+  function selectTab(i) {
+
+
+    bar.style.setProperty('--i', i);
+
+
+    tabs.forEach((tab, n) => {
+
+
+      tab.setAttribute(
+        'aria-selected',
+        String(i === n)
+      );
+
+
+      tab.tabIndex = i === n ? 0 : -1;
+
+
+      panels[n].hidden = i !== n;
+
+
+    });
+
+
+  }
+
+
+
+  /* Mouse and keyboard interaction */
+
+  tabs.forEach((tab, i) => {
+
+
+    tab.addEventListener('click', () => {
+
+
+      selectTab(i);
+
+
+    });
+
+
+
+    tab.addEventListener('keydown', event => {
+
+
+      const keys = {
+
+
+        ArrowLeft: i - 1,
+
+        ArrowUp: i - 1,
+
+        ArrowRight: i + 1,
+
+        ArrowDown: i + 1,
+
+        Home: 0,
+
+        End: tabs.length - 1
+
+
+      };
+
+
+      if (!(event.key in keys)) return;
+
+
+      event.preventDefault();
+
+
+      const next =
+        (keys[event.key] + tabs.length)
+        % tabs.length;
+
+
+      selectTab(next);
+
+
+      tabs[next].focus();
+
+
+    });
+
+
+  });
+
+
+
+
+  /* ================================================
+     PROJECT MODAL WINDOW
+     ================================================ */
+
+
+  const dialog =
+    page.querySelector('#ra-dialog');
+
+
+  const cards =
+    page.querySelectorAll('.ra-card');
+
+
+  const groups =
+    dialog.querySelectorAll('.ra-group');
+
+
+  const scroll =
+    dialog.querySelector('.ra-scroll');
+
+
+
+  let current = 0;
+
+
+  let opener = null;
+
+
+
+  /* Show selected project category */
+
+  function showGroup(i) {
+
+
+    current =
+      (i + groups.length) % groups.length;
+
+
+
+    groups.forEach((group, n) => {
+
+
+      group.hidden = n !== current;
+
+
+    });
+
+
+
+    dialog.querySelector(
+      '#ra-title'
+    ).textContent =
+      groups[current].dataset.title;
+
+
+
+    dialog.querySelector(
+      '.ra-count'
+    ).textContent =
+
+      (current + 1)
+      + ' / '
+      + groups.length;
+
+
+
+    scroll.scrollTop = 0;
+
+
+  }
+
+
+
+  /* Open project cards */
+
+  cards.forEach((card, i) => {
+
+
+    card.addEventListener('click', () => {
+
+
+      opener = card;
+
+
+      showGroup(i);
+
+
+      dialog.showModal();
+
+
+      scroll.scrollTop = 0;
+
+
+    });
+
+
+  });
+
+
+
+  /* Previous project category */
+
+  dialog.querySelector(
+    '.ra-prev'
+  ).onclick = () => showGroup(current - 1);
+
+
+
+  /* Next project category */
+
+  dialog.querySelector(
+    '.ra-next'
+  ).onclick = () => showGroup(current + 1);
+
+
+
+  /* Close project window */
+
+  dialog.querySelector(
+    '.ra-close'
+  ).onclick = () => dialog.close();
+
+
+
+  /* Keyboard navigation */
+
+  dialog.addEventListener('keydown', event => {
+
+
+    if (event.key === 'ArrowLeft') {
+
+
+      showGroup(current - 1);
+
+
+    }
+
+
+    if (event.key === 'ArrowRight') {
+
+
+      showGroup(current + 1);
+
+
+    }
+
+
+  });
+
+
+
+  /* Close when clicking outside the window */
+
+  dialog.addEventListener('click', event => {
+
+
+    if (event.target !== dialog) return;
+
+
+    const r =
+      dialog.getBoundingClientRect();
+
+
+    if (
+
+      event.clientX < r.left ||
+
+      event.clientX > r.right ||
+
+      event.clientY < r.top ||
+
+      event.clientY > r.bottom
+
+    ) {
+
+
+      dialog.close();
+
+
+    }
+
+
+  });
+
+
+
+  /* Restore keyboard focus */
+
+  dialog.addEventListener('close', () => {
+
+
+    if (opener) {
+
+
+      opener.focus({
+
+        preventScroll: true
+
+      });
+
+
+    }
+
+
+  });
+
+
+})();
+
+</script>
+
+
 {% endblock %}
