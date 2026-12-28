@@ -1,0 +1,1349 @@
+{% extends "base.html" %}
+
+{% block title %}Publications — Fanmei Wang, PhD{% endblock %}
+
+
+{% block extra_css %}
+<style>
+
+/* =====================================================
+   1. Page Layout
+   ===================================================== */
+
+html, body {
+  height: auto;
+  background: #F5E9D3;
+}
+
+body {
+  padding-inline: 0;
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+body > #content {
+  flex: 1 0 auto;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+body > .site-footer {
+  margin-top: 0 !important;
+}
+
+
+/* =====================================================
+   2. Global Publication Styles
+   ===================================================== */
+
+.fw-pubs {
+
+  --gold: #F2CF87;
+  --gap: clamp(15px, 1.25vw, 22px);
+
+  width: min(93%, 112rem);
+
+  margin: 0 auto;
+
+  padding: 26px 0 38px;
+
+  color: #292F33;
+
+  font-family: "Trebuchet MS", Arial, sans-serif;
+
+  font-size: clamp(16px, 1.1vw, 19px);
+
+  line-height: 1.35;
+}
+
+.fw-pubs * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.fw-pubs :is(h1, h2, h3, p) {
+  margin: 0;
+  color: inherit;
+}
+
+.fw-pubs [hidden] {
+  display: none !important;
+}
+
+.fw-pubs button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.fw-pubs button:focus-visible {
+  outline: 3px solid #D49835;
+  outline-offset: 3px;
+}
+
+
+/* =====================================================
+   3. Page Title
+   ===================================================== */
+
+.fw-pubs h1,
+.fw-pubs h2 {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  line-height: 1.2;
+}
+
+.fw-pubs h1 {
+
+  font-size: clamp(29px, 2.3vw, 38px);
+
+  margin-bottom: var(--gap);
+}
+
+.fw-pubs h1::after,
+.fp-top h2::after {
+
+  content: "";
+
+  flex: 1;
+
+  height: 1px;
+
+  background: #BB9950;
+}
+
+.fw-pubs h2 {
+
+  font-size: clamp(21px, 1.65vw, 27px);
+}
+
+.fw-pubs h2 i {
+
+  font: italic 1em Georgia, serif;
+}
+
+
+/* =====================================================
+   4. Upper Two Publication Modules
+   ===================================================== */
+
+.fp-top {
+
+  display: grid;
+
+  grid-template-columns: 46fr 54fr;
+
+  gap: var(--gap);
+
+  margin-bottom: var(--gap);
+}
+
+.fp-top section {
+
+  border-radius: 14px;
+
+  padding: clamp(23px, 1.9vw, 34px);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+
+  color: var(--gold);
+}
+
+.fp-top h2::after {
+
+  background: #A49167;
+}
+
+
+/* =====================================================
+   5. Book Chapter — Charcoal and Gold
+   ===================================================== */
+
+.fp-chapter {
+
+  background: linear-gradient(
+    135deg,
+    #414348,
+    #27292C 58%,
+    #343536
+  );
+
+  outline: 1px solid #93805C;
+
+  outline-offset: -8px;
+}
+
+
+/* Book Chapter Title */
+
+.fp-chapter h3 {
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(24px, 1.9vw, 33px);
+
+  font-weight: bold;
+
+  line-height: 1.16;
+
+  text-wrap: balance;
+}
+
+
+/* Metallic Gold Typography */
+
+@supports (background-clip: text)
+  or (-webkit-background-clip: text) {
+
+  .fp-chapter h3 {
+
+    background: linear-gradient(
+      110deg,
+      #DBAD61,
+      #FFEDB5 32%,
+      #E8BD6E 55%,
+      #FFF2BA 82%,
+      #DEB568
+    );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+  }
+}
+
+
+/* Edited Volume Title */
+
+.fp-chapter cite {
+
+  color: #FAF5E8;
+
+  font-family: Georgia, serif;
+
+  font-style: italic;
+
+  font-size: 1.1em;
+
+  line-height: 1.3;
+}
+
+
+/* Publication Status */
+
+.fp-chapter p {
+
+  font-size: .94em;
+
+  margin-top: auto;
+}
+
+
+/* =====================================================
+   6. Books — Midnight Blue Bookshelf
+   ===================================================== */
+
+.fp-books {
+
+  background: linear-gradient(
+    135deg,
+    #294860,
+    #192C40
+  );
+}
+
+.fp-shelf {
+
+  flex: 1;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+}
+
+
+/* Individual Book */
+
+.fp-volume {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding-right: 16px;
+}
+
+.fp-volume + .fp-volume {
+
+  border-left: 1px solid #647380;
+
+  padding: 0 0 0 20px;
+}
+
+
+/* Original Book Covers */
+
+.fp-volume img {
+
+  width: auto;
+
+  height: auto;
+
+  max-width: 39%;
+
+  max-height: 150px;
+
+  box-shadow:
+    4px 5px 8px rgba(0, 0, 0, .27);
+}
+
+
+/* Author and Translator */
+
+.fp-volume small {
+
+  font-size: .8em;
+
+  font-weight: bold;
+
+  letter-spacing: .05em;
+
+  text-transform: uppercase;
+}
+
+
+/* Book Title */
+
+.fp-volume h3 {
+
+  color: #FFF9ED;
+
+  margin: 12px 0 18px;
+
+  font-family: Georgia, serif;
+
+  font-size: 1.3em;
+
+  line-height: 1.18;
+
+  font-weight: bold;
+}
+
+
+/* Citation Link */
+
+.fp-volume button {
+
+  padding: 0;
+
+  background: none;
+
+  border: 0;
+
+  color: var(--gold);
+
+  font-size: .93em;
+}
+
+.fp-volume button:hover {
+
+  text-decoration: underline;
+}
+
+
+/* =====================================================
+   7. Book Citation Dialog
+   ===================================================== */
+
+.fp-volume dialog {
+
+  width: min(92vw, 570px);
+
+  max-width: 92vw;
+
+  padding: 28px;
+
+  border: 1px solid #C7A66A;
+
+  border-radius: 14px;
+
+  background: #FFF9EE;
+
+  color: #292F33;
+
+  line-height: 1.55;
+}
+
+.fp-volume dialog::backdrop {
+
+  background: rgba(21, 38, 52, .60);
+}
+
+.fp-volume dialog h3 {
+
+  color: #292F33;
+
+  margin: 0 0 12px;
+}
+
+.fp-volume dialog button {
+
+  color: #785018;
+
+  margin-top: 20px;
+
+  font-weight: bold;
+}
+
+
+/* =====================================================
+   8. Journal Articles — Main Module
+   ===================================================== */
+
+.fp-journals {
+
+  overflow: hidden;
+
+  border: 1px solid #D7BC8E;
+
+  border-radius: 14px;
+
+  background: #FFF9EE;
+}
+
+
+/* Champagne Gold Heading */
+
+.fp-head {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  padding: 10px 22px;
+
+  background: linear-gradient(
+    100deg,
+    #EAC887,
+    #F6E2B8
+  );
+
+  border-bottom: 1px solid #CFAB6A;
+}
+
+.fp-head h2 i {
+
+  color: #765013;
+}
+
+
+/* =====================================================
+   9. Journal Pagination
+   ===================================================== */
+
+.fp-controls {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 15px;
+}
+
+.fp-controls output {
+
+  margin-right: 8px;
+}
+
+.fp-controls button {
+
+  min-width: 36px;
+
+  min-height: 34px;
+
+  padding: 4px 10px;
+
+  background: #FFF5DE;
+
+  color: #5B411D;
+
+  border: 1px solid #C4A268;
+
+  border-radius: 6px;
+
+  font-weight: bold;
+}
+
+.fp-controls button:disabled {
+
+  opacity: .48;
+
+  cursor: default;
+}
+
+.fp-controls button:enabled:hover {
+
+  background: #FFFDF5;
+}
+
+
+/* =====================================================
+   10. Compact Journal Article Layout
+   ===================================================== */
+
+.fp-entry {
+
+  display: grid;
+
+  grid-template-columns: 64px 1fr;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 7px 22px;
+
+  line-height: 1.23;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Thin Separator */
+
+.fp-entry + .fp-entry {
+
+  border-top: 1px solid #E4D9C3;
+}
+
+
+/* Alternating Row Colours */
+
+.fp-entry:nth-child(even) {
+
+  background: #F7EFDF;
+}
+
+
+/* Publication Year */
+
+.fp-entry time {
+
+  font-weight: bold;
+
+  color: #805815;
+
+  font-size: 1.08em;
+}
+
+
+/* Article Information */
+
+.fp-entry > div {
+
+  border-left: 1px solid #D5BE91;
+
+  padding-left: 18px;
+}
+
+
+/* Article Title */
+
+.fp-entry h3 {
+
+  font-size: 1em;
+
+  line-height: 1.23;
+}
+
+
+/* Author, Journal, Volume and Pages */
+
+.fp-entry p {
+
+  margin: 2px 0 0;
+
+  font-size: .93em;
+
+  line-height: 1.23;
+
+  color: #4F555B;
+}
+
+
+/* =====================================================
+   11. Responsive Layout
+   ===================================================== */
+
+@media (max-width: 1300px) {
+
+  body > nav,
+  body > nav .nav-links {
+
+    flex-wrap: wrap;
+
+    gap: .5rem 1rem;
+  }
+}
+
+
+@media (max-width: 1120px) {
+
+  .fp-top {
+
+    grid-template-columns: 1fr;
+  }
+
+  .fp-top section {
+
+    gap: 16px;
+  }
+}
+
+
+@media (max-width: 680px) {
+
+  .fp-shelf {
+
+    grid-template-columns: 1fr;
+  }
+
+  .fp-volume {
+
+    padding: 0 0 16px;
+  }
+
+  .fp-volume + .fp-volume {
+
+    border: 0;
+
+    border-top: 1px solid #647380;
+
+    padding: 16px 0 0;
+  }
+
+  .fp-volume img {
+
+    max-height: 128px;
+
+    max-width: 34%;
+  }
+
+  .fp-head {
+
+    padding: 13px;
+  }
+
+  .fp-entry {
+
+    grid-template-columns: 44px 1fr;
+
+    gap: 8px;
+
+    padding: 10px;
+
+    align-items: start;
+  }
+
+  .fp-entry > div {
+
+    padding-left: 10px;
+  }
+
+  .fw-pubs {
+
+    padding-bottom: 72px;
+  }
+}
+
+
+/* =====================================================
+   12. Print Layout
+   ===================================================== */
+
+@media print {
+
+  .fp-controls {
+
+    display: none;
+  }
+
+  .fw-pubs .fp-entry[hidden] {
+
+    display: grid !important;
+  }
+
+  .fp-entry {
+
+    break-inside: avoid;
+  }
+
+  .fp-chapter h3 {
+
+    background: none;
+
+    color: #292F33;
+  }
+
+  .fp-top section,
+  .fp-top cite,
+  .fp-volume h3 {
+
+    color: #292F33;
+
+    background: white;
+  }
+}
+
+</style>
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="fw-pubs">
+
+
+  <!-- ================================================
+       Page Title
+       ================================================ -->
+
+  <h1>Publications</h1>
+
+
+
+  <!-- ================================================
+       Upper Two Modules
+       ================================================ -->
+
+  <div class="fp-top">
+
+
+    <!-- ==============================================
+         01. BOOK CHAPTER
+         ============================================== -->
+
+    <section class="fp-chapter">
+
+
+      <h2>
+
+        <i>01</i>
+
+        Book Chapter
+
+      </h2>
+
+
+      <h3>
+
+        Data as Social Infrastructure:
+        Community Influence and Autonomy
+        in Community AI
+
+      </h3>
+
+
+      <cite>
+
+        Community First Approaches to
+        Artificial Intelligence:<br>
+
+        AI for People, by People
+
+      </cite>
+
+
+      <p>
+
+        Routledge · Manuscript submitted, November 2026
+
+      </p>
+
+
+    </section>
+
+
+
+    <!-- ==============================================
+         02. BOOKS
+         ============================================== -->
+
+    <section class="fp-books">
+
+
+      <h2>
+
+        <i>02</i>
+
+        Books
+
+      </h2>
+
+
+      <div class="fp-shelf">
+
+
+        {% for b in books %}
+
+
+          {% set name = {
+
+            'affirmative-action.jpg':
+              'Affirmative Action',
+
+            'social-conflict-cn.jpg':
+              'Social Conflict'
+
+          }.get(b.cover, b.title|striptags) %}
+
+
+          {% set role = b.role
+            |replace('Book (Authored)', 'Author')
+            |replace('Book (Translator)', 'Translator')
+          %}
+
+
+          {% set cite = b.cite|striptags %}
+
+
+          {% set year =
+            cite.partition(' (')[2].partition(')')[0]
+          %}
+
+
+
+          <article class="fp-volume">
+
+
+            <!-- Original Book Cover -->
+
+            <img
+
+              src="{{ url_for('static', filename='img/books/' ~ b.cover) }}"
+
+              alt="{{ name }} cover"
+
+            >
+
+
+            <!-- Book Information -->
+
+            <div>
+
+
+              <small>
+
+                {{ role }}
+
+                {% if year.isdigit() %}
+
+                  · {{ year }}
+
+                {% endif %}
+
+              </small>
+
+
+              <h3>
+
+                {{ name }}
+
+              </h3>
+
+
+              <button
+
+                type="button"
+
+                aria-haspopup="dialog"
+
+                aria-controls="book-{{ loop.index }}"
+
+                aria-label="View citation for {{ name }}">
+
+                View citation ↗
+
+              </button>
+
+
+            </div>
+
+
+
+            <!-- Full Citation Dialog -->
+
+            <dialog
+
+              id="book-{{ loop.index }}"
+
+              aria-labelledby="book-title-{{ loop.index }}">
+
+
+              <h3 id="book-title-{{ loop.index }}">
+
+                {{ name }}
+
+              </h3>
+
+
+              <p>
+
+                {{ cite }}
+
+              </p>
+
+
+              <form method="dialog">
+
+                <button>Close</button>
+
+              </form>
+
+
+            </dialog>
+
+
+          </article>
+
+
+        {% endfor %}
+
+
+      </div>
+
+
+    </section>
+
+
+  </div>
+
+
+
+  <!-- ================================================
+       03. JOURNAL ARTICLES
+       ================================================ -->
+
+  <section class="fp-journals">
+
+
+    <!-- Journal Header -->
+
+    <div class="fp-head">
+
+
+      <h2>
+
+        <i>03</i>
+
+        Journal Articles
+
+      </h2>
+
+
+
+      <!-- Pagination Controls -->
+
+      <div class="fp-controls" hidden>
+
+
+        <output aria-live="polite"></output>
+
+
+        <button
+
+          type="button"
+
+          aria-label="Previous articles">
+
+          ‹
+
+        </button>
+
+
+        <button
+
+          type="button"
+
+          aria-label="Next articles">
+
+          ›
+
+        </button>
+
+
+        <button type="button">
+
+          All
+
+        </button>
+
+
+      </div>
+
+
+    </div>
+
+
+
+    <!-- Journal Article List -->
+
+    <div class="fp-list">
+
+
+      {% for p in articles %}
+
+
+        {# Support original HTML and Markdown citations #}
+
+        {% set text = p.cite
+          |replace('<em>', '*')
+          |replace('</em>', '*')
+          |striptags
+        %}
+
+
+        {% set author, sep, rest =
+          text.partition(' (')
+        %}
+
+
+        {% set year, sep2, body =
+          rest.partition('). ')
+        %}
+
+
+        {% set parts = body.split('*') %}
+
+
+
+        <article class="fp-entry">
+
+
+          {% if year.isdigit()
+                and sep2
+                and parts|length == 3 %}
+
+
+            <!-- Publication Year -->
+
+            <time>
+
+              {{ year }}
+
+            </time>
+
+
+
+            <!-- Article Details -->
+
+            <div>
+
+
+              <h3>
+
+                {{ parts[0]|trim }}
+
+              </h3>
+
+
+              <p>
+
+                {{ author|trim }}
+
+                ·
+
+                <em>{{ parts[1]|trim }}</em>{{ parts[2] }}
+
+              </p>
+
+
+            </div>
+
+
+
+          {% else %}
+
+
+            <!-- Preserve Original Citation as Fallback -->
+
+            <div style="
+              grid-column: 1 / -1;
+              border: 0;
+              padding: 0;
+            ">
+
+              {{ p.cite|striptags }}
+
+            </div>
+
+
+          {% endif %}
+
+
+        </article>
+
+
+      {% endfor %}
+
+
+    </div>
+
+
+  </section>
+
+
+</div>
+
+
+
+<!-- ==================================================
+     JavaScript
+     ================================================== -->
+
+<script>
+
+(() => {
+
+
+  const root = document.querySelector('.fw-pubs');
+
+
+
+  /* ================================================
+     1. Book Citation Dialogs
+     ================================================ */
+
+  root.querySelectorAll(
+
+    '.fp-volume [aria-controls]'
+
+  ).forEach(button => {
+
+
+    button.onclick = () => {
+
+      const dialogId =
+        button.getAttribute('aria-controls');
+
+
+      document
+        .getElementById(dialogId)
+        .showModal();
+
+    };
+
+
+  });
+
+
+
+  /* ================================================
+     2. Journal Article Pagination
+     ================================================ */
+
+  const rows = [
+
+    ...root.querySelectorAll('.fp-entry')
+
+  ];
+
+
+  /* Articles displayed per page */
+
+  const size = 6;
+
+
+  const count = rows.length;
+
+
+  if (count <= size) return;
+
+
+
+  const controls =
+    root.querySelector('.fp-controls');
+
+
+  const range =
+    controls.querySelector('output');
+
+
+  const [prev, next, all] =
+    controls.querySelectorAll('button');
+
+
+
+  let start = 0;
+
+  let showAll = false;
+
+
+
+  /* ================================================
+     3. Render Current Articles
+     ================================================ */
+
+  function draw() {
+
+
+    const end = Math.min(
+
+      start + size,
+
+      count
+
+    );
+
+
+    rows.forEach((row, i) => {
+
+
+      row.hidden =
+
+        !showAll &&
+
+        (i < start || i >= end);
+
+
+    });
+
+
+
+    range.textContent = showAll
+
+      ? count + ' articles'
+
+      : (start + 1)
+        + '–'
+        + end
+        + ' of '
+        + count;
+
+
+
+    prev.disabled =
+
+      showAll || start === 0;
+
+
+
+    next.disabled =
+
+      showAll || end === count;
+
+
+
+    all.textContent = showAll
+
+      ? size + ' per page'
+
+      : 'All ' + count;
+
+
+  }
+
+
+
+  /* ================================================
+     4. Previous Page
+     ================================================ */
+
+  prev.onclick = () => {
+
+
+    start = Math.max(
+
+      0,
+
+      start - size
+
+    );
+
+
+    draw();
+
+
+  };
+
+
+
+  /* ================================================
+     5. Next Page
+     ================================================ */
+
+  next.onclick = () => {
+
+
+    if (start + size < count) {
+
+      start += size;
+
+    }
+
+
+    draw();
+
+
+  };
+
+
+
+  /* ================================================
+     6. Show All Articles
+     ================================================ */
+
+  all.onclick = () => {
+
+
+    showAll = !showAll;
+
+
+    draw();
+
+
+  };
+
+
+
+  controls.hidden = false;
+
+
+  draw();
+
+
+})();
+
+</script>
+
+
+{% endblock %}

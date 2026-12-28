@@ -1,152 +1,1316 @@
 {% extends "base.html" %}
-{% block title %}Selected Invited Talks, Workshops & Panels — Fanmei Wang{% endblock %}
+{% block title %}Presentations — Fanmei Wang, PhD{% endblock %}
 
 {% block extra_css %}
 <style>
-  :root{
-    --brand:#004F59;
-    --ink:#0f3a3f;
-    --muted:#5f6d72;
-    --chip:#E3B25F;     /* 黄底白字标签 */
-    --line:#e9ecef;
-    --title-brown:#5B3B1F; /* 深褐色 */
-  }
 
-  /* 隐藏可能的顶部横幅占位 */
-  .pub-hero, .page-hero, .hero-cover, .page-cover, .masthead, .header-sky { display:none !important; }
+/* =========================================================
+   1. PAGE LAYOUT
+   ========================================================= */
 
-  /* === 三栏布局：左/中/右 ===
-     中栏加宽：容器 1600px、侧栏 320px → 中间更宽 */
-  .wrap{
-    max-width:1600px;
-    margin:0 auto;
-    padding:24px 16px 64px;
-    display:grid;
-    grid-template-columns:320px 1fr 320px;
-    gap:24px;
-    align-items:start;
-  }
+html,body{
+  height:auto;
+  background:#f5ead5;
+}
 
- 
-  .page-title{
-  grid-column:1 / -1;
-  margin:0 0 10px;
-  text-align:center;
-  color:#364247;
-  font-weight:700;        /* 半粗，介于常规与粗体之间 */
-  letter-spacing:.2px;
-  font-size:2.1rem;
+body{
+  padding-inline:0;
+}
+
+#fp{
+  --ink:#283139;
+  --gold:#84580c;
+  --light:#ffda91;
+  --line:#deceab;
+
+  width:min(92%,100rem);
+  margin:1.8rem auto;
+  color:var(--ink);
+
+  font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+  line-height:1.4;
+}
+
+#fp *{
+  box-sizing:border-box;
+}
+
+#fp [hidden]{
+  display:none;
+}
+
+#fp :is(h1,h2,h3,p){
+  margin:0;
+  line-height:1.35;
+  color:inherit;
+}
+
+#fp button{
+  font:inherit;
+  color:inherit;
+  background:none;
+  border:0;
+  padding:0;
+  text-align:left;
+  cursor:pointer;
+  transition:background .2s,color .2s;
+}
+
+#fp :focus-visible{
+  outline:3px solid #c38720;
+  outline-offset:2px;
 }
 
 
-  /* 中栏滚动（和 Publications 右栏滚动类似） */
-  .center{
-    max-height:calc(100vh - 160px);
-    overflow:auto;
-    padding-right:.5rem;
-    scrollbar-gutter:stable;
-    scroll-behavior:smooth;
-  }
-  .center::-webkit-scrollbar{ width:10px; }
-  .center::-webkit-scrollbar-thumb{ background:#c9d4d9; border-radius:8px; }
-  .center::-webkit-scrollbar-track{ background:transparent; }
+/* =========================================================
+   2. PAGE TITLE
+   ========================================================= */
 
-  /* 海报与照片（两侧） */
-  .poster{
-    width:100%; border-radius:14px;
-    box-shadow:0 10px 24px rgba(0,0,0,.12); object-fit:cover;
+#fp .heading{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+
+#fp .heading::after{
+  content:"";
+  height:1px;
+  flex:1;
+  background:#c7a569;
+}
+
+#fp h1{
+  font-size:clamp(1.85rem,2.2vw,2.25rem);
+}
+
+
+/* =========================================================
+   3. SHARED CARD STYLE
+   ========================================================= */
+
+#fp .fp-card{
+  margin-top:1.1rem;
+  background:#fffefb;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 2px 5px #6243121c;
+}
+
+#fp .link{
+  color:var(--gold);
+  font-weight:700;
+  white-space:nowrap;
+  min-height:44px;
+}
+
+#fp .link:hover{
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+
+/* =========================================================
+   4. LATEST CONFERENCE PRESENTATION — 4S 2026
+   ========================================================= */
+
+#fp .latest{
+  display:flex;
+  align-items:center;
+  gap:1.4rem;
+  padding:1rem 1.6rem;
+}
+
+#fp .cover{
+  width:6rem;
+  height:7.6rem;
+  object-fit:contain;
+  background:#30383f;
+  border-radius:9px;
+  padding:4px;
+  flex:none;
+}
+
+#fp .intro{
+  flex:1;
+}
+
+#fp .fp-tag{
+  color:var(--gold);
+  font-size:.85rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+}
+
+#fp .intro h2{
+  font-size:1.6rem;
+  margin-top:.35rem;
+}
+
+#fp .intro h3{
+  font-size:1.13rem;
+}
+
+#fp .fp-meta{
+  margin-top:.5rem;
+  color:#46545e;
+  font-size:1rem;
+}
+
+
+/* =========================================================
+   5. HARVARD UNIVERSITY
+   ========================================================= */
+
+#fp .harvard{
+  display:grid;
+  grid-template-columns:58% 42%;
+  background:#30383f;
+  color:white;
+}
+
+#fp .copy{
+  padding:1.6rem 2rem 1rem;
+}
+
+#fp .copy h2{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  color:var(--light);
+  font-size:clamp(1.65rem,2.5vw,2.55rem);
+}
+
+#fp .copy small{
+  font-size:1.2rem;
+}
+
+#fp .role{
+  font-size:1.12rem;
+  padding:.2rem 0 1rem;
+  border-bottom:1px solid #ffffff40;
+  margin-bottom:.4rem;
+}
+
+
+/* Harvard presentation entries */
+
+#fp .event{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:.25rem 1rem;
+  width:100%;
+  padding:.8rem 0;
+}
+
+#fp .event span{
+  color:var(--light);
+  font-weight:700;
+}
+
+#fp .event strong{
+  grid-column:1;
+  font-size:1.16rem;
+  line-height:1.32;
+}
+
+#fp .event::after{
+  content:"›";
+  grid-area:1/2/3/3;
+  align-self:center;
+  color:var(--light);
+  font-size:1.6rem;
+}
+
+#fp .event:hover{
+  background:#ffffff0d;
+}
+
+
+/* =========================================================
+   6. HARVARD PHOTO GALLERY
+   ========================================================= */
+
+#fp .gallery{
+  position:relative;
+  min-height:24rem;
+  background:#232a30;
+}
+
+#fp .zoom{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  cursor:zoom-in;
+}
+
+#fp #photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:65% 50%;
+}
+
+#fp #photo.fit{
+  object-fit:contain;
+  padding-bottom:4.2rem;
+}
+
+#fp .controls{
+  position:absolute;
+  inset:auto 1rem 1rem;
+  display:flex;
+  align-items:center;
+  background:#20272df2;
+  color:white;
+  padding-left:1rem;
+  border-radius:9px;
+}
+
+#fp .controls span{
+  margin-left:auto;
+  padding:0 .6rem;
+}
+
+#fp .controls button,
+#fp .close{
+  width:44px;
+  height:44px;
+  text-align:center;
+  color:var(--light);
+  font-size:1.65rem;
+}
+
+#fp .controls button:hover{
+  background:#ffffff24;
+}
+
+
+/* =========================================================
+   7. MORE PRESENTATIONS
+   ========================================================= */
+
+#fp .more{
+  display:flex;
+  align-items:center;
+  gap:1.2rem;
+  margin-top:1.45rem;
+}
+
+#fp .more h2{
+  flex:1;
+  font-size:1.5rem;
+}
+
+#fp .schools{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:1.2rem 0;
+  margin-top:.65rem;
+}
+
+#fp .school{
+  padding:.4rem 1.5rem;
+}
+
+#fp .school+.school{
+  border-left:1px solid var(--line);
+}
+
+#fp .school b{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.35rem;
+  font-size:1.2rem;
+}
+
+#fp .school small{
+  color:var(--gold);
+  font-size:.94rem;
+  white-space:nowrap;
+}
+
+#fp .school span{
+  display:block;
+  margin-top:.45rem;
+  color:#46545e;
+}
+
+#fp .school:hover b{
+  color:var(--gold);
+}
+
+
+/* =========================================================
+   8. POP-UP WINDOWS
+   ========================================================= */
+
+#fp dialog{
+  width:min(92vw,49rem);
+  max-height:88vh;
+  max-height:88dvh;
+  overflow:auto;
+  border:none;
+  border-radius:15px;
+  padding:0;
+  color:var(--ink);
+  background:white;
+}
+
+#fp dialog::backdrop{
+  background:#151b21ba;
+}
+
+#fp .bar{
+  position:sticky;
+  top:0;
+  background:#30383f;
+  color:var(--light);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.5rem 1rem;
+}
+
+#fp .bar h2{
+  font-size:1.25rem;
+}
+
+#fp .pane{
+  padding:1.4rem;
+}
+
+#fp .pane p{
+  margin-top:.8rem;
+  line-height:1.55;
+}
+
+#fp #large{
+  max-height:68vh;
+  margin:auto;
+  object-fit:contain;
+}
+
+#fp .pane a{
+  display:block;
+  background:none;
+  color:var(--gold);
+  text-decoration:underline;
+}
+
+
+/* =========================================================
+   9. PRESENTATION FILTERS
+   ========================================================= */
+
+#fp select{
+  font:inherit;
+  max-width:100%;
+  padding:.5rem;
+  border:1px solid #c7a569;
+  border-radius:6px;
+}
+
+#fp article{
+  margin-top:1rem;
+  padding-top:1rem;
+  border-top:1px solid var(--line);
+}
+
+#fp article h3{
+  font-size:1.1rem;
+  margin-top:.35rem;
+}
+
+
+/* =========================================================
+   10. ADDITIONAL PHOTOS
+   ========================================================= */
+
+#fp .thumbs{
+  display:flex;
+  gap:.6rem;
+  margin-top:1.4rem;
+}
+
+#fp .thumbs a{
+  flex:1;
+}
+
+#fp .thumbs img{
+  width:100%;
+  height:7rem;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+
+/* =========================================================
+   11. TABLET LAYOUT
+   ========================================================= */
+
+@media(max-width:62rem){
+
+  #fp .harvard,
+  #fp .schools{
+    grid-template-columns:1fr;
   }
 
-  /* 缩略图更大：两列、比例 16:10 */
-  .thumbs{
-    display:grid; grid-template-columns:repeat(2,1fr);
-    gap:12px; margin-top:14px;
+  #fp .gallery{
+    min-height:0;
+    height:clamp(18rem,62vw,29rem);
   }
-  .thumbs img{
-    width:100%; aspect-ratio:16/10; object-fit:cover;
-    border-radius:10px; box-shadow:0 6px 16px rgba(0,0,0,.10);
+
+  #fp .school+.school{
+    border:0;
+    border-top:1px solid var(--line);
+  }
+
+  #fp .schools{
+    padding:0;
+  }
+
+  #fp .school{
+    padding:1rem 1.3rem;
+  }
+
+}
+
+
+/* =========================================================
+   12. MOBILE LAYOUT
+   ========================================================= */
+
+@media(max-width:44rem){
+
+  #fp .latest{
     display:block;
+    padding:1rem;
   }
 
-  /* 中间列表：每条独立白卡 + 黄标签；文本不加粗 */
-  .talk-list{ display:grid; gap:12px; }
-  .talk-card{
-    background:#fff; border:1px solid var(--line); border-radius:14px;
-    box-shadow:0 8px 22px rgba(0,0,0,.06); padding:14px 16px;
+  #fp .cover{
+    float:right;
+    margin:0 0 .6rem .6rem;
+    width:4rem;
+    height:5.3rem;
   }
-  .talk-type{
-    display:inline-block; padding:.22rem .6rem; border-radius:999px;
-    background:var(--chip); color:#fff; font-weight:900; letter-spacing:.3px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
-  }
-  .talk-cite{
-    margin:.45rem 0 0; color:#2f4a4f;
-    font-size:1rem; line-height:1.6; font-weight:400;
-  }
-  .talk-meta{ margin:.1rem 0 0; color:#7a8a8f; font-size:.94rem; }
 
-  /* 窄屏：单列堆叠，取消中栏独立滚动 */
-  @media (max-width:1100px){
-    .wrap{ grid-template-columns:1fr; }
-    .page-title{ grid-column:1; }
-    .center{ max-height:none; overflow:visible; padding-right:0; }
+  #fp .copy{
+    padding:1.2rem;
   }
+
+  #fp .copy h2{
+    flex-wrap:wrap;
+  }
+
+  #fp .controls{
+    inset:auto .5rem .5rem;
+    padding-left:.55rem;
+    font-size:.85rem;
+  }
+
+  #fp .controls span{
+    padding:0 .25rem;
+  }
+
+  #fp .more{
+    gap:.6rem;
+  }
+
+  #fp .more h2{
+    font-size:1.24rem;
+  }
+
+  #fp .school b{
+    flex-wrap:wrap;
+  }
+
+  #fp .pane{
+    padding:1rem;
+  }
+
+}
+
 </style>
 {% endblock %}
 
+
 {% block content %}
-<main class="wrap">
-  <h1 class="page-title">Selected Invited Talks, Workshops &amp; Panels</h1>
 
-  <!-- 左侧：海报 + 照片 -->
-  <aside>
-    {% if posters and posters|length > 0 %}
-      <img class="poster" src="{{ url_for('static', filename='img/presentation/' ~ posters[0]) }}" alt="Poster">
-    {% endif %}
-    {% if left_photos and left_photos|length > 0 %}
-      <div class="thumbs">
-        {% for f in left_photos %}
-          <img src="{{ url_for('static', filename='img/presentation/' ~ f) }}" alt="Photo {{ loop.index }}">
-        {% endfor %}
-      </div>
-    {% endif %}
-  </aside>
+{# ========================================================
+   IMAGE SETTINGS
+   ======================================================== #}
 
-  <!-- 中间：Talk 卡片列表（黄底白字类型徽章） -->
-  <section class="center">
-    <div class="talk-list">
-      {% for t in talks %}
-        {% set venue_l = (t.venue or '')|lower %}
-        {% set title_l = (t.title or '')|lower %}
-        {% set auto_type = (
-            'Workshop' if 'workshop' in venue_l or 'workshop' in title_l else
-            'Panel'    if 'panel' in venue_l or 'discussant' in title_l or 'panel' in title_l else
-            'Invited Talk' if 'seminar' in venue_l or 'presentations' in venue_l or 'lecture' in venue_l else
-            'Talk'
-        ) %}
-        <article class="talk-card">
-          <span class="talk-type">{{ t.type or auto_type }}</span>
-          <p class="talk-cite">
-            {{ t.title }} — {{ t.venue }}{% if t.city %} — {{ t.city }}{% endif %}
-          </p>
-          {% if t.date %}<p class="talk-meta">{{ t.date }}</p>{% endif %}
-        </article>
-      {% endfor %}
+{% set path = 'img/presentation/' %}
+
+{% set gallery = right_photos + posters %}
+
+{% set labels = [
+  'Fanmei Wang presenting at the Fairbank Center',
+  'Discussion at Harvard University',
+  'Fairbank Center research presentation',
+  'Visiting Scholar Presentations · May 1, 2018',
+  'Fairbank Center event notice · April 26, 2018'
+] %}
+
+
+{# ========================================================
+   FEATURED UNIVERSITIES
+   ======================================================== #}
+
+{% set schools = [
+
+  (
+    'Zhejiang University',
+    '2019',
+    'Research talk & workshop'
+  ),
+
+  (
+    'Tsinghua University',
+    '2017',
+    'Guest lecture, Schwarzman College'
+  ),
+
+  (
+    'Peking University',
+    '2013',
+    'Guest lecture, American Studies Center'
+  )
+
+] %}
+
+
+{# ========================================================
+   ADDITIONAL PRESENTATION RECORDS
+   ======================================================== #}
+
+{% set records = [
+
+  (
+    'Zhejiang University',
+    'Research Talk',
+    'April 29, 2019',
+    'Human Resource Management for Ethnic Minority Employees in Organizations in Chinese Minority-Inhabited Regions: A Case Study in the Tibetan Autonomous Region',
+    'Institute for Advanced Study in Humanities and Social Sciences · Hangzhou · Chinese'
+  ),
+
+  (
+    'Zhejiang University',
+    'Workshop',
+    'April 28, 2019',
+    'How to Conduct Human Resources Management-Related Studies in China?',
+    'Department of Sociology · Hangzhou · Chinese'
+  ),
+
+  (
+    'Tsinghua University',
+    'Guest Lecture',
+    'February 2, 2017',
+    'Chinese Ethnic Policies: An International Comparative Perspective',
+    'Schwarzman College · Beijing · English'
+  ),
+
+  (
+    'Minzu University of China',
+    'Conference Presentation',
+    'December 24, 2016',
+    'Chinese Ethnic Issues in the Context of One Belt, One Road Initiative',
+    'Cultural Diversity and Construction of One Belt, One Road · Beijing · Chinese'
+  ),
+
+  (
+    'State Ethnic Affairs Commission of China',
+    'Research Talk',
+    'November 6, 2016',
+    'Affirmative Action – The Historical Development and Social Influence of Preferential Policies for Ethnic Minorities in the United States',
+    'Department of Policies and Regulations · Beijing · Chinese'
+  ),
+
+  (
+    'University of Science and Technology Beijing',
+    'Seminar',
+    'June 9, 2016',
+    'Cross-Cultural Management',
+    'Seminar for MBA students from Manchester Metropolitan University · Beijing · English'
+  ),
+
+  (
+    'Peking University',
+    'Guest Lecture',
+    '2013',
+    'Race and Ethnicity in America',
+    'American Studies Center · Beijing · Chinese'
+  )
+
+] %}
+
+
+<div id="fp">
+
+  <!-- =====================================================
+       PAGE TITLE
+       ===================================================== -->
+
+  <h1 class="heading">Presentations</h1>
+
+
+  <!-- =====================================================
+       SECTION 1 — 4S CONFERENCE 2026
+       ===================================================== -->
+
+  <section class="fp-card latest">
+
+    <img
+      class="cover"
+      alt=""
+      src="{{ url_for('static',filename=path ~ '4s-2026-cover.png') }}"
+      onerror="this.hidden=true"
+    >
+
+    <div class="intro">
+
+      <p class="fp-tag">
+        4S 2026 · Latest Conference Presentation
+      </p>
+
+      <h2>
+        Before the Decision
+      </h2>
+
+      <h3>
+        Pre-Decisional Administrative Power in Automated
+        Institutional Environments
+      </h3>
+
+      <p class="fp-meta">
+        Society for Social Studies of Science Annual Meeting
+        · Toronto, Canada · October 8, 2026
+      </p>
+
     </div>
+
+    <button
+      class="link"
+      data-pane="abstract">
+      View abstract →
+    </button>
+
   </section>
 
-  <!-- 右侧：海报 + 照片 -->
-  <aside>
-    {% if posters and posters|length > 1 %}
-      <img class="poster" src="{{ url_for('static', filename='img/presentation/' ~ posters[1]) }}" alt="Poster">
-    {% endif %}
-    {% if right_photos and right_photos|length > 0 %}
-      <div class="thumbs">
-        {% for f in right_photos %}
-          <img src="{{ url_for('static', filename='img/presentation/' ~ f) }}" alt="Photo {{ loop.index }}">
-        {% endfor %}
+
+  <!-- =====================================================
+       SECTION 2 — HARVARD UNIVERSITY
+       ===================================================== -->
+
+  <section class="fp-card harvard">
+
+    <!-- Left side: academic activities -->
+
+    <div class="copy">
+
+      <h2>
+        Harvard University
+        <small>2018</small>
+      </h2>
+
+      <p class="role">
+        Visiting Scholar, Fairbank Center for Chinese Studies
+      </p>
+
+
+      <!-- Harvard Presentation 1 -->
+
+      <button
+        class="event"
+        data-image="3">
+
+        <span>
+          May · Fairbank Center Visiting Scholar Presentations
+        </span>
+
+        <strong>
+          A New Perspective in Analyzing China Ethnic-related
+          Employment Issues
+        </strong>
+
+      </button>
+
+
+      <!-- Harvard Presentation 2 -->
+
+      <button
+        class="event"
+        data-image="4">
+
+        <span>
+          April · Fairbank Center Affiliate Presentations
+        </span>
+
+        <strong>
+          Career Development for Ethnic Minority Employees:
+          A Case Study in the Tibetan Autonomous Region
+        </strong>
+
+      </button>
+
+
+      <!-- Harvard Panel Discussant -->
+
+      <button
+        class="event"
+        data-pane="panel">
+
+        <span>
+          February · Panel Discussant,
+          Harvard East Asia Society Conference
+        </span>
+
+        <strong>
+          (De)constructing Myths of Migration
+        </strong>
+
+      </button>
+
+    </div>
+
+
+    <!-- Right side: Harvard photographs and posters -->
+
+    <div class="gallery">
+
+      <button
+        class="zoom"
+        aria-label="Enlarge current photo or poster">
+
+        <img
+          id="photo"
+          src="{{ url_for('static',filename=path ~ gallery[0]) }}"
+          alt="{{ labels[0] }}"
+        >
+
+      </button>
+
+
+      <div class="controls">
+
+        <b>
+          Photos &amp; posters
+        </b>
+
+        <span
+          id="count"
+          aria-live="polite">
+          1 / {{ gallery|length }}
+        </span>
+
+        <button
+          id="prev"
+          aria-label="Previous image">
+          ‹
+        </button>
+
+        <button
+          id="next"
+          aria-label="Next image">
+          ›
+        </button>
+
       </div>
-    {% endif %}
-  </aside>
-</main>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       SECTION 3 — MORE PRESENTATIONS
+       ===================================================== -->
+
+  <div class="more">
+
+    <h2 class="heading">
+      More Presentations
+    </h2>
+
+    <button
+      class="link"
+      data-filter="">
+      View all {{ records|length }} →
+    </button>
+
+  </div>
+
+
+  <div class="fp-card schools">
+
+    {% for school,year,description in schools %}
+
+      <button
+        class="school"
+        data-filter="{{ school }}">
+
+        <b>
+          {{ school }}
+          <small>{{ year }} ›</small>
+        </b>
+
+        <span>
+          {{ description }}
+        </span>
+
+      </button>
+
+    {% endfor %}
+
+  </div>
+
+
+  <!-- =====================================================
+       POP-UP WINDOW
+       ===================================================== -->
+
+  <dialog
+    id="popup"
+    aria-labelledby="popTitle">
+
+    <div class="bar">
+
+      <h2 id="popTitle"></h2>
+
+      <button
+        class="close"
+        aria-label="Close"
+        autofocus>
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- ===================================================
+         4S CONFERENCE ABSTRACT
+         =================================================== -->
+
+    <div
+      class="pane"
+      id="abstract"
+      data-title="4S 2026 · Abstract"
+      hidden>
+
+      <h3>
+        Before the Decision: Pre-Decisional Administrative
+        Power in Automated Institutional Environments
+      </h3>
+
+      <p>
+        <strong>Fanmei Wang</strong> · Independent Scholar
+      </p>
+
+      <p>
+        What can a public official see, question or change by
+        the time a case reaches them? I examine how automated
+        systems and administrative rules shape the evidence
+        officials receive and the routes a case can take.
+      </p>
+
+      <p>
+        Drawing on Australia’s Robodebt scheme and the UK’s
+        visa streaming system, I trace how income estimates
+        and risk labels shaped the review of individual cases.
+        I also examine what the available evidence on GOV.UK
+        Chat can tell us about the relationship between
+        automated guidance and case handling.
+      </p>
+
+      <p>
+        <small>
+          The views expressed are my own and do not represent
+          those of my employer.
+        </small>
+      </p>
+
+    </div>
+
+
+    <!-- ===================================================
+         HARVARD PANEL DISCUSSANT
+         =================================================== -->
+
+    <div
+      class="pane"
+      id="panel"
+      data-title="Harvard East Asia Society"
+      hidden>
+
+      <h3>
+        (De)constructing Myths of Migration
+      </h3>
+
+      <p>
+        <strong>Panel Discussant</strong> · February 2018
+      </p>
+
+      <p>
+        21st Annual Graduate Conference
+        · (De)constructing Boundaries
+
+        <br>
+
+        Harvard University
+      </p>
+
+    </div>
+
+
+    <!-- ===================================================
+         PHOTO AND POSTER VIEWER
+         =================================================== -->
+
+    <div
+      class="pane"
+      id="viewer"
+      data-title="Harvard University · 2018"
+      hidden>
+
+      <a
+        id="original"
+        target="_blank"
+        rel="noopener">
+
+        <img
+          id="large"
+          alt=""
+        >
+
+        <p>
+          Open full-size image ↗
+        </p>
+
+      </a>
+
+    </div>
+
+
+    <!-- ===================================================
+         FULL PRESENTATION ARCHIVE
+         =================================================== -->
+
+    <div
+      class="pane"
+      id="archive"
+      data-title="More Presentations"
+      hidden>
+
+      <select
+        id="filter"
+        aria-label="Filter by institution or presentation type">
+
+        <option value="">
+          All {{ records|length }} presentations
+        </option>
+
+
+        <optgroup label="Institution">
+
+          {% for school in records|map(attribute=0)|unique %}
+
+            <option>{{ school }}</option>
+
+          {% endfor %}
+
+        </optgroup>
+
+
+        <optgroup label="Type">
+
+          {% for kind in records|map(attribute=1)|unique %}
+
+            <option>{{ kind }}</option>
+
+          {% endfor %}
+
+        </optgroup>
+
+      </select>
+
+
+      <!-- Presentation records -->
+
+      {% for school,kind,date,title,info in records %}
+
+        <article
+          data-school="{{ school }}"
+          data-kind="{{ kind }}">
+
+          <b style="color:var(--gold)">
+            {{ school }} · {{ date }}
+          </b>
+
+          <h3>
+            {{ title }}
+          </h3>
+
+          <div class="fp-meta">
+            {{ kind }} · {{ info }}
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+
+      <!-- Additional original photographs -->
+
+      <div class="thumbs">
+
+        {% for file in left_photos %}
+
+          <a
+            href="{{ url_for('static',filename=path ~ file) }}"
+            target="_blank"
+            rel="noopener">
+
+            <img
+              loading="lazy"
+              src="{{ url_for('static',filename=path ~ file) }}"
+              alt="Open presentation photo {{ loop.index }}"
+            >
+
+          </a>
+
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+</div>
+
+
+<!-- =======================================================
+     JAVASCRIPT — INTERACTIVE FUNCTIONS
+     ======================================================= -->
+
+<script>
+
+(() => {
+
+  const root = document.getElementById('fp');
+
+  const $ = s => root.querySelector(s);
+
+  const all = s => root.querySelectorAll(s);
+
+  const popup = $('#popup');
+
+  const filter = $('#filter');
+
+
+  /* =======================================================
+     IMAGE LIST
+     ======================================================= */
+
+  const images = [
+
+    {% for file in gallery %}
+
+      {{ url_for('static',filename=path ~ file)|tojson }},
+
+    {% endfor %}
+
+  ];
+
+  const labels = {{ labels|tojson }};
+
+  let i = 0;
+
+
+  /* =======================================================
+     OPEN POP-UP
+     ======================================================= */
+
+  function show(id) {
+
+    all('.pane').forEach(p => {
+
+      p.hidden = p.id !== id;
+
+    });
+
+    $('#popTitle').textContent =
+      $('#' + id).dataset.title;
+
+    popup.showModal();
+
+    popup.scrollTop = 0;
+
+  }
+
+
+  /* =======================================================
+     PREVIOUS / NEXT PHOTO
+     ======================================================= */
+
+  function slide(step) {
+
+    i = (i + step + images.length) % images.length;
+
+    $('#photo').src = images[i];
+
+    $('#photo').alt = labels[i];
+
+    $('#photo').classList.toggle('fit', i >= 3);
+
+    $('#count').textContent =
+      (i + 1) + ' / ' + images.length;
+
+  }
+
+
+  /* =======================================================
+     ENLARGE IMAGE
+     ======================================================= */
+
+  function enlarge(n) {
+
+    $('#large').src = images[n];
+
+    $('#large').alt = labels[n];
+
+    $('#original').href = images[n];
+
+    show('viewer');
+
+    $('#popTitle').textContent = labels[n];
+
+  }
+
+
+  /* =======================================================
+     FILTER PRESENTATIONS
+     ======================================================= */
+
+  function applyFilter() {
+
+    const v = filter.value;
+
+    all('article').forEach(a => {
+
+      a.hidden =
+        !!v &&
+        v !== a.dataset.school &&
+        v !== a.dataset.kind;
+
+    });
+
+    $('.thumbs').hidden = !!v;
+
+  }
+
+
+  /* =======================================================
+     GALLERY CONTROLS
+     ======================================================= */
+
+  $('#prev').onclick = () => slide(-1);
+
+  $('#next').onclick = () => slide(1);
+
+  $('.zoom').onclick = () => enlarge(i);
+
+
+  /* Keyboard navigation */
+
+  $('.gallery').onkeydown = e => {
+
+    if (e.key === 'ArrowLeft') {
+      slide(-1);
+    }
+
+    if (e.key === 'ArrowRight') {
+      slide(1);
+    }
+
+  };
+
+
+  /* =======================================================
+     HARVARD POSTERS
+     ======================================================= */
+
+  all('[data-image]').forEach(b => {
+
+    b.onclick = () => enlarge(+b.dataset.image);
+
+  });
+
+
+  /* =======================================================
+     ABSTRACT AND PANEL DETAILS
+     ======================================================= */
+
+  all('[data-pane]').forEach(b => {
+
+    b.onclick = () => show(b.dataset.pane);
+
+  });
+
+
+  /* =======================================================
+     UNIVERSITY CARDS AND VIEW ALL
+     ======================================================= */
+
+  all('[data-filter]').forEach(b => {
+
+    b.onclick = () => {
+
+      filter.value = b.dataset.filter;
+
+      applyFilter();
+
+      show('archive');
+
+    };
+
+  });
+
+
+  /* Dropdown filter */
+
+  filter.onchange = applyFilter;
+
+
+  /* =======================================================
+     CLOSE POP-UP
+     ======================================================= */
+
+  $('.close').onclick = () => {
+
+    popup.close();
+
+  };
+
+
+  /* Click outside the pop-up */
+
+  popup.onclick = e => {
+
+    if (e.target === popup) {
+
+      popup.close();
+
+    }
+
+  };
+
+})();
+
+</script>
+
 {% endblock %}

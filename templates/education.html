@@ -1,193 +1,1245 @@
 {% extends "base.html" %}
-{% block title %}Education | Fanmei Wang{% endblock %}
+
+{% block title %}Education — Fanmei Wang, PhD{% endblock %}
 
 {% block extra_css %}
 <style>
-  :root{
-    --ink:#0f3a3f;
-    --accent:#0B6B74;
-    --card:#FFF6DA;          /* 浅黄色卡片底色 */
-    --sep:#e9ecef;
-    --shadow:0 6px 16px rgba(0,0,0,.06);
+
+  /* ====================================================
+     1. 页面整体背景
+  ==================================================== */
+
+  html, body {
+    height: auto;
+    margin: 0;
+    background: #F5E9D3;
   }
 
-  .page{ max-width:1100px; margin:48px auto 72px; padding:0 1rem; }
-  .page-title{
-    text-align:center; color:var(--accent); font-weight:900;
-    font-size:2.2rem; margin:0 0 18px;
+  body {
+    padding: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
   }
 
-  /* 列表整体间距更紧凑 */
-  .edu-list{ display:flex; flex-direction:column; gap:14px; margin:0 0 20px; }
 
-  /* —— 无课程的普通卡片 —— */
-  .edu-card{
-    display:flex; gap:14px; align-items:flex-start;
-    background:var(--card); border-radius:14px; box-shadow:var(--shadow);
-    padding:14px 16px;
+  /* ====================================================
+     2. 页面主体和页脚
+  ==================================================== */
+
+  body > #content {
+    flex: 1 0 auto;
+    min-width: 0;
+    padding-block: clamp(1.5rem, 4vh, 3rem);
   }
 
-  /* LOGO：不再有外框，仅图片本身占位对齐 */
-  .edu-logo{
-    width:96px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  body > .site-footer {
+    margin-top: 0 !important;
+    flex-shrink: 0;
+    padding-inline: 0;
   }
-  .edu-logo img{ max-width:96px; max-height:64px; display:block; }
 
-  .edu-body{ flex:1; }
-  .school{
-    margin:0 0 2px; color:#12363C; font-weight:900;
-    font-size:1.45rem;            /* 学校更大 */
-    letter-spacing:.2px;
-  }
-  .degree-line{ display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; margin:0 0 2px; }
-  .degree{
-    font-weight:900; color:#234047;
-    font-size:1.12rem;            /* 学位更大 */
-  }
-  .detail{ margin:0; color:#4b5d61; font-style:italic; font-size:.98rem; }
+  .fw-education,
+  body > .site-footer > .container {
 
-  .badge{
-    display:inline-block; padding:.16rem .46rem; border-radius:999px;
-    font-size:.8rem; font-weight:800;
-  }
-  .badge--ongoing{ background:#FFE0A8; border:1px solid #E5C07A; color:#744F12; }
-  .badge--done{ background:#DFF3E7; border:1px solid #9BD5B7; color:#0d5d3b; }
+    width: min(92%, 104rem);
+    max-width: none;
 
-  /* —— 有课程的卡片：点击抽屉，右侧出现列表 —— */
-  details.drawer-side{
-    background:var(--card); border-radius:14px; box-shadow:var(--shadow);
-    display:grid; grid-template-columns: 1fr 320px; overflow:hidden;
-  }
-  details.drawer-side > summary{
-    grid-column:1 / 2;
-    list-style:none; cursor:pointer; user-select:none;
-    padding:14px 16px;                    /* 上下留白更窄 */
-    display:grid; grid-template-columns:96px 1fr 20px; gap:14px; align-items:center;
-  }
-  details.drawer-side > summary::-webkit-details-marker{ display:none; }
-  .chev{ width:18px; height:18px; color:#7f8f93; transition:transform .2s ease; }
-  details.drawer-side[open] .chev{ transform:rotate(180deg); }
+    margin: 0 auto;
 
-  .side-panel{
-    grid-column:2 / 3;
-    padding:12px 14px;
-    border-left:1px solid var(--sep);
-    background:#FFF9E8;                   /* 略浅一点的侧栏黄 */
-    display:none;
+    box-sizing: border-box;
   }
-  details.drawer-side[open] .side-panel{ display:block; }
 
-  /* 简单列表（无黄色胶囊） */
-  .list-plain{ margin:0; padding-left:1.1rem; }
-  .list-plain li{ margin:.16rem 0; color:#2c4449; line-height:1.35; }
-  .muted{ color:#667c80; font-weight:600; font-size:.9rem; }
 
-  /* HRPA 的 Logo 不再强制圆形 */
-  .hrpa-card .edu-logo{ }
+  /* ====================================================
+     3. Education 白色背景及主题颜色
+  ==================================================== */
 
-  /* 移动端：改为上下展开，间距再收窄一点 */
-  @media (max-width:900px){
-    details.drawer-side{ grid-template-columns:1fr; }
-    details.drawer-side .side-panel{ border-left:0; border-top:1px solid var(--sep); }
-    details.drawer-side > summary{ grid-template-columns:88px 1fr 20px; }
-    .edu-logo{ width:88px; }
+  .fw-education {
+
+    --ink: #292F33;
+    --text: #41494F;
+    --gold: #B5862C;
+    --line: #E5D8BE;
+
+    padding: clamp(1.4rem, 3vw, 3rem);
+
+    background: #FFFFFF;
+
+    border: 1px solid #E5E7E9;
+    border-radius: 16px;
+
+    box-shadow:
+      0 4px 18px rgba(0, 0, 0, .045);
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    color: var(--text);
   }
-  @media (max-width:600px){
-    .page{ margin:40px auto 56px; }
-    .school{ font-size:1.3rem; }
-    .degree{ font-size:1.04rem; }
+
+  .fw-education * {
+    box-sizing: border-box;
   }
+
+
+  /* ====================================================
+     4. 页面标题
+  ==================================================== */
+
+  .fw-education h1,
+  .fw-education h2,
+  .fw-education h3 {
+
+    margin: 0;
+
+    font-family: inherit;
+
+    line-height: 1.2;
+
+    color: var(--ink);
+  }
+
+  .fw-education h1 {
+
+    font-size: clamp(2.2rem, 3vw, 3.2rem);
+
+    letter-spacing: -.025em;
+
+    padding-bottom: 1.2rem;
+  }
+
+  .fw-education h2 {
+
+    font-size: clamp(1.5rem, 2vw, 2rem);
+
+    margin-top: 1.6rem;
+
+    padding-bottom: 1rem;
+  }
+
+
+  /* ====================================================
+     5. 学校整体排列
+  ==================================================== */
+
+  .ed-row {
+    border-top: 1px solid var(--line);
+  }
+
+  .ed-line {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+      clamp(8rem, 12vw, 12rem)
+      minmax(0, 1fr)
+      auto;
+
+    gap: clamp(1.25rem, 3vw, 3rem);
+
+    align-items: center;
+
+    padding: 1.25rem .5rem;
+  }
+
+
+  /* ====================================================
+     6. 学校 Logo
+  ==================================================== */
+
+  .ed-logo img {
+
+    display: block;
+
+    width: 100%;
+    height: 5.5rem;
+
+    object-fit: contain;
+  }
+
+
+  /* ====================================================
+     7. 学校名称、学位和专业
+  ==================================================== */
+
+  .ed-name,
+  .ed-degree,
+  .ed-detail {
+
+    display: block;
+
+    overflow-wrap: anywhere;
+  }
+
+  .ed-name {
+
+    font-size: clamp(1.35rem, 1.65vw, 1.8rem);
+
+    font-weight: 700;
+
+    line-height: 1.25;
+
+    color: var(--ink);
+  }
+
+  .ed-degree {
+
+    margin-top: .3rem;
+
+    font-size: clamp(1.1rem, 1.25vw, 1.35rem);
+
+    line-height: 1.45;
+  }
+
+  .ed-detail {
+
+    margin-top: .2rem;
+
+    font-size: clamp(1rem, 1.1vw, 1.2rem);
+
+    line-height: 1.5;
+
+    color: #566169;
+  }
+
+
+  /* ====================================================
+     8. 右侧学习状态
+  ==================================================== */
+
+  .ed-actions {
+
+    display: grid;
+
+    align-items: center;
+    justify-items: end;
+
+    gap: .4rem;
+  }
+
+  .ed-actions.has-meter {
+
+    width: clamp(19rem, 22vw, 23rem);
+
+    max-width: 100%;
+
+    grid-template-columns: 1fr auto;
+
+    gap: .7rem 1rem;
+  }
+
+  .ed-status {
+
+    font-size: 1.05rem;
+
+    color: #566169;
+  }
+
+  .has-meter .ed-status {
+
+    justify-self: start;
+  }
+
+
+  /* ====================================================
+     9. Georgian College 学习进度条
+  ==================================================== */
+
+  .ed-meter {
+
+    grid-column: 1 / -1;
+
+    width: 100%;
+  }
+
+  /* 已完成课程数量和百分比 */
+
+  .ed-count {
+
+    display: flex;
+
+    align-items: baseline;
+
+    justify-content: space-between;
+
+    gap: .6rem;
+
+    font-size: 1.05rem;
+  }
+
+  .ed-count strong {
+
+    color: #855C15;
+
+    font-size: 1.35rem;
+  }
+
+  /* 进度条浅灰色底槽 */
+
+  .ed-track {
+
+    display: block;
+
+    height: .55rem;
+
+    margin-top: .45rem;
+
+    overflow: hidden;
+
+    border-radius: 1rem;
+
+    background: #ECEEF0;
+  }
+
+  /* 金色渐变进度条 */
+
+  .ed-fill {
+
+    display: block;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+      90deg,
+      #AB7724,
+      #D8A84B 65%,
+      #E8C47D
+    );
+
+    transform-origin: left center;
+  }
+
+
+  /* ====================================================
+     10. 课程展开按钮
+  ==================================================== */
+
+  summary.ed-line {
+
+    list-style: none;
+
+    cursor: pointer;
+  }
+
+  summary.ed-line::-webkit-details-marker {
+
+    display: none;
+  }
+
+  summary.ed-line:focus-visible {
+
+    outline: 2px solid #906619;
+
+    outline-offset: 3px;
+  }
+
+  .ed-toggle {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: .75rem;
+
+    color: #3C4246;
+
+    font-size: 1.05rem;
+
+    font-weight: 700;
+  }
+
+
+  /* 金色展开箭头 */
+
+  .ed-toggle::after {
+
+    content: "";
+
+    width: .55rem;
+    height: .55rem;
+
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+
+    transform: rotate(45deg) translateY(-2px);
+  }
+
+  summary.ed-line:hover .ed-toggle {
+
+    color: #805A12;
+  }
+
+  .ed-hide,
+  .ed-row[open] .ed-show {
+
+    display: none;
+  }
+
+  .ed-row[open] .ed-hide {
+
+    display: inline;
+  }
+
+  .ed-row[open] .ed-toggle::after {
+
+    transform: rotate(225deg);
+  }
+
+
+  /* ====================================================
+     11. 课程展开区域
+  ==================================================== */
+
+  .ed-panel {
+
+    background: #F8F9FA;
+
+    border-radius: 10px;
+
+    margin-bottom: 1.4rem;
+
+    padding: clamp(1rem, 2vw, 2rem);
+  }
+
+  .ed-group + .ed-group {
+
+    border-top: 1px solid #DFE3E6;
+
+    margin-top: 1.25rem;
+
+    padding-top: 1.25rem;
+  }
+
+  .ed-group h3 {
+
+    font-size: 1.18rem;
+  }
+
+
+  /* ====================================================
+     12. 课程双列展示
+  ==================================================== */
+
+  .ed-group ul {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: .65rem 2.5rem;
+
+    list-style: none;
+
+    margin: .85rem 0 0;
+
+    padding: 0;
+  }
+
+  .ed-group li {
+
+    display: flex;
+
+    gap: .65rem;
+
+    font-size: 1.07rem;
+
+    line-height: 1.5;
+  }
+
+  .ed-mark {
+
+    color: #906619;
+
+    font-weight: 700;
+  }
+
+
+  /* ====================================================
+     13. 动画关键帧
+  ==================================================== */
+
+
+  /* 学校从下方向上淡入 */
+
+  @keyframes ed-arrive {
+
+    from {
+
+      opacity: 0;
+
+      transform: translateY(14px);
+    }
+
+    to {
+
+      opacity: 1;
+
+      transform: translateY(0);
+    }
+
+  }
+
+
+  /* 金色分隔线流光 */
+
+  @keyframes ed-shine {
+
+    0% {
+
+      background-position: 100% 0;
+    }
+
+    26%, 100% {
+
+      background-position: 0% 0;
+    }
+
+  }
+
+
+  /* 进度条从零增长 */
+
+  @keyframes ed-grow {
+
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+
+  }
+
+
+  /* ====================================================
+     14. 四个动态效果
+  ==================================================== */
+
+  @media (prefers-reduced-motion: no-preference) {
+
+
+    /* --------------------------------------------------
+       动态效果一
+       每所学校依次淡入
+    -------------------------------------------------- */
+
+    .ed-row,
+    .fw-education h2 {
+
+      animation:
+        ed-arrive
+        .55s
+        ease-out
+        calc(var(--n, 0) * .14s)
+        backwards;
+    }
+
+
+    /* --------------------------------------------------
+       动态效果二
+       Logo 放大及柔和金色光晕
+    -------------------------------------------------- */
+
+    .ed-logo img {
+
+      transition:
+        transform .32s ease,
+        filter .32s ease;
+    }
+
+    .ed-line:hover .ed-logo img,
+    .ed-line:focus-visible .ed-logo img {
+
+      transform: scale(1.08);
+
+      filter:
+        drop-shadow(
+          0 3px 8px rgba(183, 132, 32, .32)
+        );
+    }
+
+
+    /* --------------------------------------------------
+       动态效果三
+       香槟金色流光沿分隔线移动
+    -------------------------------------------------- */
+
+    .ed-line::before {
+
+      content: "";
+
+      position: absolute;
+
+      top: -1px;
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+
+      pointer-events: none;
+
+      background: linear-gradient(
+        90deg,
+        transparent 41%,
+        #D7A544 48%,
+        #FFF1C5 50%,
+        #C18A22 52%,
+        transparent 59%
+      );
+
+      background-size: 250% 100%;
+
+      background-position: 100% 0;
+
+      animation:
+        ed-shine 9s ease-in-out infinite;
+
+      animation-delay:
+        calc(.45s + var(--n, 0) * .4s);
+    }
+
+
+    /* --------------------------------------------------
+       动态效果四
+       Georgian College 学习进度条增长
+    -------------------------------------------------- */
+
+    .ed-fill {
+
+      animation:
+        ed-grow
+        1.6s
+        cubic-bezier(.2, .7, .3, 1)
+        .4s
+        backwards;
+    }
+
+
+    /* 展开箭头平滑旋转 */
+
+    .ed-toggle::after {
+
+      transition: transform .25s ease;
+    }
+
+  }
+
+
+  /* ====================================================
+     15. 较窄屏幕导航栏适配
+  ==================================================== */
+
+  @media (max-width: 75rem) {
+
+    body > nav,
+    body > nav .nav-links {
+
+      flex-wrap: wrap;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: .6rem 1rem;
+    }
+
+  }
+
+
+  /* ====================================================
+     16. 平板电脑适配
+  ==================================================== */
+
+  @media (max-width: 58rem) {
+
+    .fw-education {
+
+      width: 94%;
+    }
+
+    .ed-line {
+
+      grid-template-columns:
+        7rem minmax(0, 1fr);
+
+      gap: .7rem 1.2rem;
+
+      padding-inline: 0;
+    }
+
+    .ed-logo img {
+
+      height: 4.5rem;
+    }
+
+    .ed-actions {
+
+      grid-column: 2;
+
+      justify-items: start;
+    }
+
+    .ed-actions.has-meter {
+
+      width: min(100%, 24rem);
+    }
+
+    .ed-group ul {
+
+      grid-template-columns: 1fr;
+    }
+
+    body > .site-footer > .container {
+
+      flex-wrap: wrap;
+    }
+
+  }
+
+
+  /* ====================================================
+     17. 手机端适配
+  ==================================================== */
+
+  @media (max-width: 36rem) {
+
+    .fw-education {
+
+      padding: 1.25rem;
+    }
+
+    .fw-education h1 {
+
+      font-size: 2rem;
+    }
+
+    .ed-line {
+
+      grid-template-columns: 1fr;
+    }
+
+    .ed-logo img {
+
+      width: 8rem;
+
+      height: 4rem;
+
+      object-position: left center;
+    }
+
+    .ed-actions {
+
+      grid-column: 1;
+    }
+
+    .ed-status,
+    .ed-toggle,
+    .ed-count,
+    .ed-group li {
+
+      font-size: 1rem;
+    }
+
+  }
+
+  @media (max-width: 23rem) {
+
+    .ed-actions.has-meter {
+
+      grid-template-columns: 1fr;
+    }
+
+  }
+
 </style>
 {% endblock %}
 
+
 {% block content %}
-<main class="page">
-  <h1 class="page-title">Education</h1>
+
+
+{# ========================================================
+   A. 课程分类与自动统计
+======================================================== #}
+
+{% macro course_group(heading, courses, completed=false) %}
+
+  <div class="ed-group">
+
+    <h3>
+
+      {{ heading }} ({{ courses|length }})
+
+    </h3>
+
+    <ul>
+
+      {% for course in courses %}
+
+        <li>
+
+          <span
+            class="ed-mark"
+            aria-hidden="true"
+          >
+            {{ "✓" if completed else "•" }}
+          </span>
+
+          <span>
+
+            {{ course if course is string else course.title }}
+
+          </span>
+
+        </li>
+
+      {% endfor %}
+
+    </ul>
+
+  </div>
+
+{% endmacro %}
+
+
+{# ========================================================
+   B. 学校及专业教育排版模板
+======================================================== #}
+
+{% macro education_row(
+    school,
+    degree,
+    detail,
+    logo,
+    status,
+    courses,
+    n,
+    professional=false
+) %}
+
+
+  {# 只有 Georgian College 显示学习进度条 #}
+
+  {% set show_meter =
+      school == "Georgian College"
+      and courses
+      and not professional
+  %}
+
+
+  {% set row_content %}
+
+
+    <!-- 左侧学校 Logo -->
+
+    <span class="ed-logo">
+
+      {% if logo %}
+
+        <img
+          src="{{ url_for('static', filename='img/logos/' ~ logo) }}"
+          alt=""
+        >
+
+      {% endif %}
+
+    </span>
+
+
+    <!-- 中间学校名称、学位和专业 -->
+
+    <span class="ed-info">
+
+  {% if school == "Georgian College" and detail %}
+
+    <span class="ed-name">
+      {{ detail }}
+    </span>
+
+    <span class="ed-degree">
+      {{ school }} · Ontario College Graduate Certificate
+    </span>
+
+  {% elif professional %}
+
+    <span class="ed-name">
+      {{ school }}
+    </span>
+
+    <span class="ed-degree">
+      {{ degree }}
+    </span>
+
+    {% if detail %}
+
+      <span class="ed-detail">
+        {{ detail }}
+      </span>
+
+    {% endif %}
+
+  {% else %}
+
+    <span class="ed-name">
+      {{ degree }}
+    </span>
+
+    <span class="ed-degree">
+      {{ school }}
+    </span>
+
+    {% if detail %}
+
+      <span class="ed-detail">
+        {{ detail }}
+      </span>
+
+    {% endif %}
+
+  {% endif %}
+
+</span>
+
+    <!-- 右侧进度条、学习状态和课程按钮 -->
+
+    {% if status or courses %}
+
+      <span class="ed-actions{% if show_meter %} has-meter{% endif %}">
+
+
+        {# ==================================================
+           Georgian College 自动计算学习进度
+        ================================================== #}
+
+        {% if show_meter %}
+
+
+          {% set total = courses|length %}
+
+
+          {% set done =
+              courses
+              |selectattr("status", "equalto", "Completed")
+              |list
+              |length
+          %}
+
+
+          {% set percent =
+              (100 * done / total)|round|int
+          %}
+
+
+          <span class="ed-meter">
+
+
+            <!-- 已完成课程数量及百分比 -->
+
+            <span class="ed-count">
+
+              <span>
+
+                {{ done }} of {{ total }} courses completed
+
+              </span>
+
+              <strong>
+
+                {{ percent }}%
+
+              </strong>
+
+            </span>
+
+
+            <!-- 金色动态进度条 -->
+
+            <span
+              class="ed-track"
+              aria-hidden="true"
+            >
+
+              <span
+                class="ed-fill"
+                style="width: {{ percent }}%"
+              ></span>
+
+            </span>
+
+
+          </span>
+
+
+        {% endif %}
+
+
+        <!-- 学习状态 -->
+
+        {% if status %}
+
+          <span class="ed-status">
+
+            {{ "In Progress" if status == "Ongoing" else status }}
+
+          </span>
+
+        {% endif %}
+
+
+        <!-- 查看和隐藏课程 -->
+
+        {% if courses %}
+
+          <span class="ed-toggle">
+
+            <span class="ed-show">
+
+              View Coursework
+
+            </span>
+
+            <span class="ed-hide">
+
+              Hide Coursework
+
+            </span>
+
+          </span>
+
+        {% endif %}
+
+
+      </span>
+
+    {% endif %}
+
+
+  {% endset %}
+
+
+  {# ======================================================
+     C. 可以展开课程列表的学校
+  ====================================================== #}
+
+  {% if courses %}
+
+
+    <details
+      class="ed-row"
+      style="--n: {{ n }}"
+    >
+
+
+      <summary class="ed-line">
+
+        {{ row_content }}
+
+      </summary>
+
+
+      <div class="ed-panel">
+
+
+        <!-- HRPA 课程 -->
+
+        {% if professional %}
+
+
+          {{ course_group(
+
+              "Subject Areas",
+
+              courses,
+
+              status == "Completed"
+
+          ) }}
+
+
+        <!-- Georgian College 课程 -->
+
+        {% else %}
+
+
+          {% set headings = {
+
+            "Completed":
+              "Completed Coursework",
+
+            "Ongoing":
+              "Coursework in Progress",
+
+            "In Progress":
+              "Coursework in Progress",
+
+            "Upcoming":
+              "Upcoming Coursework",
+
+            "Remaining":
+              "Remaining Coursework"
+
+          } %}
+
+
+          {% for state, group in courses|groupby("status", default="") %}
+
+
+            {{ course_group(
+
+                headings.get(state, state or "Coursework"),
+
+                group,
+
+                state == "Completed"
+
+            ) }}
+
+
+          {% endfor %}
+
+
+        {% endif %}
+
+
+      </div>
+
+
+    </details>
+
+
+  {# ======================================================
+     D. 没有课程列表的学校
+  ====================================================== #}
+
+  {% else %}
+
+
+    <div
+      class="ed-row"
+      style="--n: {{ n }}"
+    >
+
+      <div class="ed-line">
+
+        {{ row_content }}
+
+      </div>
+
+    </div>
+
+
+  {% endif %}
+
+
+{% endmacro %}
+
+
+{# ========================================================
+   E. Education 页面正式内容
+======================================================== #}
+
+<div class="fw-education">
+
+
+  <!-- ====================================================
+       正规教育经历
+  ===================================================== -->
+
+  <h1>
+
+    Education
+
+  </h1>
+
 
   <section aria-label="Formal education">
-    <div class="edu-list">
-      {% for e in edu_list %}
-        {% if e.courses and e.courses|length > 0 %}
-          <!-- 抽屉：点击卡片，右侧出现简单列表 -->
-          <details class="drawer-side">
-            <summary>
-              <div class="edu-logo">
-                <img src="{{ url_for('static', filename='img/logos/' ~ e.logo) }}"
-                     alt="{{ e.school }} logo" loading="lazy"
-                     onerror="this.style.display='none'">
-              </div>
-              <div class="edu-body">
-                <h3 class="school">{{ e.school }}</h3>
-                <div class="degree-line">
-                  <span class="degree">{{ e.degree }}</span>
-                  {% if e.status %}<span class="badge badge--ongoing">{{ e.status }}</span>{% endif %}
-                </div>
-                {% if e.detail %}<p class="detail">{{ e.detail }}</p>{% endif %}
-              </div>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </summary>
-            <div class="side-panel">
-              <ul class="list-plain">
-                {% for c in e.courses %}
-                  <li>{{ c.title }}{% if c.status %} <span class="muted">({{ c.status }})</span>{% endif %}</li>
-                {% endfor %}
-              </ul>
-            </div>
-          </details>
-        {% else %}
-          <!-- 无课程：普通卡片（也用浅黄色 & 紧凑留白） -->
-          <article class="edu-card">
-            <div class="edu-logo">
-              <img src="{{ url_for('static', filename='img/logos/' ~ e.logo) }}"
-                   alt="{{ e.school }} logo" loading="lazy"
-                   onerror="this.style.display='none'">
-            </div>
-            <div class="edu-body">
-              <h3 class="school">{{ e.school }}</h3>
-              <div class="degree-line">
-                <span class="degree">{{ e.degree }}</span>
-              </div>
-              {% if e.detail %}<p class="detail">{{ e.detail }}</p>{% endif %}
-            </div>
-          </article>
-        {% endif %}
-      {% endfor %}
-    </div>
+
+
+    {% for e in edu_list %}
+
+
+      {{ education_row(
+
+          e.school,
+
+          e.degree,
+
+          e.detail,
+
+          e.logo,
+
+          e.status,
+
+          e.courses,
+
+          loop.index0
+
+      ) }}
+
+
+    {% endfor %}
+
+
   </section>
 
-  <!-- Ⅱ. HRPA（非学历） -->
+
+  <!-- ====================================================
+       专业教育经历
+  ===================================================== -->
+
   {% if hrpa %}
-  <section aria-label="Professional coursework">
-    <details class="drawer-side hrpa-card">
-      <summary>
-        <div class="edu-logo">
-          {% if hrpa.logo %}
-            <img src="{{ url_for('static', filename='img/logos/' ~ hrpa.logo) }}"
-                 alt="HRPA logo" loading="lazy"
-                 onerror="this.style.display='none'">
-          {% endif %}
-        </div>
-        <div class="edu-body">
-          <h3 class="school">Human Resources Professionals Association</h3>
-          <div class="degree-line">
-            <span class="degree">HRPA Academic Program - Completed (9 Subject Areas)</span>
-            {% if hrpa.status %}<span class="badge badge--done">{{ hrpa.status }}</span>{% endif %}
-          </div>
-          <p class="detail">HRPA-approved college/university-level coursework covering nine core HR domains</p>
-        </div>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </summary>
-      <div class="side-panel">
-        <ul class="list-plain">
-          {% for c in hrpa.courses %}<li>{{ c }}</li>{% endfor %}
-        </ul>
-      </div>
-    </details>
-  </section>
+
+
+    <section aria-labelledby="ed-professional">
+
+
+      <h2
+        id="ed-professional"
+        style="--n: {{ edu_list|length }}"
+      >
+
+        Professional Education
+
+      </h2>
+
+
+      {{ education_row(
+
+          "Human Resources Professionals Association",
+
+          "HRPA Academic Program",
+
+          "HRPA-approved coursework in nine core HR subject areas.",
+
+          hrpa.logo,
+
+          hrpa.status,
+
+          hrpa.courses,
+
+          edu_list|length + 1,
+
+          professional=true
+
+      ) }}
+
+
+    </section>
+
+
   {% endif %}
-</main>
+
+
+</div>
+
+
 {% endblock %}

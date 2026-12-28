@@ -1,156 +1,1088 @@
 {% extends "base.html" %}
+
 {% block title %}Fanmei Wang, PhD | Home{% endblock %}
 
 {% block extra_css %}
+
 <style>
-  :root{
-    --ink:#0f3a3f;
-    --pill-bg:#FFF4D6;
-    --pill-border:#EED9A1;
-  }
 
-  /* ===== Layout ===== */
-  .hero{
-    max-width: 1000px;
-    /* ↓ 减少顶部留白：需要更紧凑可把 44 改成 36 或 28 */
-    margin: 44px auto 108px;
-    padding: 0 1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+/* =====================================================
+   FANMEI WANG — PERSONAL WEBSITE
+   Homepage Design
 
-  /* ===== Slogan above the avatar ===== */
-  .slogan{
-    margin: 0 auto 16px;
-  }
-  .slogan .tagline{
-    margin: 0;
-    font: 800 1.95rem/1.25 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-    color: var(--ink);
-    letter-spacing: .2px;
-  }
-  .slogan .subtagline{
-    margin: 6px 0 0;
-    font: 600 1.06rem/1.45 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-    color: #2d4a50;
-    opacity: .9;
-  }
+   Charcoal Grey
+   Champagne Gold
+   Warm White
+   ===================================================== */
 
-  /* Avatar (unchanged except spacing) */
-  .hero .avatar{
-    width: 240px;
-    height: 240px;
-    object-fit: cover;
-    border-radius: 50%;
+
+/* =====================================================
+   1. 页面整体布局
+   ===================================================== */
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+#content {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+@media (max-width: 64rem) {
+  body {
+    padding-inline: 0;
+  }
+}
+
+
+/* =====================================================
+   2. 首页主体
+   ===================================================== */
+
+.fw-home {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding:
+    clamp(3rem, 11vh, 8rem)
+    1rem
+    clamp(1rem, 5vh, 4rem);
+
+  text-align: center;
+
+  font-family:
+    "Trebuchet MS",
+    Arial,
+    sans-serif;
+
+}
+
+
+/* =====================================================
+   3. Tagline
+   ===================================================== */
+
+.fw-home .tagline {
+
+  margin: 0 0 clamp(1.6rem, 4vh, 3rem);
+
+  color: #3C4246;
+
+  font-size: clamp(1.32rem, 2.3vw, 2.35rem);
+  font-weight: 700;
+
+  line-height: 1.28;
+
+  text-wrap: balance;
+
+}
+
+
+/* =====================================================
+   4. 头像及左右装饰的整体布局
+   ===================================================== */
+
+.portrait-band {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  /* 增加整体宽度，让图案向两侧移动 */
+
+  width: min(97vw, 138rem);
+
+  margin-bottom: clamp(1.4rem, 3.6vh, 2.4rem);
+
+}
+
+
+/* =====================================================
+   5. 左右两侧金色图案
+   ===================================================== */
+
+.portrait-band svg {
+
+  display: block;
+
+  /* 图案大小 */
+
+  width: min(82%, 44rem, 64vh);
+
+  height: auto;
+
+  fill: none;
+
+  /* 更明亮的金色 */
+
+  stroke: #C18A14;
+
+  stroke-width: 1.25;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  /* 图案仅作为装饰 */
+
+  pointer-events: none;
+
+}
+
+
+/* 左侧神经网络向左移动 */
+
+.portrait-band svg:first-child {
+
+  justify-self: start;
+
+}
+
+
+/* 右侧书本向右移动 */
+
+.portrait-band svg:last-child {
+
+  justify-self: end;
+
+}
+
+
+/* =====================================================
+   6. 中间个人头像
+   ===================================================== */
+
+.portrait-band img {
+
+  box-sizing: border-box;
+
+  width: clamp(12rem, 30vh, 18.5rem);
+
+  height: auto;
+
+  aspect-ratio: 1;
+
+  object-fit: cover;
+
+  margin: 0 auto;
+
+  border: 5px solid #FFFCFA;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 1px #C59A42,
+    0 9px 26px rgba(39, 45, 49, .13);
+
+}
+
+
+/* =====================================================
+   7. 手机和平板自适应
+   ===================================================== */
+
+@media (max-width: 56rem) {
+
+  .portrait-band {
+
     display: block;
-    margin: 8px auto 18px; /* 更紧凑的上下间距 */
-    box-shadow: 0 12px 32px rgba(0,0,0,.18);
+
+    width: 100%;
+
   }
 
-  /* Name */
-  .hero .name{
-    margin: 0 0 18px;
-    font: 900 3rem/1.1 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
-    color: var(--ink);
-    letter-spacing: .3px;
+  .portrait-band svg {
+
+    display: none;
+
   }
 
-  /* ===== Scrolling tag pills ===== */
-  .tag-marquee{
-    position: relative;
-    overflow: hidden;
-    margin-top: 6px;
-    padding: 8px 0;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 60px, #000 calc(100% - 60px), transparent);
-            mask-image: linear-gradient(to right, transparent, #000 60px, #000 calc(100% - 60px), transparent);
-  }
-  .tags{
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-    width: max-content;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    animation: scroll 28s linear infinite;
-  }
-  .tags:hover{ animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce){ .tags{ animation: none; } }
-  @keyframes scroll{ to{ transform: translateX(-50%); } }
+}
 
-  .tag{
-    padding: .56rem .92rem;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 1.12rem;
-    color: #234047;
-    background: var(--pill-bg);
-    border: 1px solid var(--pill-border);
-    box-shadow: 0 1px 0 rgba(0,0,0,.04);
-    white-space: nowrap;
-  }
-  .tag--lg{ font-size: 1.18rem; padding: .6rem 1rem; }
-  .tag--xl{
-    font-size: 1.32rem;
-    padding: .66rem 1.06rem;
-    background: #FFE8BD;
-    border-color: #EBC37A;
+
+/* =====================================================
+   8. 姓名字体
+   ===================================================== */
+
+.fw-home h1 {
+
+  margin: 0;
+
+  font-size: clamp(2rem, 3.4vw, 3.6rem);
+
+  font-weight: 700;
+
+  line-height: 1.16;
+
+  letter-spacing: -.025em;
+
+  color: #292F33;
+
+}
+
+
+/* =====================================================
+   9. 姓名金色流光动画
+   ===================================================== */
+
+@keyframes nameGold {
+
+  0% {
+
+    background-position: 100% center;
+
   }
 
-  /* ===== Mobile tweaks ===== */
-  @media (max-width: 640px){
-    .slogan .tagline{ font-size: 1.6rem; }
-    .slogan .subtagline{ font-size: .98rem; }
-    .hero .avatar{ width: 190px; height: 190px; }
-    .hero .name{ font-size: 2.25rem; }
+  40%, 100% {
+
+    background-position: 0% center;
+
   }
-  @media (max-width: 480px){
-    .tag{ font-size: 1.02rem; }
-    .tag--lg{ font-size: 1.08rem; }
-    .tag--xl{ font-size: 1.20rem; }
-    .tag-marquee{
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
-              mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+
+}
+
+
+/* =====================================================
+   10. Tagline 呼吸式发光动画
+   ===================================================== */
+
+@keyframes titleGlow {
+
+  0%, 40%, 92%, 100% {
+
+    color: #3C4246;
+
+    text-shadow: none;
+
+  }
+
+  52%, 78% {
+
+    color: #72532B;
+
+    text-shadow:
+      0 0 10px rgba(220, 168, 76, .33);
+
+  }
+
+  65% {
+
+    color: #96651E;
+
+    text-shadow:
+      0 0 3px rgba(255, 221, 143, .95),
+      0 0 8px rgba(235, 178, 69, .75),
+      0 0 16px rgba(220, 158, 44, .55),
+      0 0 24px rgba(220, 158, 44, .30);
+
+  }
+
+}
+
+
+/* =====================================================
+   11. 启用姓名及 Tagline 动画
+   ===================================================== */
+
+@media screen and (prefers-reduced-motion: no-preference)
+              and (forced-colors: none) {
+
+  .fw-home .tagline {
+
+    animation: titleGlow 8s ease-in-out infinite;
+
+  }
+
+
+  @supports (background-clip: text) or
+            (-webkit-background-clip: text) {
+
+    .fw-home h1 {
+
+      background: linear-gradient(
+        110deg,
+
+        #292F33 35%,
+        #645131 40%,
+        #B8873E 44%,
+        #DFAD54 47%,
+
+        #FFD983 49%,
+        #FFF0BC 50%,
+        #FFD983 51%,
+
+        #DFAD54 53%,
+        #B8873E 56%,
+        #645131 60%,
+        #292F33 65%
+
+      ) 100% center / 300% 100% no-repeat;
+
+      background-color: #292F33;
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+
+      -webkit-text-stroke: .35px rgba(65, 52, 33, .45);
+
+      animation: nameGold 8s linear infinite;
+
     }
+
   }
+
+}
+
+
+/* =====================================================
+   12. 五个专业身份的展示区域
+   ===================================================== */
+
+.fw-roles {
+
+  container-type: inline-size;
+
+  width: min(100%, 72rem);
+
+  margin-top: 2rem;
+
+  padding: .25rem 0;
+
+  overflow: hidden;
+
+}
+
+
+/* 身份文字排列 */
+
+.fw-roles ul {
+
+  display: grid;
+
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+
+  width: calc(1000% / var(--visible, 5));
+
+  padding: 0;
+
+  margin: 0;
+
+  list-style: none;
+
+  animation: roleSlide 20s ease-in-out infinite;
+
+}
+
+
+/* 身份文字字体 */
+
+.fw-roles li {
+
+  position: relative;
+
+  white-space: nowrap;
+
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  letter-spacing: .2px;
+
+  color: #41494F;
+
+}
+
+
+/* =====================================================
+   13. 身份之间的金色竖线
+   ===================================================== */
+
+.fw-roles li::after {
+
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+
+  top: 50%;
+
+  transform: translate(50%, -50%);
+
+  height: 1em;
+
+  width: 1.5px;
+
+  background: #B58B50;
+
+}
+
+
+/* 鼠标停留时暂停 */
+
+.fw-roles:hover ul {
+
+  animation-play-state: paused;
+
+}
+
+
+/* =====================================================
+   14. 身份滑动动画
+   ===================================================== */
+
+@keyframes roleSlide {
+
+  0%, 16% {
+
+    transform: translateX(0);
+
+  }
+
+  20%, 36% {
+
+    transform: translateX(-10%);
+
+  }
+
+  40%, 56% {
+
+    transform: translateX(-20%);
+
+  }
+
+  60%, 76% {
+
+    transform: translateX(-30%);
+
+  }
+
+  80%, 96% {
+
+    transform: translateX(-40%);
+
+  }
+
+  100% {
+
+    transform: translateX(-50%);
+
+  }
+
+}
+
+
+/* =====================================================
+   15. 身份文字自适应
+   ===================================================== */
+
+@container (max-width: 70rem) {
+
+  .fw-roles ul {
+    --visible: 4;
+  }
+
+}
+
+@container (max-width: 56rem) {
+
+  .fw-roles ul {
+    --visible: 3;
+  }
+
+}
+
+@container (max-width: 42rem) {
+
+  .fw-roles ul {
+    --visible: 2;
+  }
+
+}
+
+@container (max-width: 28rem) {
+
+  .fw-roles ul {
+    --visible: 1;
+  }
+
+}
+
+
+/* 滑动区域两侧柔和渐隐 */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+
+  .fw-roles {
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 2px,
+      black 10px,
+      black calc(100% - 10px),
+      transparent calc(100% - 2px)
+    );
+
+    mask-image: linear-gradient(
+      to right,
+      transparent 2px,
+      black 10px,
+      black calc(100% - 10px),
+      transparent calc(100% - 2px)
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   16. 无障碍设置
+   用户关闭动画时自动显示静态版本
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce), print {
+
+  .fw-home .moving,
+  .fw-roles li[aria-hidden],
+  .fw-roles li::after {
+
+    display: none;
+
+  }
+
+  .fw-roles ul {
+
+    animation: none;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: .5rem 2rem;
+
+    width: 100%;
+
+  }
+
+}
+
+
+/* ================= END OF CSS ================= */
+
 </style>
+
 {% endblock %}
 
+
 {% block content %}
-<main class="hero" aria-labelledby="home-name">
-  <!-- Slogan moved ABOVE the avatar -->
-  <div class="slogan" role="heading" aria-level="2">
-    <p class="tagline">Research‑grade data. Production‑grade AI.</p>
-    <p class="subtagline">HRM is my home field; the method travels.</p>
+
+<section class="fw-home" aria-labelledby="home-name">
+
+
+  <!-- ==========================================
+       1. TAGLINE
+       ========================================== -->
+
+  <p class="tagline">
+    Data Governance · Applied AI · Public Sector Research
+  </p>
+
+
+  <!-- ==========================================
+       2. 头像与左右金色图案
+       ========================================== -->
+
+  <div class="portrait-band">
+
+
+    <!-- ========================================
+         LEFT SIDE
+         Data Governance & Applied AI
+         ======================================== -->
+
+    <svg
+      viewBox="0 0 480 220"
+      aria-hidden="true"
+      focusable="false">
+
+
+      <!-- 金色渐变及发光效果 -->
+
+      <defs>
+
+        <!-- 数据流渐变 -->
+
+        <linearGradient id="data-gold">
+
+          <stop
+            offset="0"
+            stop-color="#DBA426"
+            stop-opacity="0"/>
+
+          <stop
+            offset="1"
+            stop-color="#C98A09"
+            stop-opacity=".92"/>
+
+        </linearGradient>
+
+
+        <!-- 光点周围的金色光晕 -->
+
+        <radialGradient id="signal-gold">
+
+          <stop
+            offset="0"
+            stop-color="#FFFAD5"/>
+
+          <stop
+            offset=".35"
+            stop-color="#FFD043"
+            stop-opacity=".9"/>
+
+          <stop
+            offset="1"
+            stop-color="#FFB000"
+            stop-opacity="0"/>
+
+        </radialGradient>
+
+      </defs>
+
+
+      <!-- ======================================
+           生成数据流曲线
+           ====================================== -->
+
+      {% macro wave(i) -%}
+        M0 {{35+11*i}}
+        C65 {{210-8*i}}
+        104 {{5+13*i}}
+        169 {{50+60*(i//5)}}
+      {%- endmacro %}
+
+
+      {% for i in range(15) %}
+
+        <path
+          stroke="url(#data-gold)"
+          d="{{ wave(i) }}"/>
+
+      {% endfor %}
+
+
+      <!-- ======================================
+           神经网络层结构
+           ====================================== -->
+
+      {% set layers = [
+        [50,110,170],
+        [25,67,110,153,195],
+        [48,110,172],
+        [85,135]
+      ] %}
+
+
+      <!-- 神经网络之间的连接线 -->
+
+      {% for k in range(3) %}
+
+        {% for y in layers[k] %}
+
+          {% for z in layers[k+1] %}
+
+            <path
+              opacity=".55"
+              d="M{{169+83*k}} {{y}}
+                 l83 {{z-y}}"/>
+
+          {% endfor %}
+
+        {% endfor %}
+
+      {% endfor %}
+
+
+      <!-- ======================================
+           金色神经网络节点
+           ====================================== -->
+
+      {% for col in layers %}
+
+        {% set x = 169 + 83*loop.index0 %}
+
+        {% for y in col %}
+
+          <!-- 节点外圈 -->
+
+          <circle
+            cx="{{x}}"
+            cy="{{y}}"
+            r="5.5"
+            fill="#FFFAEC"/>
+
+
+          <!-- 节点中心 -->
+
+          <circle
+            cx="{{x}}"
+            cy="{{y}}"
+            r="2.7"
+            fill="#D99A08"
+            stroke="none"/>
+
+        {% endfor %}
+
+      {% endfor %}
+
+
+      <!-- ======================================
+           3. 动态金色光点
+           沿真实数据曲线和神经网络连接线移动
+           ====================================== -->
+
+      {% for i,y,z,w in [
+        (2,67,110,85),
+        (7,153,172,135),
+        (12,110,48,85)
+      ] %}
+
+        {% set delay =
+          ['0s','-1.33s','-2.67s'][loop.index0]
+        %}
+
+
+        <g class="moving"
+           opacity="0"
+           stroke="none">
+
+
+          <!-- 外部光晕 -->
+
+          <circle
+            r="14"
+            fill="url(#signal-gold)"/>
+
+
+          <!-- 金色光球 -->
+
+          <circle
+            r="4.4"
+            fill="#FFD332"
+            stroke="#B97800"/>
+
+
+          <!-- 光球中心 -->
+
+          <circle
+            r="2.3"
+            fill="#FFFFEC"/>
+
+
+          <!-- 光点运动路径 -->
+
+          <animateMotion
+            path="{{ wave(i) }}
+                  L252 {{y}}
+                  335 {{z}}
+                  418 {{w}}"
+
+            begin="{{delay}}"
+
+            dur="4s"
+
+            repeatCount="indefinite"/>
+
+
+          <!-- 光点淡入淡出 -->
+
+          <animate
+            attributeName="opacity"
+
+            values="0;1;1;0"
+
+            keyTimes="0;.1;.96;1"
+
+            begin="{{delay}}"
+
+            dur="4s"
+
+            repeatCount="indefinite"/>
+
+
+        </g>
+
+      {% endfor %}
+
+
+    </svg>
+
+
+    <!-- ========================================
+         CENTRE
+         个人头像
+         ======================================== -->
+
+    <img
+      src="{{ url_for('static', filename='img/about/profile1.png') }}"
+      alt="Fanmei Wang headshot" />
+
+
+    <!-- ========================================
+         RIGHT SIDE
+         Research, Scholarship & Publications
+         ======================================== -->
+
+    <svg
+      viewBox="0 0 480 220"
+      aria-hidden="true"
+      focusable="false">
+
+
+      <!-- ======================================
+           4. 固定书本及多层书页
+           ====================================== -->
+
+      {% for d in [1,-1] %}
+
+        <g
+          transform="translate(240 0) scale({{d}} 1)"
+          opacity=".85">
+
+
+          <!-- 书本封面 -->
+
+          <path
+            d="M0 190
+               Q11 204 25 194
+               Q83 167 205 185
+               L163 87
+               L147 89"/>
+
+
+          <!-- 七层书页 -->
+
+          {% for i in range(7) %}
+
+            <path
+              d="M0 190
+                 Q48 {{138+5*i}}
+                 {{160+6*i}} {{151+4*i}}
+
+                 L{{134+4*i}} {{63+4*i}}
+
+                 Q50 {{54+2*i}} 0 98"/>
+
+          {% endfor %}
+
+
+          <!-- 文献内容线条 -->
+
+          {% for j in range(6) %}
+
+            <path
+              opacity=".65"
+
+              d="M17 {{100+10*j}}
+
+                 Q63 {{67+10*j}}
+
+                 {{116+3*j}} {{75+10*j}}"/>
+
+          {% endfor %}
+
+
+        </g>
+
+      {% endfor %}
+
+
+      <!-- ======================================
+           5. 动态翻页效果
+           固定书脊，从右向左翻动
+           ====================================== -->
+
+      <path
+        class="moving"
+
+        fill="#FFF9E7"
+
+        opacity="0"
+
+        d="M240 190
+           Q288 138 400 151
+           Q387 107 374 63
+           Q290 54 240 98Z">
+
+
+        <!-- 书页形状变化 -->
+
+        <animate
+
+          attributeName="d"
+
+          dur="8s"
+
+          repeatCount="indefinite"
+
+          keyTimes="0;.13;.24;.32;.4;.5;.62;1"
+
+          values="
+
+          M240 190
+          Q288 138 400 151
+          Q387 107 374 63
+          Q290 54 240 98Z;
+
+          M240 190
+          Q282 124 379 127
+          Q364 78 358 39
+          Q285 42 240 98Z;
+
+          M240 190
+          Q274 134 348 110
+          Q335 66 336 19
+          Q268 42 240 98Z;
+
+          M240 190
+          Q262 128 238 100
+          Q222 48 233 8
+          Q254 43 240 98Z;
+
+          M240 190
+          Q224 125 150 110
+          Q138 66 158 21
+          Q219 31 240 98Z;
+
+          M240 190
+          Q202 124 103 125
+          Q118 78 122 39
+          Q195 42 240 98Z;
+
+          M240 190
+          Q192 138 80 151
+          Q93 107 106 63
+          Q190 54 240 98Z;
+
+          M240 190
+          Q192 138 80 151
+          Q93 107 106 63
+          Q190 54 240 98Z"/>
+
+
+        <!-- 翻页过程中金色光泽变化 -->
+
+        <animate
+
+          attributeName="fill"
+
+          dur="8s"
+
+          repeatCount="indefinite"
+
+          values="#FFFDF7;#FFE7A2;#FFFAE9;#FFFDF7"
+
+          keyTimes="0;.32;.62;1"/>
+
+
+        <!-- 翻页过程淡入淡出 -->
+
+        <animate
+
+          attributeName="opacity"
+
+          dur="8s"
+
+          repeatCount="indefinite"
+
+          values="0;1;1;0;0"
+
+          keyTimes="0;.07;.55;.63;1"/>
+
+
+      </path>
+
+
+    </svg>
+
+
   </div>
 
-  <!-- Avatar -->
-  <img
-    class="avatar"
-    src="{{ url_for('static', filename='img/about/profile1.png') }}"
-    alt="Fanmei Wang headshot">
 
-  <!-- Name -->
-  <h1 id="home-name" class="name">Fanmei Wang, PhD</h1>
+  <!-- ==========================================
+       6. 个人姓名
+       ========================================== -->
 
-  <!-- Scrolling tags (unchanged) -->
-  <div class="tag-marquee" role="region" aria-label="Professional tags">
-    <ul class="tags">
-      <li class="tag tag--xl">PhD</li>
-      <li class="tag">Certified HR Pro</li>
-      <li class="tag tag--lg">AI‑HR Analyst &amp; Full‑Stack Developer</li>
-      <li class="tag">Instructor</li>
-      <li class="tag">Researcher</li>
+  <h1 id="home-name">
+    Fanmei Wang, PhD
+  </h1>
 
-      <!-- duplicate for seamless loop -->
-      <li class="tag tag--xl" aria-hidden="true">PhD</li>
-      <li class="tag" aria-hidden="true">Certified HR Pro</li>
-      <li class="tag tag--lg" aria-hidden="true">AI‑HR Analyst &amp; Full‑Stack Developer</li>
-      <li class="tag" aria-hidden="true">Instructor</li>
-      <li class="tag" aria-hidden="true">Researcher</li>
+
+  <!-- ==========================================
+       7. 五个专业身份
+       ========================================== -->
+
+  {% set roles = [
+
+    'Data Specialist',
+
+    'Social Scientist',
+
+    'AI Practitioner',
+
+    'Developer',
+
+    'Educator'
+
+  ] %}
+
+
+  <div class="fw-roles">
+
+    <ul aria-label="Professional roles">
+
+
+      <!-- 第一组身份 -->
+
+      {% for role in roles %}
+
+        <li>{{ role }}</li>
+
+      {% endfor %}
+
+
+      <!-- 第二组身份，用于无缝循环 -->
+
+      {% for role in roles %}
+
+        <li aria-hidden="true">{{ role }}</li>
+
+      {% endfor %}
+
+
     </ul>
+
   </div>
-</main>
+
+
+</section>
+
 {% endblock %}

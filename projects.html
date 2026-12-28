@@ -1,0 +1,1162 @@
+{% extends "base.html" %}
+
+{% block title %}Projects — Fanmei Wang, PhD{% endblock %}
+
+{% block extra_css %}
+<style>
+
+  /* ====================================================
+     1. 页面整体背景
+     浅香槟金色
+  ==================================================== */
+
+  html, body {
+
+    height: auto;
+    margin: 0;
+
+    background: #F5E9D3;
+  }
+
+  body {
+
+    padding: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+  }
+
+
+  /* ====================================================
+     2. 页面主体和页脚
+  ==================================================== */
+
+  body > #content {
+
+    flex: 1 0 auto;
+
+    min-width: 0;
+
+    padding-block: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  body > .site-footer {
+
+    margin-top: 0 !important;
+
+    padding-inline: 0;
+
+    flex-shrink: 0;
+  }
+
+  .pj-page,
+  body > .site-footer > .container {
+
+    width: min(92%, 104rem);
+
+    max-width: none;
+
+    margin: 0 auto;
+
+    box-sizing: border-box;
+  }
+
+
+  /* ====================================================
+     3. Projects 主题颜色及字体
+  ==================================================== */
+
+  .pj-page {
+
+    --ink: #292F33;
+
+    --gold: #B5862C;
+
+    --space: clamp(1.5rem, 2.4vw, 2.65rem);
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    color: var(--ink);
+  }
+
+  .pj-page * {
+
+    box-sizing: border-box;
+  }
+
+
+  /* ====================================================
+     4. Projects 主标题
+  ==================================================== */
+
+  .pj-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 1.3rem;
+
+    margin-bottom: 1.5rem;
+  }
+
+  .pj-header h1 {
+
+    margin: 0;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    font-size: clamp(2.2rem, 3vw, 3.2rem);
+
+    font-weight: 700;
+
+    line-height: 1.15;
+
+    letter-spacing: -.025em;
+
+    color: var(--ink);
+  }
+
+  /* 主标题右侧金色装饰线 */
+
+  .pj-rule {
+
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      #B5862C,
+      #DDC59B
+    );
+  }
+
+
+  /* ====================================================
+     5. 动画暂停和恢复按钮
+  ==================================================== */
+
+  .pj-motion {
+
+    display: none;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #4D4840;
+
+    font: inherit;
+
+    font-size: 1rem;
+
+    padding: .5rem 0;
+
+    cursor: pointer;
+  }
+
+  .pj-motion:hover {
+
+    text-decoration: underline;
+  }
+
+
+  /* ====================================================
+     6. 三个项目板块的整体布局
+     上面两个并排，下面一个通栏
+  ==================================================== */
+
+  .pj-grid {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: clamp(1.25rem, 2vw, 2rem);
+  }
+
+
+  /* ====================================================
+     7. 白色项目卡片
+  ==================================================== */
+
+  .pj-page .pj-card {
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr) 36%;
+
+    gap: 1.2rem;
+
+    align-items: center;
+
+    padding: var(--space);
+
+    background: #FFFFFF;
+
+    color: var(--ink);
+
+    border: 1px solid #E7DDCA;
+
+    border-radius: 18px;
+
+    box-shadow:
+      0 6px 20px rgba(69, 51, 22, .06);
+
+    text-decoration: none;
+
+    opacity: 1;
+
+    filter: none;
+  }
+
+
+  /* 研究与咨询项目通栏 */
+
+  .pj-page .pj-wide {
+
+    grid-column: 1 / -1;
+
+    grid-template-columns:
+      minmax(0, 1fr) 36%;
+
+    gap: var(--space);
+  }
+
+
+  /* 鼠标悬停的金色光晕 */
+
+  .pj-page .pj-card:hover,
+  .pj-page .pj-card:focus-visible {
+
+    border-color: #C9A15B;
+
+    box-shadow:
+
+      0 12px 30px rgba(104, 73, 19, .13),
+
+      0 0 16px rgba(222, 178, 95, .14);
+  }
+
+  .pj-page :focus-visible {
+
+    outline: 3px solid #92671F;
+
+    outline-offset: 4px;
+  }
+
+
+  /* ====================================================
+     8. 项目编号
+  ==================================================== */
+
+  .pj-copy {
+
+    min-width: 0;
+  }
+
+  .pj-number {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: .75rem;
+
+    color: #90641C;
+
+    font-size: 1.1rem;
+
+    font-weight: 700;
+
+    letter-spacing: .1em;
+  }
+
+  .pj-number::after {
+
+    content: "";
+
+    width: 3rem;
+
+    height: 2px;
+
+    background: #D5AF6C;
+  }
+
+
+  /* ====================================================
+     9. 项目标题及介绍文字
+  ==================================================== */
+
+  .pj-copy h2 {
+
+    margin: .75rem 0;
+
+    font-size: clamp(1.55rem, 1.9vw, 2.15rem);
+
+    line-height: 1.2;
+
+    letter-spacing: -.02em;
+
+    color: var(--ink);
+  }
+
+  .pj-copy p {
+
+    max-width: 58ch;
+
+    margin: 0;
+
+    font-size: clamp(1.075rem, 1.15vw, 1.3rem);
+
+    line-height: 1.55;
+
+    color: #485158;
+  }
+
+
+  /* ====================================================
+     10. 项目入口文字和箭头
+  ==================================================== */
+
+  .pj-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: .65rem;
+
+    margin-top: 1.4rem;
+
+    font-size: 1.1rem;
+
+    font-weight: 700;
+
+    color: #795110;
+  }
+
+  .pj-arrow {
+
+    font-size: 1.45rem;
+
+    line-height: 1;
+  }
+
+
+  /* ====================================================
+     11. 金色动态线稿
+     数据治理及人工智能
+  ==================================================== */
+
+  .pj-art {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 18rem;
+
+    height: auto;
+
+    justify-self: center;
+
+    color: #B78125;
+
+    background: radial-gradient(
+      ellipse,
+      #FFF7E6,
+      transparent 72%
+    );
+  }
+
+  .pj-signal {
+
+    display: none;
+  }
+
+
+  /* ====================================================
+     12. 研究与咨询照片展示区域
+  ==================================================== */
+
+  .pj-gallery {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: #F4EFE6;
+  }
+
+  .pj-gallery img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center 42%;
+  }
+
+  .pj-gallery img + img {
+
+    opacity: 0;
+  }
+
+
+  /* ====================================================
+     13. 金色光点流动动画
+  ==================================================== */
+
+  @keyframes pj-flow {
+
+    to {
+
+      stroke-dashoffset: -100;
+    }
+
+  }
+
+
+  /* ====================================================
+     14. 第二张研究照片淡入淡出
+  ==================================================== */
+
+  @keyframes pj-second {
+
+    0%, 26%, 72%, 100% {
+
+      opacity: 0;
+    }
+
+    33%, 66% {
+
+      opacity: 1;
+    }
+
+  }
+
+
+  /* ====================================================
+     15. 第三张研究照片淡入淡出
+  ==================================================== */
+
+  @keyframes pj-third {
+
+    0%, 59%, 100% {
+
+      opacity: 0;
+    }
+
+    66%, 93% {
+
+      opacity: 1;
+    }
+
+  }
+
+
+  /* ====================================================
+     16. 动态交互效果
+  ==================================================== */
+
+  @media (prefers-reduced-motion: no-preference) {
+
+
+    /* 显示动画控制按钮 */
+
+    .pj-motion {
+
+      display: block;
+    }
+
+
+    /* 卡片平滑过渡 */
+
+    .pj-page .pj-card {
+
+      transition:
+
+        transform .28s ease,
+
+        box-shadow .28s ease,
+
+        border-color .28s ease;
+    }
+
+
+    /* 箭头平滑移动 */
+
+    .pj-arrow {
+
+      transition: transform .28s ease;
+    }
+
+
+    /* 卡片轻微向上浮动 */
+
+    .pj-card:is(:hover, :focus-visible) {
+
+      transform: translateY(-4px);
+    }
+
+
+    /* 箭头向右移动 */
+
+    .pj-card:is(:hover, :focus-visible)
+    .pj-arrow {
+
+      transform: translateX(5px);
+    }
+
+
+    /* 金色流动光点 */
+
+    .pj-signal {
+
+      display: inline;
+
+      fill: none;
+
+      stroke: #D88F0D;
+
+      stroke-width: 5.5;
+
+      stroke-linecap: round;
+
+      stroke-dasharray: .1 99.9;
+
+      filter:
+        drop-shadow(0 0 3px #EAB952);
+
+      animation:
+        pj-flow 3.6s linear infinite;
+    }
+
+
+    /* 三张研究照片每18秒完成一次循环 */
+
+    .pj-gallery img:nth-child(2) {
+
+      animation:
+        pj-second 18s linear infinite;
+    }
+
+    .pj-gallery img:nth-child(3) {
+
+      animation:
+        pj-third 18s linear infinite;
+    }
+
+
+    /* 暂停动画及鼠标悬停时暂停照片 */
+
+    .pj-grid.pj-paused .pj-signal,
+
+    .pj-grid.pj-paused .pj-gallery img,
+
+    .pj-wide:is(:hover, :focus-visible)
+    .pj-gallery img {
+
+      animation-play-state: paused;
+    }
+
+  }
+
+
+  /* ====================================================
+     17. 较窄屏幕导航栏适配
+  ==================================================== */
+
+  @media (max-width: 75rem) {
+
+    body > nav,
+    body > nav .nav-links {
+
+      flex-wrap: wrap;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: .6rem 1rem;
+    }
+
+  }
+
+
+  /* ====================================================
+     18. 平板电脑适配
+  ==================================================== */
+
+  @media (max-width: 68rem) {
+
+    .pj-grid {
+
+      grid-template-columns:
+        minmax(0, 1fr);
+    }
+
+    .pj-page .pj-card {
+
+      grid-template-columns:
+        minmax(0, 1fr) 34%;
+    }
+
+    .pj-gallery {
+
+      aspect-ratio: 4 / 3;
+    }
+
+  }
+
+
+  /* ====================================================
+     19. 手机端适配
+  ==================================================== */
+
+  @media (max-width: 42rem) {
+
+    .pj-page {
+
+      width: 94%;
+    }
+
+    .pj-header {
+
+      gap: .7rem;
+
+      margin-bottom: 1rem;
+    }
+
+    .pj-header h1 {
+
+      font-size: 2rem;
+    }
+
+    .pj-motion {
+
+      font-size: .9rem;
+    }
+
+    .pj-page .pj-card {
+
+      grid-template-columns:
+        minmax(0, 1fr);
+
+      gap: 1rem;
+    }
+
+    .pj-art {
+
+      max-width: 12rem;
+    }
+
+    .pj-gallery {
+
+      aspect-ratio: 3 / 2;
+    }
+
+    body > .site-footer > .container {
+
+      flex-wrap: wrap;
+    }
+
+  }
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+
+{# ========================================================
+   金色光点动画模板
+   光点沿指定路径移动
+======================================================== #}
+
+{% macro signal(path, delay) %}
+
+  <path
+    class="pj-signal"
+    d="{{ path }}"
+    pathLength="100"
+    style="animation-delay: {{ delay }}s"
+  />
+
+{% endmacro %}
+
+
+<div class="pj-page">
+
+
+  <!-- ====================================================
+       页面主标题
+  ===================================================== -->
+
+  <div class="pj-header">
+
+    <h1>Projects</h1>
+
+    <span
+      class="pj-rule"
+      aria-hidden="true"
+    ></span>
+
+    <button
+      class="pj-motion"
+      type="button"
+      aria-controls="pj-grid"
+      onclick="this.textContent = document.getElementById('pj-grid').classList.toggle('pj-paused') ? 'Resume motion' : 'Pause motion'"
+    >
+
+      Pause motion
+
+    </button>
+
+  </div>
+
+
+  <!-- ====================================================
+       三个项目入口
+  ===================================================== -->
+
+  <div class="pj-grid" id="pj-grid">
+
+
+    <!-- ==================================================
+         01. PUBLIC SECTOR PROJECTS
+    =================================================== -->
+
+    <a
+      class="pj-card"
+      href="{{ url_for('projects_public_service') }}"
+    >
+
+
+      <div class="pj-copy">
+
+        <span class="pj-number" aria-hidden="true">
+          01
+        </span>
+
+        <h2>
+          Public Sector Projects
+        </h2>
+
+        <p>
+          Data governance, quality assessment,
+          reporting automation and survey research
+          in Canada’s public service.
+        </p>
+
+        <span class="pj-link">
+
+          Explore Projects
+
+          <span
+            class="pj-arrow"
+            aria-hidden="true"
+          >
+            →
+          </span>
+
+        </span>
+
+      </div>
+
+
+      <!-- ================================================
+           数据治理动态线稿
+           数据来源 → 数据库 → 数据质量与治理
+      ================================================= -->
+
+      <svg
+        class="pj-art"
+        viewBox="0 0 260 190"
+        aria-hidden="true"
+        focusable="false"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      >
+
+
+        <!-- 数据传输线路 -->
+
+        {% set routes = [
+
+          "M40 37 H49 Q64 37 64 52 V60 Q64 75 79 75 H84",
+
+          "M40 95 H84",
+
+          "M40 153 H49 Q64 153 64 138 V130 Q64 115 79 115 H84",
+
+          "M156 95 H186"
+
+        ] %}
+
+
+        {% for route in routes %}
+
+          <path
+            d="{{ route }}"
+            stroke="#CDA85F"
+          />
+
+          {{ signal(route, -loop.index0 * 1.1) }}
+
+        {% endfor %}
+
+
+        <!-- 左侧三个数据来源 -->
+
+        {% for y in [37, 95, 153] %}
+
+          <g transform="translate(24 {{ y }})">
+
+            <rect
+              x="-16"
+              y="-14"
+              width="32"
+              height="28"
+              rx="5"
+              fill="#FFFCF5"
+            />
+
+            <path
+              d="M-9 -6H9 M-9 0H9 M-9 6H2"
+              stroke-width="1.6"
+            />
+
+          </g>
+
+        {% endfor %}
+
+
+        <!-- 中间数据库 -->
+
+        <path
+          d="M84 63V127 A36 12 0 0 0 156 127V63Z"
+          fill="#FFFAEF"
+        />
+
+        <ellipse
+          cx="120"
+          cy="63"
+          rx="36"
+          ry="12"
+          fill="#FFF0CF"
+        />
+
+        <path
+          d="M84 84 A36 12 0 0 0 156 84
+             M84 106 A36 12 0 0 0 156 106"
+        />
+
+
+        <!-- 数据库指示灯 -->
+
+        {% for y in [83, 105, 127] %}
+
+          <circle
+            cx="139"
+            cy="{{ y }}"
+            r="2"
+            fill="currentColor"
+            stroke="none"
+          />
+
+        {% endfor %}
+
+
+        <!-- 右侧数据治理盾牌 -->
+
+        <path
+          d="M216 57
+             Q230 68 246 70
+             V93
+             Q246 119 216 135
+             Q186 119 186 93
+             V70
+             Q202 68 216 57Z"
+
+          fill="#FFFBF2"
+        />
+
+
+        <!-- 数据质量确认标志 -->
+
+        <path
+          d="M201 94 L212 105 L232 83"
+          stroke-width="3.5"
+        />
+
+
+      </svg>
+
+    </a>
+
+
+    <!-- ==================================================
+         02. DATA & AI LAB
+    =================================================== -->
+
+    <a
+      class="pj-card"
+      href="{{ url_for('projects_ai') }}"
+    >
+
+
+      <div class="pj-copy">
+
+        <span class="pj-number" aria-hidden="true">
+          02
+        </span>
+
+        <h2>
+          Data &amp; AI Lab
+        </h2>
+
+        <p>
+          Independent and collaborative projects
+          in text classification, accessible translation
+          and cloud data architecture.
+        </p>
+
+        <span class="pj-link">
+
+          Explore the Lab
+
+          <span
+            class="pj-arrow"
+            aria-hidden="true"
+          >
+            →
+          </span>
+
+        </span>
+
+      </div>
+
+
+      <!-- ================================================
+           动态人工智能神经网络
+      ================================================= -->
+
+      <svg
+        class="pj-art"
+        viewBox="0 0 260 190"
+        aria-hidden="true"
+        focusable="false"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      >
+
+
+        <!-- 定义四层神经网络 -->
+
+        {% set layers = [
+
+          (25, [48, 95, 142]),
+
+          (95, [23, 71, 119, 167]),
+
+          (165, [23, 71, 119, 167]),
+
+          (235, [71, 119])
+
+        ] %}
+
+
+        <!-- 自动生成神经网络连线 -->
+
+        <g
+          stroke="#C99C4E"
+          stroke-width="1.2"
+          opacity=".75"
+        >
+
+          {% for x, ys in layers %}
+
+            {% if not loop.last %}
+
+              {% set nx, next_ys = layers[loop.index] %}
+
+              {% for y in ys %}
+
+                {% for ny in next_ys %}
+
+                  <line
+                    x1="{{ x }}"
+                    y1="{{ y }}"
+                    x2="{{ nx }}"
+                    y2="{{ ny }}"
+                  />
+
+                {% endfor %}
+
+              {% endfor %}
+
+            {% endif %}
+
+          {% endfor %}
+
+        </g>
+
+
+        <!-- 三组流动的金色光点 -->
+
+        {{ signal(
+            "M25 48 L95 71 L165 23 L235 71",
+            0
+        ) }}
+
+        {{ signal(
+            "M25 95 L95 23 L165 119 L235 119",
+            -1.2
+        ) }}
+
+        {{ signal(
+            "M25 142 L95 167 L165 71 L235 71",
+            -2.4
+        ) }}
+
+
+        <!-- 神经网络节点 -->
+
+        {% for x, ys in layers %}
+
+          {% for y in ys %}
+
+            <circle
+              cx="{{ x }}"
+              cy="{{ y }}"
+              r="9"
+              fill="#FFFCF5"
+            />
+
+            <circle
+              cx="{{ x }}"
+              cy="{{ y }}"
+              r="3.5"
+              fill="#CA9437"
+              stroke="none"
+            />
+
+          {% endfor %}
+
+        {% endfor %}
+
+
+      </svg>
+
+    </a>
+
+
+    <!-- ==================================================
+         03. RESEARCH & ADVISORY PROJECTS
+    =================================================== -->
+
+    <a
+      class="pj-card pj-wide"
+      href="{{ url_for('foundations_engagements') }}"
+    >
+
+
+      <!-- 左侧研究及咨询项目介绍 -->
+
+      <div class="pj-copy">
+
+        <span class="pj-number" aria-hidden="true">
+          03
+        </span>
+
+        <h2>
+          Research &amp; Advisory Projects
+        </h2>
+
+        <p>
+          Funded field research on employment and career
+          development, international academic collaborations,
+          and consulting on staffing, performance and
+          compensation.
+        </p>
+
+        <span class="pj-link">
+
+          Explore Research &amp; Advisory Work
+
+          <span
+            class="pj-arrow"
+            aria-hidden="true"
+          >
+            →
+          </span>
+
+        </span>
+
+      </div>
+
+
+      <!-- ================================================
+           右侧精选实地调研照片
+           三张照片自动循环淡入淡出
+      ================================================= -->
+
+      <div
+        class="pj-gallery"
+        aria-hidden="true"
+      >
+
+        {% for photo in [
+
+          "jinshan3.png",
+
+          "neimeng1.jpg",
+
+          "jinshan2.jpg"
+
+        ] %}
+
+          <img
+            src="{{ url_for('static', filename='img/projects_wall/' ~ photo) }}"
+            alt=""
+          >
+
+        {% endfor %}
+
+      </div>
+
+
+    </a>
+
+
+  </div>
+
+
+</div>
+
+{% endblock %}

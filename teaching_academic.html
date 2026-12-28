@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Academic Courses — Fanmei Wang{% endblock %}
+
+{% block extra_css %}
+<style>
+  :root{
+    --brand:#004F59;   /* 深青：强调色 */
+    --paper:#ffffff;   /* 白卡底 */
+    --ink:#1c2e32;     /* 正文色 */
+    --muted:#607177;   /* 次要信息色 */
+  }
+
+  /* 背景与页头 */
+  body{ background:#cfc9bd; }  /* 与 Publications 接近的淡灰米底 */
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 1rem 64px; }
+  .page-title{ color:var(--brand); text-align:center; margin:52px 0 18px; }
+
+  /* 两栏布局（小屏改单栏） */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+  @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
+
+  .col h2{
+    margin:0 0 .75rem;
+    color:var(--ink);
+    font-size:1.45rem;
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .count{
+    font-size:.9rem; font-weight:700; color:var(--brand);
+    background:#fff; border:1px solid rgba(0,0,0,.08);
+    border-radius:999px; padding:.1rem .5rem;
+  }
+
+  /* 列表容器（可滚动） */
+  .scroller{
+    background:transparent;
+    max-height:64vh;             /* 关键：列表可滚动 */
+    overflow:auto;
+    padding-right:4px;           /* 留出滚动条空间 */
+  }
+
+  /* 单条课程 = 白色卡片（无任何金色标签） */
+  .item{
+    position:relative;
+    background:var(--paper);
+    border-radius:12px;
+    box-shadow:0 8px 18px rgba(0,0,0,.07);
+    padding:1rem 1.1rem;
+    margin:0 0 .9rem;
+    border-left:6px solid var(--brand);   /* 深青强调条 */
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .item:hover{ transform:translateY(-2px); box-shadow:0 12px 24px rgba(0,0,0,.10); }
+
+  .title{
+    margin:0 0 .25rem;
+    color:var(--ink);
+    font-weight:700;
+    font-size:1.08rem;
+    line-height:1.35;
+  }
+  .meta{
+    margin:0;
+    color:var(--muted);
+    font-size:.98rem;
+    line-height:1.45;
+  }
+
+  .empty{
+    color:var(--muted);
+    padding:.6rem 0 1rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="wrap">
+  <h1 class="page-title">Academic Courses</h1>
+
+  {# 兜底处理，避免键不存在时报错 #}
+  {% set ug = (academic['Undergraduate Courses'] if academic and 'Undergraduate Courses' in academic else []) %}
+  {% set pg = (academic['Graduate / MBA Courses'] if academic and 'Graduate / MBA Courses' in academic else []) %}
+
+  <section class="grid">
+    <!-- 左：Undergraduate -->
+    <div class="col">
+      <h2>Undergraduate Courses <span class="count">{{ ug|length }}</span></h2>
+      <div class="scroller" role="list">
+        {% if ug %}
+          {% for c in ug %}
+            <article class="item" role="listitem">
+              <h3 class="title">{{ c.course }}</h3>
+              <p class="meta">{{ c.level }}</p>
+            </article>
+          {% endfor %}
+        {% else %}
+          <p class="empty">No undergraduate courses listed.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 右：Graduate / MBA / EMBA -->
+    <div class="col">
+      <h2>Graduate / MBA / EMBA Courses <span class="count">{{ pg|length }}</span></h2>
+      <div class="scroller" role="list">
+        {% if pg %}
+          {% for c in pg %}
+            <article class="item" role="listitem">
+              <h3 class="title">{{ c.course }}</h3>
+              <p class="meta">{{ c.level }}</p>
+            </article>
+          {% endfor %}
+        {% else %}
+          <p class="empty">No graduate / MBA courses listed.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
