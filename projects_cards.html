@@ -1,0 +1,2533 @@
+{% extends "base.html" %}
+
+{% block title %}
+Data &amp; AI Lab — Fanmei Wang, PhD
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+/* ==================================================
+   01. PAGE LAYOUT AND TYPOGRAPHY
+   ================================================== */
+
+html, body {
+
+  margin: 0;
+  height: auto;
+
+  background: #F5E9D3;
+
+}
+
+body {
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 0;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+}
+
+body > #content {
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  flex: 1 0 auto;
+
+  padding: 1.8rem 0 2rem;
+
+}
+
+body > .site-footer {
+
+  margin-top: 0 !important;
+  padding-inline: 0;
+
+}
+
+.dl-page,
+body > .site-footer > .container {
+
+  width: min(90%, 130rem);
+
+  max-width: none;
+
+  margin: 0 auto;
+
+  box-sizing: border-box;
+
+}
+
+.dl-page {
+
+  --ink: #292F33;
+  --gold: #855B13;
+  --line: #E5D8BE;
+
+  --gap: clamp(1rem, 1.3vw, 1.5rem);
+  --pad: clamp(1.1rem, 1.45vw, 1.65rem);
+
+  color: #41494F;
+
+  overflow-wrap: anywhere;
+
+  font: 400 clamp(1.04rem, 1.08vw, 1.22rem)/1.46
+        "Trebuchet MS", Arial, sans-serif;
+
+}
+
+.dl-page *,
+.dl-page *::after {
+
+  box-sizing: border-box;
+
+}
+
+.dl-page :is(h1, h2, h3, p) {
+
+  margin: 0;
+  max-width: none;
+
+}
+
+.dl-page :is(h1, h2, h3) {
+
+  color: var(--ink);
+
+  line-height: 1.22;
+
+}
+
+.dl-page h1 {
+
+  font-size: clamp(
+    1.9rem,
+    2.4vw,
+    2.5rem
+  );
+
+  letter-spacing: -.025em;
+
+}
+
+.dl-page h2 {
+
+  font-size: clamp(
+    1.32rem,
+    1.55vw,
+    1.65rem
+  );
+
+}
+
+.dl-page h3 {
+
+  font-size: clamp(
+    1.23rem,
+    1.4vw,
+    1.55rem
+  );
+
+}
+
+.dl-page :where(a, button) {
+
+  background: none;
+
+  border: 0;
+  padding: 0;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  font: inherit;
+  font-weight: 700;
+
+  color: var(--gold);
+
+  opacity: 1;
+  filter: none;
+
+}
+
+.dl-page :focus-visible {
+
+  outline: 3px solid #A67623;
+
+  outline-offset: 4px;
+
+}
+
+
+/* ===== Main heading ===== */
+
+.dl-heading {
+
+  display: flex;
+  align-items: center;
+
+  gap: 1rem;
+
+}
+
+.dl-rule {
+
+  flex: 1;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #B5862C,
+    #D8BE90
+  );
+
+}
+
+.dl-page .dl-intro {
+
+  margin: .65rem 0 1.35rem;
+
+}
+
+.dl-row {
+
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: .6rem;
+
+  margin-bottom: .85rem;
+
+}
+
+
+/* ===== Animation control ===== */
+
+.dl-page .dl-pause {
+
+  display: none;
+
+  font-size: .9em;
+
+  border: 1px solid #B89859;
+
+  padding: .28rem .75rem;
+
+  border-radius: 7px;
+
+}
+
+.dl-page .dl-pause:hover {
+
+  background: #FFF9EF;
+
+}
+
+
+/* ==================================================
+   02. FEATURED PROJECT CARDS
+   ================================================== */
+
+.dl-featured,
+.dl-more {
+
+  display: grid;
+
+  gap: var(--gap);
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+}
+
+.dl-box {
+
+  position: relative;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #E5DCCB;
+
+  border-radius: 16px;
+
+  background: #FFFFFF;
+
+  box-shadow: 0 5px 18px #4533160E;
+
+}
+
+.dl-featured .dl-box {
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+
+/* ===== Card content ===== */
+
+.dl-body {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: .6rem;
+
+  padding: var(--pad);
+
+  flex: 1;
+
+  min-width: 0;
+
+}
+
+.dl-label {
+
+  color: var(--gold);
+
+  font-size: .83em;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: .055em;
+
+}
+
+.dl-body .dl-note {
+
+  font-size: .9em;
+
+  color: #65605A;
+
+}
+
+
+/* ===== Card footer ===== */
+
+.dl-foot {
+
+  width: 100%;
+
+  margin-top: auto;
+
+  padding-top: .85rem;
+
+  border-top: 1px solid var(--line);
+
+  font-size: .95em;
+
+}
+
+.dl-action::after {
+
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+}
+
+.dl-page .dl-action:focus-visible {
+
+  outline-offset: 2px;
+
+}
+
+
+/* ===== Confidential project ===== */
+
+.dl-lock {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: .55rem;
+
+  color: #5E594F;
+
+  font-size: .88em;
+
+}
+
+.dl-lock svg {
+
+  flex: none;
+
+  color: #926719;
+
+}
+
+
+/* ===== Hover effects ===== */
+
+.dl-click:hover,
+.dl-click:focus-within {
+
+  border-color: #C9A45F;
+
+  box-shadow: 0 10px 24px #815A1B22;
+
+}
+
+.dl-click:hover .dl-action,
+.dl-click:hover .dl-cta,
+.dl-heading a:hover {
+
+  text-decoration: underline;
+
+  text-underline-offset: .2em;
+
+}
+
+
+/* ==================================================
+   03. DARK BACKGROUND AND GOLD ILLUSTRATIONS
+   ================================================== */
+
+.dl-art {
+
+  display: grid;
+
+  grid-template:
+    minmax(0, 1fr) /
+    minmax(0, 1fr);
+
+  place-items: center;
+
+  height: clamp(
+    8.5rem,
+    10vw,
+    11rem
+  );
+
+  background:
+
+    radial-gradient(
+      ellipse at center,
+      #A9823F21,
+      transparent 72%
+    ),
+
+    radial-gradient(
+      #EAC98515 1px,
+      transparent 1px
+    ) 0 0 / 16px 16px,
+
+    linear-gradient(
+      115deg,
+      #292F34,
+      #373D42 65%,
+      #242A2F
+    );
+
+  border-bottom: 2px solid #DAB36D;
+
+}
+
+.dl-art svg,
+.dl-sketch {
+
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+
+  stroke: #EBC47B;
+
+  stroke-width: 2;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+
+}
+
+.dl-art svg {
+
+  min-height: 0;
+
+  max-height: 100%;
+
+}
+
+
+/* ===== Decision tree nodes ===== */
+
+.dl-node {
+
+  fill: #333A3F;
+
+}
+
+
+/* ===== Moving light particles ===== */
+
+.dl-beam {
+
+  stroke: #FFF5C2;
+
+  stroke-width: 6;
+
+  stroke-dasharray: .1 99.9;
+
+  filter: drop-shadow(
+    0 0 4px #FFBB33
+  );
+
+}
+
+
+/* ===== Model evaluation bars ===== */
+
+.dl-bar {
+
+  transform-box: fill-box;
+
+  transform-origin: center bottom;
+
+}
+
+
+/* ===== Model evaluation scanning line ===== */
+
+.dl-scan {
+
+  stroke: #FFF2BA;
+
+  filter: drop-shadow(
+    0 0 3px #FFC34C
+  );
+
+}
+
+
+/* ===== NLP topic distribution ===== */
+
+.dl-topic {
+
+  transform-box: fill-box;
+
+  transform-origin: left center;
+
+}
+
+
+/* ==================================================
+   04. ANIMATION DEFINITIONS
+   ================================================== */
+
+
+/* ===== Animation 1. Decision tree ===== */
+
+@keyframes dl-flow {
+
+  to {
+
+    stroke-dashoffset: -100;
+
+  }
+
+}
+
+
+/* ===== Animation 2. Evaluation bars ===== */
+
+@keyframes dl-rise {
+
+  0%, 100% {
+
+    transform: scaleY(.5);
+
+  }
+
+  50% {
+
+    transform: scaleY(1);
+
+  }
+
+}
+
+
+/* ===== Animation 2. Scanning line ===== */
+
+@keyframes dl-sweep {
+
+  0%, 100% {
+
+    transform: translateY(0);
+
+  }
+
+  50% {
+
+    transform: translateY(69px);
+
+  }
+
+}
+
+
+/* ===== Animation 2. Check mark ===== */
+
+@keyframes dl-check {
+
+  0%, 18% {
+
+    stroke-dashoffset: 100;
+
+  }
+
+  48%, 85% {
+
+    stroke-dashoffset: 0;
+
+  }
+
+  100% {
+
+    stroke-dashoffset: 100;
+
+  }
+
+}
+
+
+/* ===== Animation 3. NLP topic modelling ===== */
+
+@keyframes dl-sort {
+
+  0%, 100% {
+
+    transform: scaleX(.32);
+
+    opacity: .55;
+
+  }
+
+  52%, 72% {
+
+    transform: scaleX(1);
+
+    opacity: 1;
+
+  }
+
+}
+
+
+/* ==================================================
+   05. CONTINUOUS ANIMATION EFFECTS
+   ================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+
+  .dl-page .dl-pause {
+
+    display: block;
+
+  }
+
+
+  .dl-beam {
+
+    animation:
+      dl-flow 3.5s linear infinite;
+
+  }
+
+
+  .dl-bar {
+
+    animation:
+      dl-rise 4.8s ease-in-out infinite;
+
+  }
+
+
+  .dl-scan {
+
+    animation:
+      dl-sweep 4.8s ease-in-out infinite;
+
+  }
+
+
+  .dl-tick {
+
+    stroke-dasharray: 100;
+
+    animation:
+      dl-check 4.8s ease-in-out infinite;
+
+  }
+
+
+  .dl-topic {
+
+    animation:
+      dl-sort 3.5s ease-in-out infinite;
+
+  }
+
+
+  /* Pause all three animations */
+
+  .dl-page .dl-paused .dl-art * {
+
+    animation-play-state: paused;
+
+  }
+
+
+  /* Card hover transitions */
+
+  .dl-click {
+
+    transition:
+      transform .22s,
+      box-shadow .22s,
+      border-color .22s;
+
+  }
+
+  .dl-click:hover {
+
+    transform: translateY(-3px);
+
+  }
+
+}
+
+
+/* ==================================================
+   06. ADDITIONAL PROJECTS
+   ================================================== */
+
+.dl-page .dl-sub {
+
+  margin: 1.6rem 0 .9rem;
+
+}
+
+.dl-more {
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+}
+
+.dl-page .dl-small {
+
+  display: grid;
+
+  grid-template-columns:
+    38% minmax(0, 1fr);
+
+  background: #FFFFFF;
+
+  color: inherit;
+
+  font-weight: 400;
+
+  opacity: 1;
+
+  filter: none;
+
+  text-decoration: none;
+
+}
+
+
+/* ===== Existing photographs and video posters ===== */
+
+.dl-media {
+
+  display: grid;
+
+  place-items: center;
+
+  background: #F8F6F0;
+
+  padding: .65rem;
+
+  min-width: 0;
+
+}
+
+.dl-media img {
+
+  display: block;
+
+  width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
+
+}
+
+
+/* ===== IT turnover illustration ===== */
+
+.dl-sketch {
+
+  max-height: 10rem;
+
+  stroke: #926B24;
+
+}
+
+
+/* ===== Additional project typography ===== */
+
+.dl-small h3 {
+
+  font-size: clamp(
+    1.14rem,
+    1.23vw,
+    1.36rem
+  );
+
+}
+
+.dl-small p {
+
+  font-size: .95em;
+
+}
+
+.dl-cta,
+.dl-small .dl-action {
+
+  margin-top: auto;
+
+  color: var(--gold);
+
+  font-weight: 700;
+
+  font-size: .94em;
+
+}
+
+
+/* ==================================================
+   07. PROJECT DETAIL POP-UP WINDOWS
+   ================================================== */
+
+html:has(.dl-dialog[open]) {
+
+  overflow: hidden;
+
+}
+
+.dl-dialog {
+
+  width: min(92vw, 43rem);
+
+  padding: 0;
+
+  max-height: 85vh;
+
+  margin: auto;
+
+  border: 0;
+
+  border-radius: 16px;
+
+  overflow: auto;
+
+  color: #41494F;
+
+  background: #FFFFFF;
+
+  font: inherit;
+
+  box-shadow:
+    0 20px 70px #17130A44;
+
+}
+
+.dl-dialog::backdrop {
+
+  background: #191D21A6;
+
+}
+
+.dl-dialog .dl-row {
+
+  position: sticky;
+
+  top: 0;
+
+  background: #FFFFFF;
+
+  flex-wrap: nowrap;
+
+  padding: 1.1rem var(--pad);
+
+  margin: 0;
+
+  border-bottom:
+    1px solid var(--line);
+
+}
+
+.dl-dialog button {
+
+  font-size: 1.8rem;
+
+  line-height: 1;
+
+  min-width: 2rem;
+
+}
+
+.dl-details {
+
+  padding: var(--pad);
+
+}
+
+.dl-details p + p {
+
+  margin-top: 1rem;
+
+}
+
+.dl-details strong {
+
+  color: var(--gold);
+
+}
+
+
+/* ==================================================
+   08. TABLET AND MOBILE
+   ================================================== */
+
+@media (max-width: 76rem) {
+
+
+  body > nav,
+  body > nav .nav-links {
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: .6rem 1rem;
+
+  }
+
+
+  .dl-more {
+
+    grid-template-columns: 1fr;
+
+  }
+
+
+  .dl-media img {
+
+    max-height: 12rem;
+
+  }
+
+}
+
+
+@media (max-width: 60rem) {
+
+
+  .dl-featured {
+
+    grid-template-columns: 1fr;
+
+  }
+
+
+  .dl-page {
+
+    width: 94%;
+
+  }
+
+
+  body > .site-footer > .container {
+
+    flex-wrap: wrap;
+
+  }
+
+}
+
+
+@media (max-width: 36rem) {
+
+
+  body > #content {
+
+    padding: 1.2rem 0;
+
+  }
+
+
+  .dl-heading {
+
+    flex-direction: column-reverse;
+
+    align-items: start;
+
+    gap: .4rem;
+
+  }
+
+
+  .dl-rule {
+
+    display: none;
+
+  }
+
+
+  .dl-page .dl-small {
+
+    grid-template-columns: 1fr;
+
+  }
+
+
+  .dl-media img {
+
+    max-height: none;
+
+  }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+
+{# ==================================================
+   09. EXISTING PROJECT LINKS AND IMAGES
+   ================================================== #}
+
+
+{% macro resource(file, target, title, description, action) %}
+
+
+  {% set cover = 'img/covers/' ~ file %}
+
+
+  {% set p = projects
+      |default([])
+      |selectattr('cover','equalto',cover)
+      |first
+      |default(none)
+  %}
+
+
+
+  <a class="dl-box dl-small dl-click"
+
+     href="{{ p.href if p else target }}">
+
+
+
+    <div class="dl-media">
+
+
+      <img
+
+        src="{{ url_for('static', filename=cover) }}"
+
+        alt=""
+
+      >
+
+
+    </div>
+
+
+
+    <div class="dl-body">
+
+
+      <h3>{{ title }}</h3>
+
+
+      <p>{{ description }}</p>
+
+
+      <span class="dl-cta">
+
+        {{ action }} →
+
+      </span>
+
+
+    </div>
+
+
+  </a>
+
+
+{% endmacro %}
+
+
+
+{# ==================================================
+   10. ANIMATED GOLD DATA FLOW
+   ================================================== #}
+
+
+{% macro flow(path, delay) %}
+
+
+  <path d="{{ path }}"
+        opacity=".65"/>
+
+
+  <path class="dl-beam"
+
+        d="{{ path }}"
+
+        pathLength="100"
+
+        style="animation-delay:-{{ delay }}s"/>
+
+
+{% endmacro %}
+
+
+
+<!-- ==================================================
+     11. DATA AND AI LAB
+     ================================================== -->
+
+
+<div class="dl-page" id="data-lab">
+
+
+
+  <!-- Main heading -->
+
+  <div class="dl-heading">
+
+
+    <h1>Data &amp; AI Lab</h1>
+
+
+    <span class="dl-rule"
+          aria-hidden="true"></span>
+
+
+    <a href="{{ url_for('projects') }}">
+
+      ← All Projects
+
+    </a>
+
+
+  </div>
+
+
+
+  <!-- Page introduction -->
+
+  <p class="dl-intro">
+
+
+    I design, build and evaluate data and AI
+    applications, combining software development,
+    machine learning and social science research
+    methods.
+
+    My projects explore how AI systems perform,
+    where they fail and how they can support
+    informed human decisions.
+
+
+  </p>
+
+
+
+  <!-- ==================================================
+       12. FEATURED PROJECTS
+       ================================================== -->
+
+
+  <section aria-labelledby="dl-feature-title">
+
+
+
+    <div class="dl-row">
+
+
+      <h2 id="dl-feature-title">
+
+        Featured Projects
+
+      </h2>
+
+
+      <button type="button"
+
+              class="dl-pause"
+
+              aria-controls="dl-features">
+
+
+        Pause motion
+
+
+      </button>
+
+
+    </div>
+
+
+
+    <div class="dl-featured" id="dl-features">
+
+
+
+      <!-- ==========================================
+           PROJECT 1. FAIRROUTE
+           ========================================== -->
+
+
+      <article class="dl-box dl-click">
+
+
+
+        <!-- Animated decision tree -->
+
+        <div class="dl-art"
+             aria-hidden="true">
+
+
+
+          <svg viewBox="0 0 360 150">
+
+
+
+            <!-- Three decision paths -->
+
+            {{ flow(
+              "M40 75 H88 Q100 75 100 63 V43 Q100 31 112 31 H295",
+              0
+            ) }}
+
+
+            {{ flow(
+              "M40 75 H295",
+              1.2
+            ) }}
+
+
+            {{ flow(
+              "M40 75 H88 Q100 75 100 87 V107 Q100 119 112 119 H295",
+              2.3
+            ) }}
+
+
+
+            <!-- Input node -->
+
+            <circle class="dl-node"
+
+                    cx="40"
+
+                    cy="75"
+
+                    r="15"/>
+
+
+            <circle cx="40"
+
+                    cy="75"
+
+                    r="5"
+
+                    fill="#FFE09C"/>
+
+
+            <circle class="dl-node"
+
+                    cx="100"
+
+                    cy="75"
+
+                    r="6"/>
+
+
+
+            <!-- Decision nodes and outputs -->
+
+            {% for y in [31, 75, 119] %}
+
+
+
+              <g transform="translate(184 {{ y }})">
+
+
+                <path class="dl-node"
+
+                      d="M-15 0 L0 -14 L15 0 L0 14 Z"/>
+
+
+                <circle r="3"
+
+                        fill="#F8D798"/>
+
+
+              </g>
+
+
+
+              <g transform="translate(302 {{ y }})">
+
+
+                <rect class="dl-node"
+
+                      x="-23"
+
+                      y="-12"
+
+                      width="46"
+
+                      height="24"
+
+                      rx="6"/>
+
+
+                <path d="
+
+                  M-13 0
+
+                  l4 4
+
+                  7 -8
+
+                  M4 0
+
+                  h10
+
+                "/>
+
+
+              </g>
+
+
+
+            {% endfor %}
+
+
+
+          </svg>
+
+
+        </div>
+
+
+
+        <!-- FairRoute description -->
+
+        <div class="dl-body">
+
+
+
+          <div class="dl-label">
+
+            Generative AI
+
+          </div>
+
+
+
+          <h3>FairRoute</h3>
+
+
+
+          <p class="dl-note">
+
+            G7 GovAI Grand Challenge · 2025
+
+          </p>
+
+
+
+          <p>
+
+
+            I built a multilingual prototype that
+            turns a person’s account into a structured
+            case profile and explains which benefits
+            they may want to explore.
+
+
+          </p>
+
+
+
+        <div class="dl-foot"
+     style="display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:.8rem;">
+
+
+  <!-- YouTube Demo -->
+
+  <a href="https://www.youtube.com/watch?v=HrDQ3uurOiU&amp;t=5s"
+
+     target="_blank"
+     rel="noopener noreferrer"
+
+     style="position:relative;
+            z-index:2;
+            display:inline-flex;
+            align-items:center;
+            gap:.45rem;
+            color:#855B13;
+            font-weight:700;
+            background:none;
+            text-decoration:none;">
+
+
+    <svg width="23"
+         height="18"
+         viewBox="0 0 24 18"
+         aria-hidden="true">
+
+      <rect x="0"
+            y="0"
+            width="24"
+            height="18"
+            rx="5"
+            fill="#B32626"/>
+
+      <path d="M10 5 L17 9 L10 13 Z"
+            fill="#FFFFFF"/>
+
+    </svg>
+
+    Watch Demo
+
+  </a>
+
+
+  <!-- Project Details -->
+
+  <button class="dl-action"
+
+          type="button"
+
+          aria-haspopup="dialog"
+
+          aria-controls="dl-fair"
+
+          aria-label="FairRoute project details">
+
+    Project Details →
+
+  </button>
+
+
+</div>
+
+
+
+        </div>
+
+
+      </article>
+
+
+
+
+      <!-- ==========================================
+           PROJECT 2. AI EVALUATION AND ERROR ANALYSIS
+           ========================================== -->
+
+
+      <article class="dl-box">
+
+
+
+        <!--
+          Decorative model evaluation illustration.
+          No actual project data or results are used.
+        -->
+
+
+        <div class="dl-art"
+             aria-hidden="true">
+
+
+
+          <svg viewBox="0 0 360 150">
+
+
+
+            <!-- Evaluation chart frame -->
+
+            <rect x="43"
+
+                  y="19"
+
+                  width="214"
+
+                  height="112"
+
+                  rx="12"
+
+                  opacity=".55"/>
+
+
+
+            <!-- Chart grid lines -->
+
+            <path d="
+
+              M60 45 H240
+
+              M60 70 H240
+
+              M60 95 H240
+
+            "
+
+            opacity=".18"/>
+
+
+
+            <path d="M60 112 H240"/>
+
+
+
+            <!-- Animated chart bars -->
+
+            {% for h in [
+
+              45, 69, 54,
+
+              76, 50, 65,
+
+              56, 39, 72
+
+            ] %}
+
+
+
+              <rect class="dl-bar"
+
+                    x="{{ 69 + loop.index0 * 19 }}"
+
+                    y="{{ 111 - h }}"
+
+                    width="11"
+
+                    height="{{ h }}"
+
+                    rx="2"
+
+                    stroke="none"
+
+                    fill="{{ ['#F4CE80','#BA9459','#FFF0BE'][loop.index0 % 3] }}"
+
+                    style="animation-delay:-{{ loop.index0 * 0.5 }}s"/>
+
+
+
+            {% endfor %}
+
+
+
+            <!-- Moving scanning line -->
+
+            <path class="dl-scan"
+
+                  d="M55 36 H245"/>
+
+
+
+            <!-- Evaluation output -->
+
+            <path d="M257 75 H278"/>
+
+
+            <circle cx="301"
+
+                    cy="75"
+
+                    r="23"/>
+
+
+
+            <!-- Animated check mark -->
+
+            <path class="dl-tick"
+
+                  pathLength="100"
+
+                  d="M289 75 l8 8 16 -17"
+
+                  stroke="#FFE6A5"
+
+                  stroke-width="4"/>
+
+
+
+          </svg>
+
+
+        </div>
+
+
+
+        <!-- Capstone description -->
+
+        <div class="dl-body">
+
+
+
+          <div class="dl-label">
+
+            Responsible AI
+
+          </div>
+
+
+
+          <h3>
+
+            AI Evaluation &amp; Error Analysis
+
+          </h3>
+
+
+
+          <p class="dl-note">
+
+            Georgian College · AI Capstone · 2026
+
+          </p>
+
+
+
+          <p>
+
+
+            I led research design and evaluation
+            for a team project. I designed controlled
+            tests, compared model performance,
+            investigated errors and recommended
+            improvements.
+
+
+          </p>
+
+
+
+          <!-- No external links or project materials -->
+
+          <div class="dl-foot dl-lock">
+
+
+
+            <svg width="17"
+
+                 height="19"
+
+                 viewBox="0 0 20 22"
+
+                 fill="none"
+
+                 stroke="currentColor"
+
+                 stroke-width="1.8"
+
+                 aria-hidden="true">
+
+
+
+              <rect x="3"
+
+                    y="9"
+
+                    width="14"
+
+                    height="11"
+
+                    rx="2"/>
+
+
+              <path d="
+
+                M6 9 V6
+
+                a4 4 0 0 1 8 0
+
+                V9
+
+                M10 13 v3
+
+              "/>
+
+
+            </svg>
+
+
+
+            Project materials are not publicly available.
+
+
+
+          </div>
+
+
+        </div>
+
+
+      </article>
+
+
+
+
+      <!-- ==========================================
+           PROJECT 3. AI IN HIRING
+           ========================================== -->
+
+
+      <article class="dl-box dl-click">
+
+
+
+        <!-- Animated text analysis -->
+
+        <div class="dl-art"
+             aria-hidden="true">
+
+
+
+          <svg viewBox="0 0 360 150">
+
+
+
+            <!-- Two groups of text -->
+
+            {% for y in [40, 110] %}
+
+
+
+              <g transform="translate(60 {{ y }})">
+
+
+
+                <rect x="-32"
+
+                      y="-22"
+
+                      width="64"
+
+                      height="44"
+
+                      rx="7"/>
+
+
+
+                <path d="
+
+                  M-20 -10 h30
+
+                  M-20 0 h41
+
+                  M-20 10 h23
+
+                "/>
+
+
+              </g>
+
+
+
+            {% endfor %}
+
+
+
+            <!-- Text processing pathways -->
+
+            {{ flow(
+              "M92 40 H117 Q128 40 140 54 L181 75 L220 40 H244",
+              0
+            ) }}
+
+
+            {{ flow(
+              "M92 110 H117 Q128 110 140 96 L181 75 L220 110 H244",
+              1.75
+            ) }}
+
+
+
+            <!-- NLP processing centre -->
+
+            <circle class="dl-node"
+
+                    cx="181"
+
+                    cy="75"
+
+                    r="23"/>
+
+
+
+            <path d="
+
+              M169 68 h24
+
+              M173 75 h16
+
+              M178 82 h6
+
+            "
+
+            stroke-width="3"/>
+
+
+
+            <!-- Animated topic distribution -->
+
+            {% for w in [77, 48, 64, 46, 82, 55] %}
+
+
+
+              <rect class="dl-topic"
+
+                    x="245"
+
+                    y="{{ 24 + (loop.index0 // 3) * 70 + (loop.index0 % 3) * 12 }}"
+
+                    width="{{ w }}"
+
+                    height="7"
+
+                    rx="3"
+
+                    stroke="none"
+
+                    fill="{{ '#FAD485' if loop.index <= 3 else '#FFE9BF' }}"
+
+                    style="animation-delay:-{{ loop.index0 * 0.4 }}s"/>
+
+
+
+            {% endfor %}
+
+
+
+          </svg>
+
+
+        </div>
+
+
+
+        <!-- AI in Hiring description -->
+
+        <div class="dl-body">
+
+
+
+          <div class="dl-label">
+
+            Applied NLP
+
+          </div>
+
+
+
+          <h3>AI in Hiring</h3>
+
+
+
+          <p class="dl-note">
+
+            Social Science Research · 2026
+
+          </p>
+
+
+
+          <p>
+
+
+            I compared how HR professionals and
+            job candidates discuss AI in hiring,
+            using topic modelling and emotion
+            classification to analyse 446 Reddit posts.
+
+
+          </p>
+
+
+
+          <div class="dl-foot">
+
+
+
+            <button class="dl-action"
+
+                    type="button"
+
+                    aria-haspopup="dialog"
+
+                    aria-controls="dl-hiring"
+
+                    aria-label="Explore AI in Hiring">
+
+
+              Explore Project →
+
+
+            </button>
+
+
+
+          </div>
+
+
+        </div>
+
+
+      </article>
+
+
+
+    </div>
+
+
+  </section>
+
+
+
+
+  <!-- ==================================================
+       13. ADDITIONAL PROJECTS
+       ================================================== -->
+
+
+  <section aria-labelledby="dl-more-title">
+
+
+
+    <h2 id="dl-more-title"
+        class="dl-sub">
+
+
+      Additional Projects
+
+
+    </h2>
+
+
+
+    <div class="dl-more">
+
+
+
+
+      <!-- ==========================================
+           PROJECT 4. AZURE DATA AND AI ARCHITECTURE
+           ========================================== -->
+
+
+      {{ resource(
+
+        'Azure_Architecture.png',
+
+        url_for('projects_azure_arch'),
+
+        'Azure Data & AI Architecture',
+
+        'A 12-step lakehouse design that connects data ingestion and storage with analytics, reporting and machine learning.',
+
+        'Explore Architecture'
+
+      ) }}
+
+
+
+
+      <!-- ==========================================
+           PROJECT 5. CANADIAN IMMIGRATION NLP
+           ========================================== -->
+
+
+      {{ resource(
+
+        'reddit_project_FanmeiHongan.png',
+
+        url_for('project_video', slug='presentation'),
+
+        'Canadian Immigration Topic Classification',
+
+        'With Hongan Lai, I studied how immigration discussions changed after a policy announcement. I fine-tuned DistilBERT to classify posts into eight topics.',
+
+        'Watch Demo'
+
+      ) }}
+
+
+
+
+      <!-- ==========================================
+           PROJECT 6. IT EMPLOYEE TURNOVER
+           ========================================== -->
+
+
+      <article class="dl-box dl-small dl-click">
+
+
+
+        <!-- Gold text analysis illustration -->
+
+        <div class="dl-media"
+             aria-hidden="true">
+
+
+
+          <svg class="dl-sketch"
+               viewBox="0 0 240 140">
+
+
+
+            <!-- Conversation box -->
+
+            <path d="
+
+              M25 20
+
+              H139
+
+              Q149 20 149 30
+
+              V74
+
+              Q149 84 139 84
+
+              H62
+
+              L42 101
+
+              V84
+
+              H25
+
+              Q15 84 15 74
+
+              V30
+
+              Q15 20 25 20
+
+              Z
+
+            "/>
+
+
+
+            <!-- Text inside the conversation -->
+
+            <path d="
+
+              M33 37 H115
+
+              M33 51 H131
+
+              M33 65 H79
+
+            "/>
+
+
+
+            <!-- Analysis box -->
+
+            <rect x="99"
+
+                  y="66"
+
+                  width="124"
+
+                  height="61"
+
+                  rx="11"
+
+                  fill="#FFFDF7"/>
+
+
+
+            <!-- Analysis waveform -->
+
+            <path d="
+
+              M114 97
+
+              H132
+
+              L141 82
+
+              L154 111
+
+              L166 87
+
+              L175 97
+
+              H207
+
+            "
+
+            stroke-width="3"/>
+
+
+
+          </svg>
+
+
+        </div>
+
+
+
+        <div class="dl-body">
+
+
+
+          <h3>
+
+            IT Employee Turnover Analysis
+
+          </h3>
+
+
+
+          <p>
+
+
+            I used BERT to identify recurring
+            themes in online accounts of why
+            people leave IT jobs.
+
+
+          </p>
+
+
+
+          <button class="dl-action"
+
+                  type="button"
+
+                  aria-haspopup="dialog"
+
+                  aria-controls="dl-turnover">
+
+
+            View Project →
+
+
+          </button>
+
+
+
+        </div>
+
+
+      </article>
+
+
+
+
+      <!-- ==========================================
+           PROJECT 7. ACCESSIBLE AI TRANSLATOR
+           ========================================== -->
+
+
+      {{ resource(
+
+        'translator_demo_poster.jpg',
+
+        url_for('project_video', slug='translator-demo'),
+
+        'Accessible AI Translator',
+
+        'I built a Streamlit app using Azure Translator, with high contrast, adjustable text and spacing, and screen-reader status updates.',
+
+        'Watch Demo'
+
+      ) }}
+
+
+
+    </div>
+
+
+  </section>
+
+
+
+
+  <!-- ==================================================
+       14. PUBLIC PROJECT DETAILS
+       ================================================== -->
+
+
+  {% for key, title, method, result in [
+
+
+    (
+
+      'fair',
+
+      'FairRoute',
+
+      'I used a language model to extract information from a description written in everyday language. The prototype uses a separate set of configurable rules to check example programs and assign ticket priority.',
+
+      'The public view explains options in plain language. The staff view shows the reasons behind each priority score so a person can review it.'
+
+    ),
+
+
+    (
+
+      'hiring',
+
+      'AI in Hiring',
+
+      'I selected 446 relevant posts from 1,481 cleaned Reddit posts. I compared vocabulary, emotions and topics across two groups using RoBERTa and BERTopic.',
+
+      'In this sample, HR discussions focused on recruiting tasks and efficiency. Candidates discussed automated rejection, video interviews and the lack of feedback.'
+
+    ),
+
+
+    (
+
+      'turnover',
+
+      'IT Employee Turnover Analysis',
+
+      'I collected and cleaned posts from Reddit and workplace forums, designed labels, and trained and evaluated a BERT classifier.',
+
+      'Burnout and work–life balance were recurring themes in these accounts. The analysis describes what people discussed online and does not estimate turnover rates.'
+
+    )
+
+
+  ] %}
+
+
+
+
+    <!-- Project detail pop-up -->
+
+    <dialog class="dl-dialog"
+
+            id="dl-{{ key }}"
+
+            aria-labelledby="dl-title-{{ key }}">
+
+
+
+      <div class="dl-row">
+
+
+
+        <h2 id="dl-title-{{ key }}">
+
+
+          {{ title }}
+
+
+        </h2>
+
+
+
+        <form method="dialog"
+              style="margin:0">
+
+
+
+          <button type="submit"
+
+                  aria-label="Close"
+
+                  autofocus>
+
+
+            ×
+
+
+          </button>
+
+
+
+        </form>
+
+
+
+      </div>
+
+
+
+
+      <!-- Project methodology and findings -->
+
+      <div class="dl-details">
+
+
+
+        <p>
+
+
+          <strong>My approach</strong>
+
+          <br>
+
+
+          {{ method }}
+
+
+        </p>
+
+
+
+
+        <p>
+
+
+          <strong>
+
+            {{ 'How it works' if key == 'fair' else 'What I found' }}
+
+          </strong>
+
+
+          <br>
+
+
+          {{ result }}
+
+
+        </p>
+
+
+
+      </div>
+
+
+
+    </dialog>
+
+
+
+  {% endfor %}
+
+
+
+</div>
+
+
+
+
+<!-- ==================================================
+     15. JAVASCRIPT INTERACTIONS
+     ================================================== -->
+
+
+<script>
+
+(() => {
+
+
+
+  const lab =
+    document.getElementById('data-lab');
+
+
+
+  /* ================================================
+     PAUSE AND RESUME ALL ANIMATIONS
+     ================================================ */
+
+
+  const features =
+    lab.querySelector('#dl-features');
+
+
+  const pause =
+    lab.querySelector('.dl-pause');
+
+
+
+  pause.addEventListener('click', () => {
+
+
+
+    const paused =
+      features.classList.toggle('dl-paused');
+
+
+
+    pause.textContent =
+      paused
+      ? 'Resume motion'
+      : 'Pause motion';
+
+
+
+  });
+
+
+
+
+  /* ================================================
+     PROJECT DETAIL WINDOWS
+     ================================================ */
+
+
+  lab.querySelectorAll(
+    '.dl-action'
+  ).forEach(button => {
+
+
+
+    const dialog =
+      document.getElementById(
+
+        button.getAttribute('aria-controls')
+
+      );
+
+
+
+    /* Open selected project */
+
+    button.addEventListener('click', () => {
+
+
+      dialog.showModal();
+
+
+    });
+
+
+
+
+    /* Close when clicking outside the window */
+
+    dialog.addEventListener('click', event => {
+
+
+
+      if (event.target !== dialog) return;
+
+
+
+      const r =
+        dialog.getBoundingClientRect();
+
+
+
+      if (
+
+
+        event.clientX < r.left ||
+
+        event.clientX > r.right ||
+
+        event.clientY < r.top ||
+
+        event.clientY > r.bottom
+
+
+      ) {
+
+
+        dialog.close();
+
+
+      }
+
+
+
+    });
+
+
+
+
+    /* Restore keyboard focus */
+
+    dialog.addEventListener('close', () => {
+
+
+
+      button.focus({
+
+        preventScroll: true
+
+      });
+
+
+
+    });
+
+
+
+  });
+
+
+
+})();
+
+</script>
+
+
+{% endblock %}
