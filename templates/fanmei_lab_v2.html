@@ -354,7 +354,47 @@ body{padding-inline:0}
     <span class="poster-caption"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.6v12.8L14 8Z"/></svg>Azure architecture<small>12 steps</small></span>
    </button>
   </article>
-  <article class="row"><div class="project-intro"><h3>Canadian Immigration Topic Classification</h3><div class="meta">Georgian College · Applied NLP Research · 2025</div><p>Hongan Lai and I studied how immigration discussions changed after a policy announcement. I fine-tuned DistilBERT to classify Reddit posts into eight topics.</p><a href="/projects/ai/presentation" class="action" target="_blank" rel="noopener">Watch demo ↗</a></div><div class="shots"><button class="shot" type="button" data-mode="chart" aria-label="Enlarge image. Monthly Reddit posts from March to August 2023. The dashed line marks the policy announcement." aria-haspopup="dialog"><img data-mode="chart" data-note="12:26 · The chart shows seven of the eight topic categories. It excludes “Other”." src="{{ url_for('static', filename='fanmei-lab-v2/topics.png') }}" alt="Monthly Reddit posts from March to August 2023. The dashed line marks the policy announcement."><img data-mode="classifier" data-note="12:52 · The Flask demo displays the category predicted by the selected model." src="{{ url_for('static', filename='fanmei-lab-v2/classifier.png') }}" alt="Text classification demo with DistilBERT selected and a Provincial Nominee Program prediction." hidden><span class="enlarge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/></svg></span></button><div class="picker" role="group" aria-label="Immigration screenshots"><button type="button" data-mode="chart" aria-pressed="true">Topic trends</button><button type="button" data-mode="classifier" aria-pressed="false">Classifier</button></div></div></article>
+  <article class="row"><div class="project-intro"><h3>Canadian Immigration Topic Classification</h3>
+
+<div class="meta">
+  Georgian College · Applied NLP Research · 2025
+</div>
+
+<div class="copy">
+  <p>
+    I designed and led a study comparing Reddit discussions
+    before and after Canada’s May 2023 Express Entry announcement.
+  </p>
+
+  <p>
+    I selected two immigration communities and built a Python
+    pipeline to extract over 10,000 posts from monthly Reddit
+    archives. I defined eight topic categories and fine-tuned
+    DistilBERT to classify the posts. The model achieved 78.6%
+    accuracy on the test set.
+  </p>
+
+  <p>
+    Hongan Lai helped clean the data and verify labels,
+    developed baseline models and built the Flask demo.
+  </p>
+</div>
+
+<div class="lcett-links">
+  <a class="action"
+     href="/projects/ai/presentation"
+     target="_blank"
+     rel="noopener">
+    Project overview &amp; demo ↗
+  </a>
+
+  <a class="action"
+     href="{{ url_for('blog_reddit_data_collection') }}"
+     target="_blank"
+     rel="noopener">
+    Research note · Reddit data collection ↗
+  </a>
+</div>
   <article class="row"><div class="project-intro"><h3>IT Employee Turnover Analysis</h3><div class="meta">Independent Research · 2024</div><p>I used BERT to identify recurring themes in accounts of why people leave IT jobs, drawing on Reddit and other online forums.</p></div><div class="finding"><span>Recurring themes</span><strong>Burnout and work–life balance</strong></div></article>
   <article class="row"><div class="project-intro"><h3>Accessible AI Translator</h3><div class="meta">Independent Project · 2025</div><p>I built a translation app with Azure Translator and Streamlit. Users can adjust text size, spacing and contrast. Screen readers announce changes in translation status.</p><a href="/projects/ai/translator-demo" class="action" target="_blank" rel="noopener">Watch demo ↗</a></div><div class="shots"><button class="shot" type="button" data-mode="light" aria-label="Enlarge image. Light mode with the accessibility sidebar and a Chinese-to-German translation." aria-haspopup="dialog"><img data-mode="light" data-note="00:31 · Light mode with larger text, adjustable line spacing and a translated example." src="{{ url_for('static', filename='fanmei-lab-v2/translator-light.webp') }}" alt="Light mode with the accessibility sidebar and a Chinese-to-German translation."><img data-mode="dark" data-note="00:47 · Dark mode uses a deep blue background and light text." src="{{ url_for('static', filename='fanmei-lab-v2/translator-dark.webp') }}" alt="The same translation in the deep blue dark mode." hidden><img data-mode="contrast" data-note="00:53 · High contrast uses black and white for text and input fields." src="{{ url_for('static', filename='fanmei-lab-v2/translator-contrast.webp') }}" alt="High-contrast display with white text and outlines on a black background." hidden><span class="enlarge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/></svg></span></button><div class="picker" role="group" aria-label="Translator screenshots"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button><button type="button" data-mode="contrast" aria-pressed="false">High contrast</button></div></div></article>
  </section>
