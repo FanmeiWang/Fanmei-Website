@@ -1,0 +1,492 @@
+{% extends "base.html" %}
+{% block title %}Data &amp; AI Lab — Fanmei Wang, PhD{% endblock %}
+{% block extra_css %}
+{{ super() }}
+<style>
+
+@font-face{font-family:LabLato;src:url("{{ url_for('static', filename='fanmei-lab-v2/Lato-Regular.ttf') }}") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:LabLato;src:url("{{ url_for('static', filename='fanmei-lab-v2/Lato-Bold.ttf') }}") format("truetype");font-weight:700;font-display:swap}
+#fm-lab{--ink:#272e32;--text:#444e54;--muted:#606971;--gold:#825c15;--line:#dcdedc;--dark:#333a40;--sand:#efce96;--pale:#f5f6f6;--width:1160px;--tab:57px}
+#fm-lab *{box-sizing:border-box}
+
+#fm-lab{margin:0;color:var(--ink);background:white;font:400 18px/1.58 LabLato,"Segoe UI",Arial,sans-serif}
+#fm-lab a{color:var(--gold);text-decoration:none;font-weight:700}
+#fm-lab a:hover{text-decoration:underline;text-underline-offset:4px}
+#fm-lab a:focus-visible, #fm-lab button:focus-visible, #fm-lab video:focus-visible{outline:3px solid #bb8c37;outline-offset:4px}
+#fm-lab h1, #fm-lab h2, #fm-lab h3, #fm-lab p, #fm-lab figure{margin:0}
+#fm-lab h1, #fm-lab h2, #fm-lab h3{line-height:1.2;text-wrap:balance}
+#fm-lab p{color:var(--text);text-wrap:pretty}
+#fm-lab .frame{width:min(var(--width),89.5%);margin:auto}
+
+
+
+
+
+
+
+#fm-lab .intro{background:var(--pale);padding:clamp(30px,3.6vw,55px) 0 23px}
+#fm-lab .intro .title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#fm-lab h1{font-size:clamp(34px,3.05vw,44px);letter-spacing:-1px}
+#fm-lab .title a{font-size:16px;white-space:nowrap}
+#fm-lab .intro p{max-width:810px;font-size:clamp(18px,1.44vw,21px);margin-top:11px;line-height:1.55}
+#fm-lab .local{z-index:4;background:var(--pale);position:sticky;top:0;border-bottom:1px solid var(--line)}
+#fm-lab .local .frame{height:calc(var(--tab) - 1px);display:flex;align-items:stretch;gap:clamp(24px,3.5vw,56px)}
+#fm-lab .local a{display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--muted);position:relative}
+#fm-lab .local a:hover{color:var(--gold);text-decoration:none}
+#fm-lab .local a[aria-current]{color:var(--ink)}
+#fm-lab .local a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px 0;height:3px;background:#b2893b}
+#fm-lab .local .up{margin-left:auto;gap:7px;color:var(--gold);font-size:15px}
+#fm-lab .up svg{width:18px;height:18px}
+#fm-lab .local.scrolled{box-shadow:0 3px 12px #131c2210}
+#fm-lab .showcase{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,94px);align-items:center;padding:clamp(42px,4.5vw,68px) 0}
+#fm-lab .eyebrow{display:flex;gap:10px;align-items:center;color:var(--gold);font-size:13px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.115em}
+#fm-lab .eyebrow:before{content:"";display:block;width:24px;height:2px;background:#bc9248}
+#fm-lab h2{font-size:clamp(30px,2.45vw,37px);letter-spacing:-.55px}
+#fm-lab h3{font-size:clamp(23px,2vw,29px);letter-spacing:-.45px}
+#fm-lab .feature h2{margin:12px 0 5px}
+#fm-lab .meta{font-size:16px;color:var(--muted);line-height:1.45;margin:7px 0 16px}
+#fm-lab .copy>p+p{margin-top:12px}
+#fm-lab .action{display:inline-flex;gap:10px;align-items:center;font-size:16px;margin-top:20px}
+#fm-lab .primary{padding:10px 18px;border-radius:7px;background:#333a40;color:#f5dcae;gap:12px}
+#fm-lab .primary:hover{text-decoration:none;background:#141b1f}
+#fm-lab .primary svg{width:15px;height:15px}
+#fm-lab .diagram{width:100%;display:block;border-radius:16px;background:#2e363b}
+#fm-lab .pair{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding:46px 0 65px}
+#fm-lab .pair article:first-child{padding-right:clamp(26px,4vw,65px);border-right:1px solid var(--line)}
+#fm-lab .pair article:last-child{padding-left:clamp(26px,4vw,65px)}
+#fm-lab .pair h3{margin:11px 0 0}
+#fm-lab .pair p+p{margin-top:13px}
+#fm-lab #applications{background:var(--pale);border-block:1px solid var(--line)}
+#fm-lab .section-title{padding-top:53px;display:flex;align-items:center;gap:24px}
+#fm-lab .section-title:after{content:"";height:1px;background:linear-gradient(90deg,#c7ab72,transparent);flex:1}
+#fm-lab .app{padding:44px 0 52px}
+#fm-lab .app+.app{border-top:1px solid var(--line);padding:54px 0 63px}
+#fm-lab .app h3{margin:13px 0 18px}
+#fm-lab video{width:min(100%,415px);aspect-ratio:1;display:block;border-radius:13px;background:#212529;box-shadow:0 12px 32px #2e111118}
+#fm-lab .video-box{display:grid;justify-items:center;gap:11px}
+#fm-lab figcaption{font-size:15px;color:var(--muted)}
+#fm-lab .tech{color:var(--gold);font-size:16px;font-weight:700;margin-top:20px!important}
+#fm-lab .sample{background:white;border:1px solid #d7dbda;border-radius:14px;box-shadow:0 10px 24px #1c283007;overflow:hidden}
+#fm-lab .sample figcaption{padding:14px 22px;background:#2e363b;color:white;font-weight:bold;letter-spacing:.03em}
+#fm-lab .sample .conversation{display:grid;gap:18px;padding:24px;font-size:16px}
+#fm-lab .ask{max-width:90%;background:#f5e9cc;padding:13px 17px;border-radius:15px 15px 3px 15px;justify-self:end}
+#fm-lab .answer{border-left:2px solid #b88f47;padding:0 14px;line-height:1.5;color:var(--ink)}
+#fm-lab .answer small{display:block;font-weight:700;letter-spacing:.09em;color:var(--gold);margin-bottom:6px}
+#fm-lab .more{padding-bottom:55px}
+#fm-lab .more h2{margin-bottom:16px}
+#fm-lab .row{padding:32px 0;display:grid;grid-template-columns:40% 1fr;gap:4%;align-items:start}
+#fm-lab .row+.row{border-top:1px solid var(--line)}
+#fm-lab .row h3{font-size:23px;line-height:1.36}
+#fm-lab .row .action{margin-top:9px}
+
+
+#fm-lab .sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(min-width:951px) and (max-height:780px){
+#fm-lab .intro{padding:26px 0 14px}#fm-lab .feature{padding:35px 0}#fm-lab .pair{padding-top:31px}
+}
+@media(max-width:970px){
+
+
+
+
+#fm-lab .showcase{gap:32px}#fm-lab .feature{grid-template-columns:1fr .9fr}
+#fm-lab{font-size:17px}
+}
+@media(max-width:760px){
+#fm-lab{--tab:53px}
+#fm-lab .frame{width:90%}
+
+#fm-lab .intro{padding:26px 0 14px}#fm-lab .title a{font-size:14px}
+#fm-lab .intro p{font-size:17px;line-height:1.52}#fm-lab .local .frame{justify-content:space-between;gap:8px}
+#fm-lab .local a{font-size:15px}#fm-lab .local .up{margin:0;padding:0 5px}#fm-lab .up span{display:none}
+#fm-lab .showcase, #fm-lab .pair, #fm-lab .row{grid-template-columns:1fr;gap:26px}
+#fm-lab .showcase, #fm-lab .pair{padding:34px 0}#fm-lab .pair article:first-child, #fm-lab .pair article:last-child{border:0;padding:0}
+#fm-lab .pair article+article{border-top:1px solid var(--line)!important;padding-top:29px!important}
+#fm-lab .feature h2{font-size:30px}#fm-lab .feature .diagram{max-width:490px;margin:auto}
+#fm-lab .section-title{padding-top:36px;font-size:28px}
+#fm-lab .app+.app{padding:36px 0 42px}#fm-lab .app h3{font-size:24px;margin:9px 0 12px}#fm-lab .eyebrow{font-size:12px}
+#fm-lab .row{gap:10px;padding:24px 0}
+#fm-lab .row h3{font-size:21px}#fm-lab .more h2{margin-bottom:6px}
+#fm-lab .more{padding-bottom:14px}#fm-lab .sample .conversation{padding:18px}#fm-lab .sample figcaption{font-size:14px;padding:13px 18px}
+}
+@media(max-width:490px){
+#fm-lab .local .wide{display:none}#fm-lab .local a{font-size:15px}#fm-lab .local .up{padding:0 3px}
+#fm-lab h1{font-size:30px}#fm-lab .title a{font-size:14px}#fm-lab .intro p{font-size:17px}
+}
+@media(max-width:365px){ #fm-lab h1{font-size:26px}#fm-lab .local a{font-size:13.5px}#fm-lab .title a{font-size:13px}#fm-lab .local .up{padding:0}}
+@media(prefers-reduced-motion:no-preference){}
+
+#fm-lab .more{padding-bottom:42px}
+#fm-lab .more .section-title{margin-bottom:7px}
+#fm-lab .more .row{grid-template-columns:minmax(0,1fr) clamp(278px,27vw,328px);gap:clamp(48px,7.5vw,110px);align-items:center;padding:30px 0}
+#fm-lab .more .row h3{font-size:clamp(22px,1.82vw,25px);line-height:1.26;letter-spacing:-.4px;margin:0 0 10px}
+#fm-lab .more .row p{font-size:17.5px;line-height:1.56;max-width:71ch}
+#fm-lab .more .row .action{margin-top:13px}
+#fm-lab .more .row .action:focus-visible{outline-offset:2px}
+#fm-lab .more .row .finding{border-left:2px solid #bd9651;padding:1px 8px 1px 20px;line-height:1.4}
+#fm-lab .finding span{font-weight:700;color:var(--gold);letter-spacing:.115em;font-size:12px;text-transform:uppercase;display:block;margin-bottom:8px}
+#fm-lab .finding strong{font-size:19px;font-weight:400;color:#313a3f}
+#fm-lab .shots{min-width:0;max-width:100%;display:grid;gap:9px}
+#fm-lab .shot{width:100%;position:relative;cursor:zoom-in;padding:0;background:white;display:flex;align-items:center;justify-content:center;border:1px solid #d6dadb;border-radius:10px;overflow:hidden;box-shadow:0 4px 13px #2430380b;aspect-ratio:2.08}
+#fm-lab .shot img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#fm-lab .shot[data-mode="chart"] img, #fm-lab .shot[data-mode="classifier"] img{padding:5px}
+#fm-lab .shot[data-mode="light"]{background:#fcfaf2}
+#fm-lab .shot[data-mode="dark"]{background:#152c51}
+#fm-lab .shot[data-mode="contrast"]{background:black}
+#fm-lab .shot .enlarge{position:absolute;bottom:7px;right:7px;display:grid;place-items:center;width:27px;height:27px;border-radius:6px;color:#fff;background:#293337dd;border:1px solid #ffffff9c;transition:background .2s}
+#fm-lab .shot .enlarge svg{height:15px;width:15px}
+#fm-lab .shot:hover, #fm-lab .shot:focus-visible{border-color:#b68c42;box-shadow:0 4px 14px #774f161f}
+#fm-lab .shot:hover .enlarge, #fm-lab .shot:focus-visible .enlarge{background:var(--gold)}
+#fm-lab .picker{display:flex;align-items:center;justify-content:center;gap:3px;font-size:14px}
+#fm-lab .picker button, #fm-lab .closeview, #fm-lab .actual{font-family:inherit;cursor:pointer;background:none}
+#fm-lab .picker button{border:none;border-radius:6px;font-size:inherit;font-weight:700;color:#525d64;min-height:32px;padding:5px 12px;line-height:1.15}
+#fm-lab .picker button[aria-pressed="true"]{background:#f4ebd9;color:#755010}
+#fm-lab .picker button:hover{text-decoration:underline;text-underline-offset:3px}
+#fm-lab .picker button:focus-visible, #fm-lab .closeview:focus-visible{outline-offset:2px}
+body:has(#gallery[open]){overflow:hidden}
+#fm-lab #gallery{border:none;border-radius:16px;box-shadow:0 25px 90px #0f15193d;color:var(--ink);width:min(1130px,94vw);max-width:94vw;max-height:94vh;max-height:94dvh;background:white;padding:0;overscroll-behavior:contain}
+#fm-lab #gallery::backdrop{background:rgba(26,32,37,.72)}
+#fm-lab .gallery-area{padding:22px 26px}
+#fm-lab .gallery-header{display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:17px}
+#fm-lab .gallery-header h3{font-size:23px}
+#fm-lab .closeview{display:grid;place-items:center;border-radius:50%;color:var(--ink);border:1px solid var(--line);font-size:25px;font-weight:400;width:38px;height:38px;flex-shrink:0;line-height:1}
+#fm-lab .closeview:hover, #fm-lab .actual:hover{background:#eff1f2}
+#fm-lab .gallery-body{display:grid;align-items:center;justify-content:safe center;background:#f7f8f8;overflow:auto;border:1px solid #e5e6e6;border-radius:9px;max-height:61vh;max-height:61dvh}
+#fm-lab .gallery-body img{display:block;width:auto;max-width:100%;max-height:60vh;max-height:60dvh;object-fit:contain;cursor:zoom-in}
+#fm-lab .gallery-body.natural{display:block}
+#fm-lab .gallery-body.natural img{max-width:none;max-height:none;cursor:zoom-out;width:var(--full-width);height:auto;margin-inline:auto}
+#fm-lab .view-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;flex-wrap:wrap}
+#fm-lab #gallery .picker{font-size:16px;justify-content:flex-start}
+#fm-lab #gallery .picker:empty{display:none}
+#fm-lab #gallery .picker button{min-height:38px}
+#fm-lab .gallery-detail{font-size:16px;line-height:1.5;margin-top:16px;color:var(--text)}
+#fm-lab .actual{border:1px solid var(--line);font-size:15px;font-weight:700;color:#364047;border-radius:7px;padding:7px 13px;min-height:38px;margin-left:auto}
+@media(max-width:930px){
+  #fm-lab .more .row{gap:32px;grid-template-columns:minmax(0,1fr) 275px}
+  #fm-lab .more .row h3{font-size:21px}#fm-lab .more .row p{font-size:16.5px}
+}
+@media(max-width:760px){
+  #fm-lab .more{padding-bottom:15px}#fm-lab .more .row{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:26px 0}
+  #fm-lab .more .row .action{margin-top:9px}
+  #fm-lab .more .row .finding{padding:0 0 0 14px}#fm-lab .finding span{margin-bottom:4px}
+  #fm-lab .shots{width:100%;max-width:480px;align-self:center}
+  #fm-lab .shot{aspect-ratio:1.95}#fm-lab .shot[data-mode="chart"], #fm-lab .shot[data-mode="classifier"]{aspect-ratio:1.68}
+  #fm-lab .picker{gap:2px;font-size:14px}#fm-lab .picker button, #fm-lab #gallery .picker button{min-height:40px;padding:6px 10px}
+  #fm-lab .gallery-area{padding:17px 14px}#fm-lab .gallery-header h3{font-size:19px}
+  #fm-lab .gallery-header{margin-bottom:14px;gap:10px}#fm-lab .gallery-detail{font-size:15px;margin-top:12px}
+  #fm-lab #gallery .picker{font-size:14px}#fm-lab .gallery-body, #fm-lab .gallery-body img{max-height:48vh;max-height:48dvh}
+  #fm-lab .view-footer{margin-top:10px;gap:9px}
+}
+@media(max-width:370px){ #fm-lab .picker button, #fm-lab #gallery .picker button{padding:5px 7px}}
+#fm-lab .shot img[hidden]{display:none!important}
+
+
+
+#fm-lab #lcett{border-top:1px solid var(--line)}
+#fm-lab #lcett>*{min-width:0}
+#fm-lab #lcett .meta strong{color:var(--gold)}
+#fm-lab .lcett-links{display:flex;gap:10px 21px;align-items:center;flex-wrap:wrap;margin-top:19px}
+#fm-lab .lcett-links .action{margin:0}
+#fm-lab .lcett-slide{display:block;position:relative;border-radius:14px;overflow:hidden;background:var(--dark);box-shadow:0 7px 20px #1e2b3214}
+#fm-lab .lcett-slide img{display:block;width:100%;height:auto}
+#fm-lab .lcett-slide:hover, #fm-lab .lcett-slide:focus-visible{box-shadow:0 0 0 2px #b7893f,0 7px 22px #17292a20}
+@media(min-width:761px){
+  #fm-lab #lcett .lcett-slide{grid-column:1;grid-row:1}
+  #fm-lab #lcett .intro-lcett{grid-column:2;grid-row:1}
+}
+@media(min-width:761px) and (max-width:970px){
+  #fm-lab #lcett{grid-template-columns:.9fr 1fr}
+  #fm-lab #lcett h2{font-size:26px}
+  #fm-lab .lcett-links{gap:9px 16px}
+}
+@media(max-width:760px){
+  #fm-lab #lcett h2{font-size:clamp(25px,6vw,30px)}
+  #fm-lab #lcett .lcett-slide{max-width:540px;justify-self:center}
+}
+#fm-lab #azure-project .play-cta{font:700 16px/1.58 LabLato,"Segoe UI",Arial,sans-serif;cursor:pointer;color:var(--gold);border:none;background:transparent;padding:0}
+#fm-lab #azure-project .play-cta:hover{text-decoration:underline;text-underline-offset:4px}
+#fm-lab #azure-project .play-cta svg{width:15px;height:15px}
+#fm-lab .azure-poster{display:block;min-width:0;width:100%;padding:0;cursor:pointer;overflow:hidden;background:white;border:1px solid #d6dadb;border-radius:11px;font:700 14px/1.4 LabLato,"Segoe UI",Arial,sans-serif;box-shadow:0 4px 13px #2430380b}
+#fm-lab .azure-poster img{width:100%;height:auto;display:block}
+#fm-lab .azure-poster .poster-caption{display:flex;align-items:center;padding:9px 14px;background:var(--dark);color:#fff;gap:9px}
+#fm-lab .azure-poster .poster-caption svg{width:13px;height:13px;color:#f7d79e}
+#fm-lab .azure-poster .poster-caption small{margin-left:auto;font-size:13px;color:#f7d79e}
+#fm-lab .azure-poster:hover, #fm-lab .azure-poster:focus-visible{border-color:#b68c42;box-shadow:0 4px 14px #774f161f}
+#fm-lab .azure-poster:hover .poster-caption{background:#20272b}
+@media(max-width:760px){ #fm-lab .azure-poster{max-width:480px;align-self:center}}
+body:has(#azure-player[open]){overflow:hidden}
+#fm-lab #azure-player{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:none;padding:0;border:0;margin:0;overflow:hidden;background:#f5f6f6}
+#fm-lab #azure-player::backdrop{background:var(--dark)}
+#fm-lab #azure-player iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:1200px){
+ body>nav:not([class]):has(> .brand + .nav-links){flex-wrap:wrap;row-gap:10px;padding:12px 5%}
+ body>nav:not([class])>.brand + .nav-links{max-width:100%;flex-wrap:wrap;gap:8px 16px}
+ body>nav:not([class])>.brand + .nav-links a{padding:0;font-size:16px;overflow-wrap:anywhere}
+}
+#fm-lab a:not(.primary):not(.lcett-slide){background:transparent}
+html{scroll-padding-top:60px}
+body{padding-inline:0}
+#fm-lab{width:100%;text-align:left}
+#fm-lab .local{display:block;padding:0;width:100%}
+#fm-lab .local a{padding:0;background:transparent}
+#fm-lab .title,#fm-lab .row{margin:0}
+#fm-lab .row>*{max-width:100%;padding-inline:0}
+#fm-lab h1,#fm-lab h2,#fm-lab h3{color:var(--ink);font-family:inherit;text-align:left;font-weight:700}
+#fm-lab h1::before,#fm-lab h1::after,#fm-lab h3::before,#fm-lab h3::after{display:none}
+#fm-lab .section-title:after{display:block}
+#fm-lab .local .up{white-space:nowrap}
+#fm-lab video{max-width:100%}
+#fm-lab #lcett .lcett-slide img{width:100%;height:auto}
+@media(max-width:760px){html{scroll-padding-top:54px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+</style>
+{% endblock %}
+{% block content %}
+<div id="fm-lab">
+
+ <div class="intro"><div class="frame">
+  <div class="title"><h1>Data &amp; AI Lab</h1><a href="/projects">← All Projects</a></div>
+  <p>I build and test data and AI tools. My work combines software development with social science research, from public services to everyday business decisions.</p>
+ </div></div>
+ <div role="navigation" class="local" aria-label="On this page"><div class="frame">
+  <a href="#featured" aria-current="location">Featured<span class="wide">&nbsp;Projects</span></a>
+  <a href="#applications">Web Applications</a>
+  <a href="#more">More<span class="wide">&nbsp;Projects</span></a>
+  <a href="#" class="up" aria-label="Back to top"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 18V3M3.5 9.5L10 3l6.5 6.5"/></svg><span>Back to top</span></a>
+ </div></div>
+ <section id="featured" aria-label="Featured Projects" class="frame">
+  <article class="showcase feature">
+   <div><div class="eyebrow">Generative AI</div><h2>FairRoute</h2><div class="meta">G7 GovAI Grand Challenge · 2025</div>
+   <div class="copy"><p>How can people describe their circumstances in their own language and find out which benefits to explore?</p>
+   <p>I built a multilingual prototype that uses a language model to organise each person’s account. Separate rules identify possible benefits and explain case priorities to staff.</p></div>
+   <a class="action primary" href="https://www.youtube.com/watch?v=HrDQ3uurOiU" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.6v12.8L14 8Z"/></svg>Watch demo</a></div>
+   <svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 540 306" role="img" aria-label="FairRoute. An account becomes a case profile. Rules identify potential benefits and flag priorities for staff review.">
+<defs>
+ <radialGradient id="lit"><stop stop-color="#485256"/><stop offset="1" stop-color="#293136"/></radialGradient>
+ <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#fff" opacity=".17"/></pattern>
+ <linearGradient id="hair"><stop stop-color="#b99a60" stop-opacity="0"/><stop offset=".5" stop-color="#f8dc9c"/><stop offset="1" stop-color="#b99a60" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="540" height="306" fill="url(#lit)"/><rect width="540" height="306" fill="url(#dots)"/>
+<g fill="none" stroke="#e6c485" stroke-width="1.3">
+ <circle cx="241" cy="133" r="102" stroke-dasharray="1 6" opacity=".34"/><circle cx="241" cy="133" r="85" opacity=".27"/>
+ <path d="M2 133H44M126 133H185M297 133H321Q340 133 340 115V84Q340 65 359 65H389M321 133Q340 133 340 152V185Q340 204 359 204H389M461 65H540M461 204H540"/>
+ <path d="M1 116H20Q30 116 30 124T41 133M1 150H22Q31 150 31 142T42 133M461 65H495Q503 65 503 57T514 49H540M461 204H497Q505 204 505 212T514 220H540" opacity=".5"/>
+ <g fill="#343d41"><circle cx="85" cy="133" r="41"/><circle cx="241" cy="133" r="56" stroke-width="2"/><circle cx="425" cy="65" r="36"/><circle cx="425" cy="204" r="36"/></g>
+ <circle cx="241" cy="133" r="66" stroke-dasharray="2 5"/>
+ <path d="M196 84A66 66 0 0 1 258 69M282 184A66 66 0 0 1 223 196" stroke-width="2.2"/>
+ <g fill="#ffe5ad"><circle cx="157" cy="133" r="3"/><circle cx="340" cy="133" r="3.5"/><circle cx="476" cy="65" r="2"/><circle cx="490" cy="204" r="2"/><circle cx="30" cy="133" r="2"/></g>
+ <g stroke="#f6d9a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M69 116H101Q108 116 108 123V138Q108 145 101 145H84L72 154V145H69Q62 145 62 138V123Q62 116 69 116Z"/><path d="M72 126H98M72 134H88"/>
+  <rect x="218" y="102" width="46" height="62" rx="5"/><circle cx="233" cy="119" r="6"/><path d="M224 134Q233 122 242 134M248 117H257M248 125H257M226 144H256M226 153H245"/>
+  <path d="M410 53L413 56L420 49M426 54H440M410 65L413 68L420 61M426 66H440M410 77L413 80L420 73M426 78H440"/>
+  <circle cx="424" cy="198" r="9"/><path d="M406 219Q423 198 441 219M434 204L439 209L447 199"/>
+ </g>
+</g>
+<g font-family="LabLato, sans-serif" font-weight="700" font-size="16" fill="#fff7e8" text-anchor="middle">
+<text x="85" y="204">Your account</text><text x="241" y="224">Case profile</text><text x="425" y="127">Possible benefits</text><text x="425" y="266">Staff review</text>
+</g><path stroke="url(#hair)" d="M160 305H390"/>
+</svg>
+
+  </article>
+  <article class="showcase feature" id="lcett" aria-labelledby="lcett-title">
+   <div class="intro-lcett">
+    <div class="eyebrow">Language learning · LCETT v2.3</div>
+    <h2 id="lcett-title">Language Competency Evaluation and Training Tool</h2>
+    <div class="meta">2025 Public Service Data/AI Challenge · <strong>Finalist</strong></div>
+    <div class="copy">
+     <p>How can public servants prepare for a French language test on their own?</p>
+     <p>I built LCETT v2.3 with Python and Flask and deployed it on Render. The prototype we demonstrated at the semi-final gave learners timed practice and immediate feedback on each answer.</p>
+    </div>
+    <div class="lcett-links">
+     <a class="action primary" href="https://www.youtube.com/watch?v=UzObQFiY-eQ&amp;t=483s" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.6v12.8L14 8Z"/></svg>Watch demo from 8:03</a>
+     <a class="action" href="https://canada.governmentdatachallenge.com/shortlist-3/" target="_blank" rel="noopener">Official shortlist ↗</a>
+    </div>
+   </div>
+   <a class="lcett-slide" href="https://www.youtube.com/watch?v=UzObQFiY-eQ&amp;t=483s" target="_blank" rel="noopener" aria-label="Watch the LCETT v2.3 semi-final demo on YouTube from 8 minutes and 3 seconds">
+    <img width="1116" height="630" src="{{ url_for('static', filename='fanmei-lab-v2/lcett-v23.jpg') }}" alt="The LCETT v2.3 presentation shows a timed French practice question with instant feedback and credits Fanmei Wang for developing the prototype.">
+   </a>
+  </article>
+  <div class="pair">
+   <article><div class="eyebrow">Responsible AI</div><h3>AI Evaluation &amp; Error Analysis</h3>
+   <div class="meta">Georgian College · AI Capstone · 2026</div>
+   <p>If a model finds more of the right information, can it also show where that information came from?</p>
+   <p>I led the evaluation design for a team project. I compared model responses with expected answers and checked whether the cited pages supported them.</p>
+   </article>
+   <article><div class="eyebrow">Applied NLP</div><h3>AI in Hiring</h3>
+   <div class="meta">Social Science Research · 2026</div>
+   <p>I analysed 446 Reddit posts to compare how HR professionals and job candidates discuss AI in recruitment.</p>
+   <p>In this sample, HR professionals focused on efficiency and task support. Candidates raised concerns about automated rejection and the lack of feedback.</p></article>
+  </div>
+ </section>
+ <section id="applications"><div class="frame">
+  <h2 class="section-title">Web Applications</h2>
+  <article class="showcase app" id="chews">
+   <div><div class="eyebrow">Web development &amp; data quality</div><h3>Chew’s Restaurant Website</h3>
+    <div class="copy"><p>I worked with the restaurant owner to understand how orders fit into a busy kitchen. I built a mobile-friendly website with adjustable pickup times and a menu assistant.</p>
+    <p>Why did 113 menu listings represent 111 products? Lemon Chicken and Beijing Pork each appeared in two categories. I wrote Python checks to flag conflicting names or prices for the same product.</p>
+    <p class="tech">Python · JavaScript · HTML · CSS · SQLite</p></div>
+   </div>
+   <figure class="video-box"><video preload="none" controls playsinline aria-label="Chew’s Restaurant website walkthrough" poster="{{ url_for('static', filename='fanmei-lab-v2/restaurant-poster.jpg') }}" src="{{ url_for('static', filename='fanmei-lab-v2/restaurant-preview.mp4') }}"></video><figcaption>Desktop and mobile walkthrough · 40 seconds</figcaption></figure>
+  </article>
+  <article class="showcase app" id="portfolio">
+   <div><div class="eyebrow">Applied AI &amp; evaluation</div><h3>Portfolio AI Assistant</h3>
+    <div class="copy"><p>I built an assistant for this website that searches selected public notes, answers questions about my work and links to the relevant project pages.</p>
+    <p>To test it, I deliberately attributed a finding to the wrong project. I also asked for usage numbers that I had never published. Both tests helped me check how the assistant handles missing or misleading information.</p>
+    <p class="tech">Python · Flask · Jinja2 · OpenAI API</p></div>
+    <a href="/about" class="action" target="_blank" rel="noopener">Try “Ask about Fanmei” on my About page ↗</a>
+   </div>
+   <figure class="sample"><figcaption>Portfolio AI Assistant · Example from testing</figcaption>
+   <div class="conversation"><p class="ask">Which project analysed 446 Reddit posts, FairRoute or AI in Hiring?</p>
+   <div class="answer"><small>AI + SOURCES</small>The project that analyzed 446 Reddit posts is AI in Hiring. This project involved selecting those posts from a total of 1,481 cleaned posts and utilized RoBERTa and BERTopic for analysis.</div></div></figure>
+  </article>
+ </div></section>
+ <section class="frame more" id="more">
+  <h2 class="section-title">More Projects</h2>
+  <article class="row" id="azure-project">
+   <div class="project-intro">
+    <h3>Azure Data &amp; AI Architecture</h3>
+    <p>I designed this Azure lakehouse for a course at Georgian College. Follow data from four sources through Bronze, Silver and Gold to Power BI. The final two steps show how a future model could write predictions back to Gold.</p>
+    <button type="button" aria-haspopup="dialog" aria-controls="azure-player" data-open-azure class="action play-cta"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.6v12.8L14 8Z"/></svg>Play the 12-step animation</button>
+   </div>
+   <button type="button" aria-haspopup="dialog" aria-controls="azure-player" data-open-azure class="azure-poster" aria-label="Open the interactive Azure architecture walkthrough">
+    <img width="1200" height="450" loading="lazy" src="{{ url_for('static', filename='fanmei-lab-v2/azure.svg') }}" alt="">
+    <span class="poster-caption"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.6v12.8L14 8Z"/></svg>Azure architecture<small>12 steps</small></span>
+   </button>
+  </article>
+  <article class="row"><div class="project-intro"><h3>Canadian Immigration Topic Classification</h3><p>Hongan Lai and I studied how immigration discussions changed after a policy announcement. I fine-tuned DistilBERT to classify Reddit posts into eight topics.</p><a href="/projects/ai/presentation" class="action" target="_blank" rel="noopener">Watch demo ↗</a></div><div class="shots"><button class="shot" type="button" data-mode="chart" aria-label="Enlarge image. Monthly Reddit posts from March to August 2023. The dashed line marks the policy announcement." aria-haspopup="dialog"><img data-mode="chart" data-note="12:26 · The chart shows seven of the eight topic categories. It excludes “Other”." src="{{ url_for('static', filename='fanmei-lab-v2/topics.png') }}" alt="Monthly Reddit posts from March to August 2023. The dashed line marks the policy announcement."><img data-mode="classifier" data-note="12:52 · The Flask demo displays the category predicted by the selected model." src="{{ url_for('static', filename='fanmei-lab-v2/classifier.png') }}" alt="Text classification demo with DistilBERT selected and a Provincial Nominee Program prediction." hidden><span class="enlarge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/></svg></span></button><div class="picker" role="group" aria-label="Immigration screenshots"><button type="button" data-mode="chart" aria-pressed="true">Topic trends</button><button type="button" data-mode="classifier" aria-pressed="false">Classifier</button></div></div></article>
+  <article class="row"><div class="project-intro"><h3>IT Employee Turnover Analysis</h3><p>I used BERT to identify recurring themes in accounts of why people leave IT jobs, drawing on Reddit and other online forums.</p></div><div class="finding"><span>Recurring themes</span><strong>Burnout and work–life balance</strong></div></article>
+  <article class="row"><div class="project-intro"><h3>Accessible AI Translator</h3><p>I built a translation app with Azure Translator and Streamlit. Users can adjust text size, spacing and contrast. Screen readers announce changes in translation status.</p><a href="/projects/ai/translator-demo" class="action" target="_blank" rel="noopener">Watch demo ↗</a></div><div class="shots"><button class="shot" type="button" data-mode="light" aria-label="Enlarge image. Light mode with the accessibility sidebar and a Chinese-to-German translation." aria-haspopup="dialog"><img data-mode="light" data-note="00:31 · Light mode with larger text, adjustable line spacing and a translated example." src="{{ url_for('static', filename='fanmei-lab-v2/translator-light.webp') }}" alt="Light mode with the accessibility sidebar and a Chinese-to-German translation."><img data-mode="dark" data-note="00:47 · Dark mode uses a deep blue background and light text." src="{{ url_for('static', filename='fanmei-lab-v2/translator-dark.webp') }}" alt="The same translation in the deep blue dark mode." hidden><img data-mode="contrast" data-note="00:53 · High contrast uses black and white for text and input fields." src="{{ url_for('static', filename='fanmei-lab-v2/translator-contrast.webp') }}" alt="High-contrast display with white text and outlines on a black background." hidden><span class="enlarge" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/></svg></span></button><div class="picker" role="group" aria-label="Translator screenshots"><button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button><button type="button" data-mode="contrast" aria-pressed="false">High contrast</button></div></div></article>
+ </section>
+<script>
+(()=>{
+const bar=document.querySelector('#fm-lab .local'),tabs=[...bar.querySelectorAll('a:not(.up)')];
+const targets=tabs.map(a=>document.querySelector(a.hash));
+let waiting=false;
+function highlight(){waiting=false;let n=0;
+ const y=bar.offsetHeight+Math.min(innerHeight*.18,120);
+ targets.forEach((sec,i)=>{if(sec.getBoundingClientRect().top<=y)n=i});
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)n=tabs.length-1;
+ tabs.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ bar.classList.toggle('scrolled',bar.getBoundingClientRect().top<=0);
+}
+function update(){if(!waiting){waiting=true;requestAnimationFrame(highlight)}}
+window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);window.addEventListener('load',highlight);highlight();
+})();
+</script>
+<dialog id="gallery" aria-labelledby="view-title" aria-describedby="view-info">
+ <div class="gallery-area">
+  <div class="gallery-header"><h3 id="view-title">Project</h3><button class="closeview" type="button" aria-label="Close image" autofocus>×</button></div>
+  <div class="gallery-body" tabindex="0" aria-label="Image viewer"><img alt=""></div>
+  <p class="gallery-detail" id="view-info" aria-live="polite"></p>
+  <div class="view-footer"><div class="picker" role="group" aria-label="Select a screenshot"></div><button class="actual" type="button" aria-pressed="false">Zoom in</button></div>
+ </div>
+</dialog>
+<script>
+(()=>{
+ const modal=document.querySelector('#gallery');
+ const big=modal.querySelector('img'), pane=modal.querySelector('.gallery-body');
+ const caption=modal.querySelector('.gallery-detail'), toggles=modal.querySelector('.picker');
+ const zoom=modal.querySelector('.actual');
+ let active=null;
+ function resetView(){pane.classList.remove('natural');zoom.textContent='Zoom in';zoom.setAttribute('aria-pressed','false');pane.scrollTo(0,0)}
+ function magnify(){
+   if(pane.classList.contains('natural')){resetView();return}
+   const size=Math.max(big.naturalWidth,Math.round(big.getBoundingClientRect().width*1.65));
+   big.style.setProperty('--full-width',size+'px');
+   pane.classList.add('natural');zoom.textContent='Fit image';zoom.setAttribute('aria-pressed','true');
+   pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
+   pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
+ }
+ function sync(){
+   const img=active.querySelector('img:not([hidden])');
+   big.src=img.src;big.alt=img.alt;
+   caption.textContent=img.dataset.note;
+   modal.querySelector('h3').textContent=active.closest('article').querySelector('h3').textContent;
+   toggles.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===img.dataset.mode)));
+   resetView();
+ }
+ function change(box,mode){
+   for(const img of box.querySelectorAll('img'))img.hidden=img.dataset.mode!==mode;
+   box.querySelector('.shot').dataset.mode=mode;
+   box.querySelector('.shot').setAttribute('aria-label','Enlarge image. '+box.querySelector('img:not([hidden])').alt);
+   box.querySelectorAll('.picker button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+   if(modal.open&&box===active)sync();
+ }
+ function move(box,dir){
+   const imgs=[...box.querySelectorAll('img')];if(imgs.length<2)return;
+   const idx=imgs.findIndex(x=>!x.hidden);const mode=imgs[(idx+dir+imgs.length)%imgs.length].dataset.mode;
+   change(box,mode);
+   const target=(modal.open?toggles:box.querySelector('.picker')).querySelector('[data-mode="'+mode+'"]');
+   if(target)target.focus({preventScroll:true});
+ }
+ for(const box of document.querySelectorAll('#fm-lab .shots')){
+   box.querySelectorAll('.picker button').forEach(b=>b.addEventListener('click',()=>change(box,b.dataset.mode)));
+   box.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(box,event.key==='ArrowLeft'?-1:1)}});
+   box.querySelector('.shot').addEventListener('click',()=>{
+     active=box;
+     toggles.replaceChildren();
+     for(const b of box.querySelectorAll('.picker button')){
+       const copy=b.cloneNode(true);copy.addEventListener('click',()=>change(box,copy.dataset.mode));toggles.append(copy);
+     }
+     sync();modal.showModal();modal.scrollTop=0;
+   });
+ }
+ zoom.addEventListener('click',magnify);big.addEventListener('click',magnify);
+ modal.querySelector('.closeview').addEventListener('click',()=>modal.close());
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+ modal.addEventListener('keydown',e=>{if(!pane.classList.contains('natural')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();move(active,e.key==='ArrowLeft'?-1:1)}});
+ modal.addEventListener('close',()=>{resetView();if(active)active.querySelector('.shot').focus({preventScroll:true});active=null});
+})();
+
+</script>
+
+<template id="azure-document">
+{% include "fanmei_v2/_azure_css.html" %}
+{% with in_site=false %}{% include "fanmei_v2/_azure_player.html" %}{% endwith %}
+</template>
+<dialog id="azure-player" aria-label="Azure Data and AI Architecture"></dialog>
+<script>
+(()=>{
+ const dialog = document.getElementById('azure-player');
+ const payload = document.getElementById('azure-document').innerHTML;
+ let frame, trigger;
+ function dismiss(){ if(dialog.open) dialog.close(); }
+ for(const button of document.querySelectorAll('[data-open-azure]')){
+   button.addEventListener('click',()=>{
+     if(dialog.open) return;
+     trigger = button;
+     frame = document.createElement('iframe');
+     frame.title = 'Azure Data and AI Architecture · Interactive walkthrough';
+     frame.allowFullscreen = true;
+     frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Azure Architecture</title><style>html,body{padding:0;margin:0;background:#f6f7f8;-webkit-text-size-adjust:100%}</style></head><body>'+payload+'</body></html>';
+     frame.addEventListener('load',()=>{
+       if(!dialog.open || !frame) return;
+       const doc = frame.contentDocument;
+       if(doc) doc.addEventListener('keydown',event=>{
+         if(event.key === 'Escape' && !doc.fullscreenElement && !document.fullscreenElement){
+           event.preventDefault();
+           dismiss();
+         }
+       });
+       frame.focus({preventScroll:true});
+     },{once:true});
+     dialog.replaceChildren(frame);
+     dialog.showModal();
+   });
+ }
+ window.addEventListener('message',event=>{
+   if(frame && event.source === frame.contentWindow && event.data === 'close-azure') dismiss();
+ });
+ dialog.addEventListener('close',()=>{
+   if(dialog.open) return;
+   dialog.replaceChildren();
+   frame = null;
+   if(trigger) trigger.focus({preventScroll:true});
+   trigger = null;
+ });
+})();
+</script>
+
+</div>
+{% endblock %}

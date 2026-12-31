@@ -1,0 +1,210 @@
+
+<style>
+@font-face{font-family:LabLato;src:url("{{ url_for('static', filename='fanmei-lab-v2/Lato-Regular.ttf') }}") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:LabLato;src:url("{{ url_for('static', filename='fanmei-lab-v2/Lato-Bold.ttf') }}") format("truetype");font-weight:700;font-display:swap}
+/*
+Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+#fwazure{--paper:#f6f7f8;--ink:#202e39;--low:#57666f;--edge:#d2dbe0;--ic:#fff;--deep:#29343d;--gold:#f4d29a;--brown:#81591b;--faint:#d0dae1;--focus:#3389ca;background:var(--paper);color:var(--ink);width:100%;font:400 16px/1.4 LabLato,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:auto;flex-direction:column}
+#fwazure[data-night]{color-scheme:dark;--paper:#10171d;--ink:#f4f7f8;--low:#afbec6;--edge:#364650;--ic:#1b2832;--brown:#f3ce8e;--deep:#212a33;--focus:#89cff7}
+#fwazure:fullscreen{height:100dvh;justify-content:start}
+#fwazure *,#fwazure *:before,#fwazure *:after{box-sizing:border-box}
+#fwazure [hidden]{display:none!important}
+#fwazure button,#fwazure select{appearance:auto;font-family:inherit;line-height:1.2;cursor:pointer;padding:0;margin:0;box-shadow:none;transition:background-color .18s,color .18s;letter-spacing:0;text-transform:none;border:none;width:auto;color:inherit;background:transparent}
+#fwazure :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#fwazure .zpage{width:min(94%,1320px,max(940px,calc((100svh - 300px)*2.66)));margin:auto;padding:clamp(12px,2.5vh,32px) 0;flex:none}
+#fwazure .zhead,#fwazure .zbar,#fwazure .zcredit{display:flex;justify-content:space-between;align-items:center}
+#fwazure .zhead{margin-bottom:19px;gap:12px}
+#fwazure .zword{min-width:0}
+#fwazure .zby{display:flex;align-items:center;color:var(--brown);font-size:12px;text-transform:uppercase;letter-spacing:1.67px;gap:11px;font-weight:700}
+#fwazure .zmark{display:flex;align-items:end;gap:3px;transform:skew(-16deg);margin:0 1px 0 2px}
+#fwazure .zmark i{width:4px;border-radius:1px;height:9px;background:#8ea7b7}
+#fwazure .zmark i:nth-child(2){height:13px;background:#377caa}
+#fwazure .zmark i:nth-child(3){height:17px;background:#bd8f40}
+#fwazure .zsep{color:#95a3ae}
+#fwazure h1,#fwazure h2,#fwazure p{padding:0;border:0;margin:0;color:inherit;font-family:inherit;text-align:left;line-height:1.25;display:block;text-transform:none}
+#fwazure h1:after,#fwazure h1:before,#fwazure h2:after,#fwazure h2:before{display:none}
+#fwazure h1{font-size:clamp(27px,2.47vw,37px);letter-spacing:-.85px;font-weight:700;margin-top:4px}
+#fwazure .ztools,#fwazure .zgroup,#fwazure .zright{display:flex;align-items:center;gap:8px}
+#fwazure .ztools{gap:9px}
+#fwazure .ztool,#fwazure #zplay{display:inline-flex;flex:none;align-items:center;justify-content:center;height:39px;width:39px;border-radius:9px}
+#fwazure .ztool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+#fwazure .ztools .ztool{background:var(--ic);border:1px solid var(--edge)}
+#fwazure .ztools .ztool:hover{color:var(--brown);border-color:currentColor}
+#fwazure .zsun,#fwazure[data-night] .zmoon,#fwazure .zcontract,#fwazure:fullscreen .zexpand,#fwazure .zstop,#fwazure[data-playing] .zgo{display:none}
+#fwazure[data-night] .zsun,#fwazure:fullscreen .zcontract,#fwazure[data-playing] .zstop{display:block}
+#fwazure .zframe{border-radius:18px;background:var(--deep);box-shadow:0 10px 30px #1d324112,0 1px 3px #1d324107;overflow:hidden;outline:1px solid var(--edge)}
+#fwazure .zstage{background:var(--ic);position:relative}
+#fwazure .drawing{display:block;width:100%;height:auto;max-width:none}
+#fwazure .drawing.p{display:none}
+#fwazure .zdeck{color:white;background:var(--deep);padding:18px 30px 15px}
+#fwazure .zread{display:flex;gap:24px;align-items:center}
+#fwazure .zcount{display:flex;align-items:baseline;gap:6px;white-space:nowrap;letter-spacing:-.7px;line-height:1.12;padding:4px 22px 4px 0;font-size:35px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;border-right:1px solid #ffffff36}
+#fwazure .zof{font-weight:400;color:#d3dce1;font-size:17px;letter-spacing:.1px}
+#fwazure h2{font-weight:700;font-size:clamp(19px,1.5vw,23px);letter-spacing:-.15px}
+#fwazure p{font-size:clamp(15px,1.18vw,17px);line-height:1.38;color:#d9e3e9;margin-top:4px}
+#fwazure .zprogress{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+#fwazure .zprogress button{color:#c8d4db;font-size:14px;font-weight:700;position:relative;height:39px;line-height:24px;padding-top:12px;font-variant-numeric:tabular-nums}
+#fwazure .zprogress button:before,#fwazure .zprogress button:after{content:"";position:absolute;top:6px;left:0;right:0;height:4px;background:#52636f;border-radius:3px}
+#fwazure .zprogress button:after{background:var(--gold);transform-origin:left;transform:scaleX(0)}
+#fwazure .zprogress button.past:after{transform:scaleX(1);opacity:.74}
+#fwazure .zprogress button[aria-current]{color:var(--gold)}
+#fwazure .zprogress button[aria-current]:after{transform:scaleX(var(--length,0))}
+#fwazure .zprogress button[aria-current]:before{background:#9e8970}
+#fwazure .zprogress button:hover:before{background:#c6d4dd}
+#fwazure .zgroup{gap:6px}
+#fwazure #zplay{width:102px;gap:8px;background:var(--gold);font-size:16px;font-weight:700;color:#202c36}
+#fwazure #zplay:hover{background:#ffe3b7}
+#fwazure #zplay svg{width:17px;height:17px;fill:currentColor}
+#fwazure .zbar .ztool:hover{background:#ffffff14}
+#fwazure #zreset{margin-right:9px;background:#ffffff09}
+#fwazure #zloop[aria-pressed=true]{color:var(--gold);background:#ffffff0c}
+#fwazure #zloop[aria-pressed=false]{opacity:.72}
+#fwazure .zright{gap:10px}
+#fwazure .zright label{font-size:14px;margin:0 0 0 9px;color:var(--faint)}
+#fwazure select{background:#ffffff09;border:1px solid #ffffff40;border-radius:7px;font-size:15px;font-weight:700;padding:6px;height:36px;color-scheme:dark}
+#fwazure select option{background:#24303b;color:white}
+#fwazure .zcredit{margin-top:13px;font-size:14px;color:var(--low)}
+#fwazure .zcredit b{margin:0 4px}
+@media(min-width:761px) and (max-height:790px){
+ #fwazure .zpage{width:min(95%,max(930px,calc((100svh - 264px)*2.66)));padding:10px 0}
+ #fwazure .zhead{margin-bottom:12px}#fwazure h1{font-size:28px;margin-top:1px}
+ #fwazure .zdeck{padding:14px 24px 12px}#fwazure .zprogress{margin:5px 0 0}
+ #fwazure .zcredit{margin-top:8px;font-size:13px}
+}
+@media(max-width:970px) and (min-width:761px){
+ #fwazure .zpage{width:97%} #fwazure .zread{gap:17px}#fwazure .zcount{padding-right:16px}#fwazure #zcaption{min-height:70px}
+}
+@media(max-width:760px){
+ #fwazure .zpage{width:min(100%,490px);padding:10px 0}
+ #fwazure .zhead{margin:0 10px 11px;gap:3px}
+ #fwazure .ztools{gap:4px}
+ #fwazure .ztools .ztool{width:34px;height:34px}
+ #fwazure .zby{gap:5px;letter-spacing:.7px;font-size:9px}
+ #fwazure .zmark{gap:2px}#fwazure .zmark i{width:3px}
+ #fwazure h1{font-size:clamp(17px,4.95vw,25px);letter-spacing:-.45px}
+ #fwazure .zframe{border-radius:12px}
+ #fwazure .drawing.p{display:block}#fwazure .drawing.w{display:none}
+ #fwazure .zdeck{padding:14px 13px 10px}
+ #fwazure .zread{display:block;min-height:91px}
+ #fwazure .zcount{font-size:16px;float:left;border:0;padding:0 9px 0 0;line-height:21px;gap:3px;letter-spacing:0}
+ #fwazure .zof{font-size:12px}
+ #fwazure h2{font-size:16px;line-height:21px;letter-spacing:-.22px}
+ #fwazure p{font-size:14px;line-height:1.35;margin-top:5px}
+ #fwazure .zprogress{gap:4px;margin:0 0 2px}
+ #fwazure .zprogress button{font-size:13px}
+ #fwazure .zbar .ztool{height:38px;width:33px}
+ #fwazure .zgroup,#fwazure .zright{gap:3px}
+ #fwazure #zplay{width:81px;height:38px;font-size:14px;gap:5px}
+ #fwazure #zreset{margin-right:0}
+ #fwazure select{font-size:14px;height:35px;padding:3px}
+ #fwazure .zright label{display:none}
+ #fwazure .zcredit{padding:0 10px;font-size:11.5px;margin-top:9px}
+}
+@media(max-width:490px){ #fwazure .zframe{border-radius:0}#fwazure .zcredit span+span{font-size:0}#fwazure .zcredit span+span:after{content:'Assignment 3';font-size:11.5px}}
+@media(max-width:370px){ #fwazure .ztools #zscreen{display:none}#fwazure .zdeck{padding:11px 8px}#fwazure .zbar .ztool{width:30px}#fwazure .zby{font-size:8.3px}}
+
+#fwazure .drawing{font-family:LabLato,'Segoe UI',Arial,sans-serif;--ink:#25333c;--sub:#536774;--kicker:#536879;--plate:#fff;--border:#ccd8e0;--path:#9cb0bf;--base:#f6f9fb;--zone:#e8f0f6;--foot:#edf2f6;--bar:#ccd9e1;--hi:#006fbd;--tint:#eff9ff;--past:#478bad;--accent:#946522;--grid:#ccd7df;--gold:#ffd483;--dot:#117ec8;--badge:#fff2d6}
+#fwazure[data-night] .drawing{--ink:#f0f5fb;--sub:#c5d4dd;--kicker:#c5d3d9;--plate:#293741;--border:#425460;--path:#758c9d;--base:#19232b;--zone:#21313d;--foot:#26313a;--bar:#4d606d;--hi:#61ceff;--tint:#173c53;--past:#5998b8;--accent:#f8ce85;--grid:#34424f;--dot:#54cfff;--badge:#403b33}
+#fwazure .ink{fill:var(--ink)}#fwazure .weak{fill:var(--sub)}#fwazure .cap{fill:var(--kicker);letter-spacing:1.65px}#fwazure .amber{fill:var(--accent)}
+#fwazure .unit{fill:var(--plate);stroke:var(--border);stroke-width:1.1}
+#fwazure .rail{fill:none;stroke:var(--path);stroke-width:2;stroke-linecap:round}
+#fwazure .rail.done{stroke:var(--past)}#fwazure .rail.now{stroke:var(--hi);stroke-width:3.5}
+#fwazure .block.lit .unit{stroke:var(--hi);stroke-width:2;fill:var(--tint)}
+#fwazure .block.lit .ink{fill:var(--hi)}
+#fwazure .block.lit .ring{stroke:var(--hi);stroke-opacity:.10;stroke-width:5}
+#fwazure .block .ring{fill:none}
+#fwazure .rail.future:not(.now){stroke-dasharray:5 5}</style>

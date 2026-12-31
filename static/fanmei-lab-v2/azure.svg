@@ -1,0 +1,156 @@
+<svg viewBox="0 0 1200 450" xmlns="http://www.w3.org/2000/svg" role="img" class="drawing w" aria-label="Azure architecture. SAP, Oracle and Blob Storage feed Azure Data Factory. Dynamics 365 feeds Synapse Link. Both paths enter Bronze. Databricks transforms Bronze to Silver and Gold. Synapse SQL serves Power BI. Future Azure ML predictions flow back to Gold."><defs>
+<style>
+svg{font-family:LabLato,'Segoe UI',Arial,sans-serif;--ink:#25333c;--sub:#536774;--kicker:#536879;--plate:#fff;--border:#ccd8e0;--path:#9cb0bf;--base:#f6f9fb;--zone:#e8f0f6;--foot:#edf2f6;--bar:#ccd9e1;--hi:#006fbd;--tint:#eff9ff;--past:#478bad;--accent:#946522;--grid:#ccd7df;--gold:#ffd483;--dot:#117ec8;--badge:#fff2d6}
+[data-night] svg{--ink:#f0f5fb;--sub:#c5d4dd;--kicker:#c5d3d9;--plate:#293741;--border:#425460;--path:#758c9d;--base:#19232b;--zone:#21313d;--foot:#26313a;--bar:#4d606d;--hi:#61ceff;--tint:#173c53;--past:#5998b8;--accent:#f8ce85;--grid:#34424f;--dot:#54cfff;--badge:#403b33}
+.ink{fill:var(--ink)}.weak{fill:var(--sub)}.cap{fill:var(--kicker);letter-spacing:1.65px}.amber{fill:var(--accent)}
+.unit{fill:var(--plate);stroke:var(--border);stroke-width:1.1}
+.rail{fill:none;stroke:var(--path);stroke-width:2;stroke-linecap:round}
+.rail.done{stroke:var(--past)}.rail.now{stroke:var(--hi);stroke-width:3.5}
+.block.lit .unit{stroke:var(--hi);stroke-width:2;fill:var(--tint)}
+.block.lit .ink{fill:var(--hi)}
+.block.lit .ring{stroke:var(--hi);stroke-opacity:.10;stroke-width:5}
+.block .ring{fill:none}
+.rail.future:not(.now){stroke-dasharray:5 5}
+</style>
+<marker id="wwait" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5 0 10 1.8 5z" fill="var(--path)"/></marker>
+<marker id="wdone" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5 0 10 1.8 5z" fill="var(--past)"/></marker>
+<marker id="wnow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0 0L10 5 0 10 1.8 5z" fill="var(--hi)"/></marker>
+<pattern id="wdot" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".92" fill="var(--grid)"/></pattern>
+ <radialGradient id="wbloom"><stop stop-color="var(--dot)" stop-opacity=".65"/><stop offset="1" stop-color="var(--dot)" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="1200" height="450" rx="0" fill="var(--base)"/>
+<rect x="0" y="0" width="1200" height="450" rx="0" fill="url(#wdot)" opacity=".73"/>
+<rect x="25" y="26" width="17" height="2.5" rx="1.25" fill="#b28943"/>
+<text x="51" y="32" class="cap" text-anchor="start" font-size="13" font-weight="700" >DATA SOURCES</text>
+<rect x="318" y="26" width="17" height="2.5" rx="1.25" fill="#b28943"/>
+<text x="344" y="32" class="cap" text-anchor="start" font-size="13" font-weight="700" >INGESTION</text>
+<rect x="595" y="26" width="17" height="2.5" rx="1.25" fill="#b28943"/>
+<text x="621" y="32" class="cap" text-anchor="start" font-size="13" font-weight="700" >LAKEHOUSE</text>
+<rect x="966" y="26" width="17" height="2.5" rx="1.25" fill="#b28943"/>
+<text x="992" y="32" class="cap" text-anchor="start" font-size="13" font-weight="700" >ANALYTICS &amp; AI</text>
+<rect x="595" y="52" width="289" height="341" rx="16" fill="var(--zone)" stroke="var(--bar)"/>
+<text x="739" y="81" class="ink" text-anchor="middle" font-size="16" font-weight="700" >ADLS Gen2  +  Delta Lake</text>
+<g transform="translate(691 175.5) scale(0.4166666666666667)"><g stroke="#e56842" stroke-width="3.5" stroke-linejoin="round" fill="none"><path d="M3 14L24 4l21 10-21 10zM3 21v3l21 10 21-10v-3M3 31v3l21 10 21-10v-3"/></g></g><text x="718" y="190.5" class="weak" text-anchor="start" font-size="14" font-weight="700" >Databricks · Spark</text>
+<g transform="translate(691 281.5) scale(0.4166666666666667)"><g stroke="#e56842" stroke-width="3.5" stroke-linejoin="round" fill="none"><path d="M3 14L24 4l21 10-21 10zM3 21v3l21 10 21-10v-3M3 31v3l21 10 21-10v-3"/></g></g><text x="718" y="296.5" class="weak" text-anchor="start" font-size="14" font-weight="700" >Databricks · Spark</text>
+<path class="rail done " data-i="0" d="M249 91H270Q284 91 284 105V139Q284 153 298 153H317" marker-end="url(#wdone)"/>
+<path class="rail done " data-i="1" d="M249 343H317" marker-end="url(#wdone)"/>
+<path class="rail done " data-i="2" d="M249 175H317" marker-end="url(#wdone)"/>
+<path class="rail done " data-i="3" d="M249 259H270Q284 259 284 245V211Q284 197 298 197H317" marker-end="url(#wdone)"/>
+<path class="rail done " data-i="4" d="M531 175H541Q554 175 554 162V133Q554 119 568 119H614" marker-end="url(#wdone)"/>
+<path class="rail done " data-i="5" d="M531 343H562Q577 343 577 328V161Q577 147 591 147H614" marker-end="url(#wdone)"/>
+<path class="rail done " data-i="6" d="M674 165V205" marker-end="url(#wdone)"/>
+<path class="rail done " data-i="7" d="M674 271V311" marker-end="url(#wdone)"/>
+<path class="rail now " data-i="8" d="M864 326H900Q915 326 915 311V106Q915 91 930 91H965" marker-end="url(#wnow)"/>
+<path class="rail wait " data-i="9" d="M1070 124V174" marker-end="url(#wwait)"/>
+<path class="rail wait future" data-i="10" d="M864 345H965" marker-end="url(#wwait)"/>
+<path class="rail wait future" data-i="11" d="M966 364H865" marker-end="url(#wwait)"/>
+<g class="block " data-key="sap">
+<rect x="25" y="60" width="224" height="66" rx="12" fill="#173854" opacity=".043"/>
+<rect x="24" y="57" width="226" height="68" rx="13" class="ring"/>
+<rect x="25" y="58" width="224" height="66" rx="12" class="unit"/>
+<g transform="translate(38 72.0) scale(0.7916666666666666)"><path fill="#187bca" d="M2 11H47L32 37H2Z"/><path fill="#19b4ec" d="M2 11H47L42 19H2Z"/><text x="5" y="30" fill="white" font-family="Arial,sans-serif" font-size="17" font-weight="900" letter-spacing="-1">SAP</text></g>
+<text x="84" y="88.0" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >SAP S/4HANA</text>
+<text x="84" y="108.0" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >ERP</text>
+</g>
+<g class="block " data-key="oracle">
+<rect x="25" y="144" width="224" height="66" rx="12" fill="#173854" opacity=".043"/>
+<rect x="24" y="141" width="226" height="68" rx="13" class="ring"/>
+<rect x="25" y="142" width="224" height="66" rx="12" class="unit"/>
+<g transform="translate(38 156.0) scale(0.7916666666666666)"><path fill="#ed694e" d="M7 11v25a17 7 0 0 0 34 0V11z"/><path fill="#c64139" d="M23 43a17 7 0 0 0 18-7V11H23z"/><ellipse fill="#ffb5a0" cx="24" cy="11" rx="17" ry="7"/><ellipse fill="#c64139" cx="24" cy="11" rx="11" ry="3.7"/><path d="M7 19a17 7 0 0 0 34 0M7 27a17 7 0 0 0 34 0" stroke="#fff" stroke-opacity=".75" fill="none" stroke-width="1.65"/><path d="M11 20v-4M11 28v-3M11 36v-3" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/></g>
+<text x="84" y="172.0" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Oracle Database</text>
+<text x="84" y="192.0" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >Relational data</text>
+</g>
+<g class="block " data-key="blob">
+<rect x="25" y="228" width="224" height="66" rx="12" fill="#173854" opacity=".043"/>
+<rect x="24" y="225" width="226" height="68" rx="13" class="ring"/>
+<rect x="25" y="226" width="224" height="66" rx="12" class="unit"/>
+<g transform="translate(38 240.0) scale(0.7916666666666666)"><path fill="#1897d5" d="M6 9h14l5 6h17v24H6Z"/><path d="M10 18h29v19H10z" fill="#c5eeff"/><path d="M13 21h33l-6 20H5z" fill="#2caeea"/><path d="M20 25l-3 11h13l3-11z" fill="#d4f2ff"/><path d="M20 31h9" stroke="#336ea4" stroke-width="1.4"/></g>
+<text x="84" y="256.0" class="ink" text-anchor="start" font-size="16.6" font-weight="700" >Azure Blob Storage</text>
+<text x="84" y="276.0" class="weak" text-anchor="start" font-size="13.7" font-weight="400" >CSV &amp; unstructured files</text>
+</g>
+<g class="block " data-key="d365">
+<rect x="25" y="312" width="224" height="66" rx="12" fill="#173854" opacity=".043"/>
+<rect x="24" y="309" width="226" height="68" rx="13" class="ring"/>
+<rect x="25" y="310" width="224" height="66" rx="12" class="unit"/>
+<g transform="translate(38 324.0) scale(0.7916666666666666)"><path fill="#3d48af" d="M9 3l23 10q7 3 7 10v11L9 19z"/><path fill="#5a79e3" d="M9 25l14 6-14 14z"/><path fill="#26bdda" d="M9 45l22-10q8-4 8-11v-2q0-5-5-8L19 23q7 4 2 9z"/></g>
+<text x="84" y="340.0" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Dynamics 365</text>
+<text x="84" y="360.0" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >Dataverse · CRM</text>
+</g>
+<g class="block " data-key="adf">
+<rect x="318" y="130" width="213" height="94" rx="12" fill="#173854" opacity=".043"/>
+<rect x="317" y="127" width="215" height="96" rx="13" class="ring"/>
+<rect x="318" y="128" width="213" height="94" rx="12" class="unit"/>
+<g transform="translate(330 156.0) scale(0.7916666666666666)"><path fill="#195ea4" d="M5 6h9v28H5z"/><path fill="#148ce0" d="M4 42V26l13-9v9l13-9v9l13-9v25z"/><path fill="#56caef" d="M4 42V26l13-9v25z"/><path fill="#0d65b5" d="M30 42V26l13-9v25z"/><path stroke="#fff" d="M8 33h6m7 0h6m6 0h6" stroke-width="5"/></g>
+<text x="377" y="172.0" class="ink" text-anchor="start" font-size="16.6" font-weight="700" >Azure Data Factory</text>
+<text x="377" y="192.0" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >SHIR for SAP &amp; Oracle</text>
+</g>
+<g class="block " data-key="synlink">
+<rect x="318" y="305" width="213" height="80" rx="12" fill="#173854" opacity=".043"/>
+<rect x="317" y="302" width="215" height="82" rx="13" class="ring"/>
+<rect x="318" y="303" width="213" height="80" rx="12" class="unit"/>
+<g transform="translate(330 324.0) scale(0.7916666666666666)"><g fill="none" stroke-width="7.4" transform="rotate(-42 24 24)" stroke-linecap="round"><path stroke="#1c68bd" d="M24 17H13a7 7 0 0 0 0 14h11"/><path stroke="#22bace" d="M24 17h11a7 7 0 0 1 0 14H24"/><path stroke="#22516b" d="M17 24H31" stroke-width="3.5"/></g></g>
+<text x="377" y="340.0" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Synapse Link</text>
+<text x="377" y="360.0" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >For Dataverse</text>
+</g>
+<g class="block " data-key="bronze">
+<rect x="615" y="102" width="249" height="65" rx="12" fill="#173854" opacity=".043"/>
+<rect x="614" y="99" width="251" height="67" rx="13" class="ring"/>
+<rect x="615" y="100" width="249" height="65" rx="12" class="unit"/>
+<g transform="translate(628 113.5) scale(0.7916666666666666)"><g transform="translate(0 16)"><path fill="#ce7a39" d="M3 13l21 10v6L3 19Z"/><path fill="#9e5228" d="M24 23l21-10v6L24 29Z"/><path fill="#f8c298" d="M3 13L24 3l21 10-21 10Z"/></g><g transform="translate(0 8)"><path fill="#ce7a39" d="M3 13l21 10v6L3 19Z"/><path fill="#9e5228" d="M24 23l21-10v6L24 29Z"/><path fill="#f8c298" d="M3 13L24 3l21 10-21 10Z"/></g><g transform="translate(0 0)"><path fill="#ce7a39" d="M3 13l21 10v6L3 19Z"/><path fill="#9e5228" d="M24 23l21-10v6L24 29Z"/><path fill="#f8c298" d="M3 13L24 3l21 10-21 10Z"/></g></g>
+<text x="674" y="129.5" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Bronze</text>
+<text x="674" y="149.5" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >Raw · Append-only</text>
+</g>
+<g class="block " data-key="silver">
+<rect x="615" y="208" width="249" height="65" rx="12" fill="#173854" opacity=".043"/>
+<rect x="614" y="205" width="251" height="67" rx="13" class="ring"/>
+<rect x="615" y="206" width="249" height="65" rx="12" class="unit"/>
+<g transform="translate(628 219.5) scale(0.7916666666666666)"><g transform="translate(0 16)"><path fill="#91a6b9" d="M3 13l21 10v6L3 19Z"/><path fill="#5e768b" d="M24 23l21-10v6L24 29Z"/><path fill="#d1deeb" d="M3 13L24 3l21 10-21 10Z"/></g><g transform="translate(0 8)"><path fill="#91a6b9" d="M3 13l21 10v6L3 19Z"/><path fill="#5e768b" d="M24 23l21-10v6L24 29Z"/><path fill="#d1deeb" d="M3 13L24 3l21 10-21 10Z"/></g><g transform="translate(0 0)"><path fill="#91a6b9" d="M3 13l21 10v6L3 19Z"/><path fill="#5e768b" d="M24 23l21-10v6L24 29Z"/><path fill="#d1deeb" d="M3 13L24 3l21 10-21 10Z"/></g></g>
+<text x="674" y="235.5" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Silver</text>
+<text x="674" y="255.5" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >Cleaned · Standardised</text>
+</g>
+<g class="block lit" data-key="gold">
+<rect x="615" y="314" width="249" height="65" rx="12" fill="#173854" opacity=".043"/>
+<rect x="614" y="311" width="251" height="67" rx="13" class="ring"/>
+<rect x="615" y="312" width="249" height="65" rx="12" class="unit"/>
+<g transform="translate(628 325.5) scale(0.7916666666666666)"><g transform="translate(0 16)"><path fill="#edb638" d="M3 13l21 10v6L3 19Z"/><path fill="#b97d11" d="M24 23l21-10v6L24 29Z"/><path fill="#ffe590" d="M3 13L24 3l21 10-21 10Z"/></g><g transform="translate(0 8)"><path fill="#edb638" d="M3 13l21 10v6L3 19Z"/><path fill="#b97d11" d="M24 23l21-10v6L24 29Z"/><path fill="#ffe590" d="M3 13L24 3l21 10-21 10Z"/></g><g transform="translate(0 0)"><path fill="#edb638" d="M3 13l21 10v6L3 19Z"/><path fill="#b97d11" d="M24 23l21-10v6L24 29Z"/><path fill="#ffe590" d="M3 13L24 3l21 10-21 10Z"/></g></g>
+<text x="674" y="341.5" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Gold</text>
+<text x="674" y="361.5" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >Curated for analytics</text>
+</g>
+<g class="block lit" data-key="synsql">
+<rect x="966" y="60" width="209" height="66" rx="12" fill="#173854" opacity=".043"/>
+<rect x="965" y="57" width="211" height="68" rx="13" class="ring"/>
+<rect x="966" y="58" width="209" height="66" rx="12" class="unit"/>
+<g transform="translate(979 72.0) scale(0.7916666666666666)"><path fill="#1b81d0" d="M3 13L23 2l21 11v22L24 46 3 35z"/><path fill="#1258a0" d="M24 24l20-11v22L24 46z"/><path fill="#28bddf" d="M3 13L23 2l21 11-20 11z"/><path stroke-width="2" d="M8 16l16 9 16-9M24 25v16" stroke="white" fill="none"/><circle cx="24" cy="25" r="5" fill="#fff"/></g>
+<text x="1025" y="88.0" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Synapse SQL</text>
+<text x="1025" y="108.0" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >Serverless · Views</text>
+</g>
+<g class="block " data-key="pbi">
+<rect x="966" y="177" width="209" height="66" rx="12" fill="#173854" opacity=".043"/>
+<rect x="965" y="174" width="211" height="68" rx="13" class="ring"/>
+<rect x="966" y="175" width="209" height="66" rx="12" class="unit"/>
+<g transform="translate(979 189.0) scale(0.7916666666666666)"><rect x="28" y="3" width="13" height="41" rx="2.5" fill="#f8cf49"/><rect x="17" y="14" width="13" height="30" rx="2.5" fill="#edb31a"/><rect x="6" y="24" width="13" height="20" rx="2.5" fill="#ca8208"/></g>
+<text x="1025" y="205.0" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Power BI</text>
+<text x="1025" y="225.0" class="weak" text-anchor="start" font-size="13.7" font-weight="400" >Model &amp; dashboards</text>
+</g>
+<g class="block " data-key="azml">
+<rect x="966" y="295" width="209" height="84" rx="12" fill="#173854" opacity=".043"/>
+<rect x="965" y="292" width="211" height="86" rx="13" class="ring"/>
+<rect x="966" y="293" width="209" height="84" rx="12" class="unit"/>
+<g transform="translate(979 316.0) scale(0.7916666666666666)"><path d="M9 13l16-7 13 9-2 18-15 8-14-9zM9 13l14 11 15-9M7 32l16-8 13 9M23 24l2-18M23 24l-2 17" fill="none" stroke="#4b93c9" stroke-width="2.3"/><g fill="#3262b9"><circle cx="25" cy="6" r="5"/><circle cx="36" cy="33" r="5"/><circle cx="7" cy="32" r="5"/></g><g fill="#21b2c7"><circle cx="9" cy="13" r="5"/><circle cx="38" cy="15" r="5"/><circle cx="21" cy="41" r="5"/></g><circle cx="23" cy="24" r="6.2" fill="#4447af"/></g>
+<text x="1025" y="332.0" class="ink" text-anchor="start" font-size="17.5" font-weight="700" >Azure ML</text>
+<text x="1025" y="352.0" class="weak" text-anchor="start" font-size="14.4" font-weight="400" >Training &amp; scoring</text>
+<rect x="1093" y="283" width="71" height="21" rx="10.5" fill="var(--badge)" stroke="#cbaa67"/>
+<text x="1128.5" y="298" class="amber" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1">FUTURE</text>
+</g>
+<rect x="0" y="406" width="1200" height="45" rx="0" fill="var(--foot)"/>
+<text x="26" y="433" class="cap" text-anchor="start" font-size="12" font-weight="700" >PLATFORM SERVICES</text>
+<rect x="209" y="419" width="1" height="18" rx="0" fill="var(--bar)"/>
+<rect x="523" y="419" width="1" height="18" rx="0" fill="var(--bar)"/>
+<rect x="830" y="419" width="1" height="18" rx="0" fill="var(--bar)"/>
+<g fill="none" stroke="var(--sub)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(233 417.0) scale(0.4583333333333333)"><path d="M24 4L41 10v13c0 10-7 16-17 22C14 39 7 33 7 23V10zM15 23l6 6L34 16"/></g></g>
+<text x="262" y="433" class="weak" text-anchor="start" font-size="15" font-weight="700" >Microsoft Purview · Lineage</text>
+<g fill="none" stroke="var(--sub)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(549 417.0) scale(0.4583333333333333)"><circle cx="14" cy="28" r="10"/><path d="M21 21L39 3m-9 9 7 7m-2-12 6 6"/></g></g>
+<text x="578" y="433" class="weak" text-anchor="start" font-size="15" font-weight="700" >Azure Key Vault · Secrets</text>
+<g fill="none" stroke="var(--sub)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(856 417.0) scale(0.4583333333333333)"><rect x="4" y="6" width="40" height="30" rx="3"/><path d="M15 43h18m-9-7v7M9 24h7l4-10 7 15 4-8h8"/></g></g>
+<text x="885" y="433" class="weak" text-anchor="start" font-size="15" font-weight="700" >Azure Monitor · Log Analytics</text>
+<circle cx="915" cy="175" r="18" fill="url(#wbloom)"/><circle cx="915" cy="175" r="5" fill="var(--gold)" stroke="var(--hi)" stroke-width="2"/>
+</svg>
