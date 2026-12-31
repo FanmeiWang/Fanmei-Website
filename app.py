@@ -172,8 +172,23 @@ book_list = [
 ]
 article_list = [
     {"type": "Journal Article", "cite": "Wang, F.M. (2019). Career Advancement for Tibetan Employees in Companies in the Tibet Autonomous Region. *China: An International Journal*, 17(1), 194-222."},
+        {
+        "type": "Journal Article",
+        "cite": (
+            "Charaia, V., Papava, V., & Wang, F.M. (2018). "
+            "China-Georgia Economic Relations in the Context of the Belt and Road Initiative. "
+            "*Bulletin of the Georgian National Academy of Sciences*, 12(1), 153–160."
+        ),
+    },
     {"type": "Journal Article", "cite": "Wang, F.M.; Papia, K.; & Wang, Z.X. (2017). A Research on Economic Development of Georgia Since the 1990s. *Journal of University of Science and Technology Beijing (Social Sciences Edition)*, 33(1), 99-112."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2016). Research on Cultural Capital of Small- and Medium-Sized Private Enterprises in Tibetan Industries with Local Advantages. *Qinghai Journal of Ethnology*, 27(1), 166-171."},
+        {
+        "type": "Journal Article",
+        "cite": (
+            "Papava, V. (2017). Economic Achievements of Postrevolutionary Georgia: Myths and Reality. "
+            "*Journal of University of Science and Technology Beijing (Social Sciences Edition)*, "
+            "33(6), 61–66. Translated into Chinese by F.M. Wang, J.M. Qiu, X.T. Zhang & Z.X. Wang."
+        ),
+    },{"type": "Journal Article", "cite": "Wang, F.M. (2016). Research on Cultural Capital of Small- and Medium-Sized Private Enterprises in Tibetan Industries with Local Advantages. *Qinghai Journal of Ethnology*, 27(1), 166-171."},
     {"type": "Journal Article", "cite": "Wang, F.M. (2015). The Preferential Policies towards Minority Business Enterprise in the United States and What China Can Learn from Them. *Social Science Front*, 6, 187-197."},
     {"type": "Journal Article", "cite": "Wang, F.M. & Li, X.J. (2014). The Educational Ideas and Thoughts in the Internationalization: A Study Based on the Literature Analysis. *Journal of University of Science and Technology Beijing (Social Sciences Edition)*, 30(6), 100-108."},
     {"type": "Journal Article", "cite": "Wang, F.M. (2014). Research on Career Development of Tibetan Employees in Middle- and Small- Sized Private Companies in Tibet. *Journal of Southwest University for Nationalities (Humanities and Social Science)*, 7, 53-58."},
