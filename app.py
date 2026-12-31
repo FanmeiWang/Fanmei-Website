@@ -202,9 +202,33 @@ article_list = [
     {"type": "Journal Article", "cite": "Wang, F.M. (2010). How to Protect Traditional Culture in the Reform of Peking Opera *Journal of Southwest University for Nationalities (Humanities and Social Science) *, 30(3), 38-42."},
     {"type": "Journal Article", "cite": "Wang, F.M. (2009). Power Analysis for Campaigns Related to Genetically Modified Technology. *Journal of University of Science and Technology Beijing (Social Sciences Edition) *, 25(4), 14-22."},
 ]
+# ---------------- Research Reports ----------------
+
+research_reports = [
+    {
+        "year": 2004,
+        "title": (
+            "Nature of Rural Medical Practice in Canada: "
+            "An Analysis of the 2001 National Family Physician Survey"
+        ),
+        "authors": (
+            "John C. Hogenbirk, Fanmei Wang, Raymond W. Pong, "
+            "Geoff Tesson & Roger Strasser"
+        ),
+        "institution": "Centre for Rural and Northern Health Research, Laurentian University",
+        "pdf": "https://www.cranhr.ca/_files/ugd/bca2bf_0c051def8e89479693eecf4687cb9f7b.pdf",
+    }
+]
+
+
 @app.route("/publications")
 def publications():
-    return render_template("publications.html", books=book_list, articles=article_list)
+    return render_template(
+        "publications.html",
+        books=book_list,
+        articles=article_list,
+        reports=research_reports,
+    )
 
 # ----------------------------- Teaching -----------------------------
 teaching_data = {
