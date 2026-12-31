@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% block title %}Collecting Reddit Data on Canadian Immigration — Fanmei Wang{% endblock %}
+
+{% block extra_css %}
+{{ super() }}
+<style>
+  body {padding-inline:0; background:#f6f6f4}
+  body > nav:not([class]) .brand a {padding:0;background:transparent}
+  .reddit-note {
+    box-sizing:border-box; width:min(100%, 900px); margin:clamp(20px,4vw,54px) auto;
+    padding:clamp(22px,5vw,58px) clamp(18px,5vw,62px); background:#fff;
+    border-radius:12px; color:#343e44; text-align:left; overflow-wrap:anywhere;
+    font:400 clamp(17px,1.6vw,18px)/1.7 system-ui,sans-serif;
+  }
+  .reddit-note a {padding:0; background:transparent; color:#78530e; text-decoration:underline; text-underline-offset:3px}
+  .reddit-note a:focus-visible {outline:3px solid #906016; outline-offset:3px}
+  .reddit-note .note-meta {font-size:.88em; color:#626b71; line-height:1.5; margin:.5em 0}
+  .reddit-note h1, .reddit-note h2 {line-height:1.2; color:#272e32; text-align:left; text-wrap:balance}
+  .reddit-note h1 {font-size:clamp(29px,4.2vw,43px); margin:.35em 0 .4em; letter-spacing:-.025em}
+  .reddit-note h2 {font-size:clamp(23px,2.8vw,28px); margin:1.7em 0 .6em}
+  .reddit-note :is(h1,h2)::before,.reddit-note :is(h1,h2)::after {display:none}
+  .reddit-note .note-type {font-weight:700; letter-spacing:.12em; color:#805913; text-transform:uppercase; font-size:14px; margin:1.8em 0 .45em}
+  .reddit-note .blog-body p {margin:0 0 1em}
+  .reddit-note .blog-body p:first-child {padding:14px 18px; border-left:3px solid #b18a43; background:#fbf8f2; margin:1.7em 0; font-size:.9em}
+  .reddit-note .blog-body ul {padding-left:1.3em}
+  .reddit-note .blog-body li {margin:.35em 0}
+  .reddit-note .blog-body code {font-size:.9em; color:inherit}
+  .reddit-note .note-links {display:flex; flex-wrap:wrap; gap:8px 24px; font-size:.94em; font-weight:600}
+  .reddit-note .note-links:last-child {border-top:1px solid #dedede; padding-top:1.3em; margin-top:1.5em}
+  @media(max-width:1200px){
+    body>nav:not([class]):has(> .brand + .nav-links){flex-wrap:wrap;row-gap:10px;padding:12px 5%}
+    body>nav:not([class])>.brand + .nav-links{max-width:100%;flex-wrap:wrap;gap:8px 16px}
+    body>nav:not([class])>.brand + .nav-links a{padding:0;font-size:16px;overflow-wrap:anywhere}
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="reddit-note">
+  <div class="note-links"><a href="{{ url_for('projects_ai', _anchor='more') }}">&larr; Data &amp; AI Lab</a></div>
+  <p class="note-type">Research note · 2025</p>
+  <h1>Collecting Reddit Data on Canadian Immigration</h1>
+  <p class="note-meta">Fanmei Wang · Georgian College · AIDI 1003</p>
+  <p class="note-meta">This note, also published on LinkedIn, describes how I collected the Reddit posts.
+  The <a href="{{ url_for('project_video', slug='presentation') }}">project overview and demo</a> describe the final model and each contributor’s role.</p>
+
+  <article class="blog-body">
+    <p><strong>⚠️ Disclaimer.</strong> This blog post represents my personal research and analysis
+      conducted independently. The views, methods, and conclusions described herein are strictly my
+      own and do not represent or imply any official position, policy, or endorsement from my
+      affiliated institutions or organizations.</p>
+
+        <h2>1. Research background</h2>
+    <p>
+      I am conducting a study on Canadian immigration as part of my final project for the
+      <strong>AIDI&nbsp;1003 course</strong>, which is part of the
+      <em>Artificial Intelligence – Architecture, Design, and Implementation</em> postgraduate
+      certificate program at Georgian College. The core idea is to investigate whether users’
+      discussions about immigration-related issues on Reddit show any significant differences
+      before and after a key policy change.
+    </p>
+
+    <p>I consider 31&nbsp;May&nbsp;2023 as a watershed point and thus divide the timeline into:</p>
+    <ul>
+      <li><strong>Pre-policy:</strong> 2022-12-01 – 2023-05-31 (6&nbsp;months)</li>
+      <li><strong>Post-policy:</strong> 2023-06-01 – 2023-11-30 (6&nbsp;months)</li>
+    </ul>
+
+    <p>
+      On that day, Immigration, Refugees and Citizenship Canada (IRCC) announced a major reform:
+      a category-based Express Entry invitation targeting specific occupations or languages
+      (<a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" target="_blank" rel="noopener">
+        Canada.ca announcement
+      </a>). This might affect how people discuss the immigration process, occupational demands,
+      and their attitudes toward future applications. Therefore, I aim to observe whether there is
+      any noticeable change in discussion intensity or themes within Reddit’s immigration communities
+      following the announcement.
+    </p>
+
+
+    <h2>2. Research purpose</h2>
+    <p>
+      <strong>2.1 Exploratory research: emphasis on ML practice.</strong>
+      This project is intended as an exploratory study focused primarily on applying the machine learning (ML)
+      tools I learned during the course and testing their usefulness and limitations in large-scale text
+      analysis. Rather than following a traditional academic approach with a comprehensive literature review,
+      my goal is to experiment with techniques like unsupervised topic modelling (e.g., BERTopic) and sentiment
+      analysis, which are particularly useful for large, unstructured social-media datasets, and see whether
+      they can reveal valuable early insights or trends from real Reddit data.
+    </p>
+    <p>
+      <strong>2.2 A practice-driven approach.</strong>
+      As part of this process, the study focuses on designing a custom data pipeline and experimenting with
+      various ML tools to assess their effectiveness in handling large-scale text data and their potential to
+      discover meaningful insights. In addition to simply running these algorithms, I plan to evaluate them
+      through measures such as topic coherence, interpretability of keywords in topic modelling, and accuracy
+      or recall for sentiment analysis. This ensures that I am not just “running the models”, but actually
+      gauging how well they perform and whether they produce actionable findings.
+    </p>
+    <p>
+      Even if the outcomes do not align with my initial expectations, the process itself will serve as a
+      valuable learning experience—enhancing my understanding of the practical limitations and real-world
+      feasibility of ML techniques in research settings. By identifying concrete evaluation criteria for each
+      model, I hope to strike a balance between hands-on experimentation and a more systematic assessment of
+      how these tools can reveal insights about Reddit discussions.
+    </p>
+    <p>
+      <strong>2.3 Relationship with more academic research.</strong>
+      Despite its exploratory nature, this study still carries academic value: it can serve as a foundation for
+      more systematic and comprehensive research in the future. At this stage, however, my focus remains on
+      demonstrating the feasibility of the tools and methods themselves. For those engaged in academic research,
+      this project may be seen as a small-scale “methodological experiment”, offering a glimpse into how ML
+      techniques, when combined with human interpretation, could inspire ideas for future, more rigorous studies.
+      Furthermore, this methodological experiment could later be expanded with labelled evaluation sets or
+      integrated into a larger theoretical framework, allowing for more in-depth academic insights.
+    </p>
+
+    <h2>3. Subreddit selection</h2>
+    <p>
+      This study focuses on two subreddits: <em>r/ImmigrationCanada</em> and
+      <em>r/CanadaImmigrant</em>. As of now, <em>r/ImmigrationCanada</em> has over 256K members (ranking in the top 1% of
+      all subreddits), while <em>r/CanadaImmigrant</em> exceeds 11K members (top 7%). Both exhibit sufficient activity to
+      provide enough data for analysis before and after the policy change.
+    </p>
+    <p>
+      These communities frequently discuss visa applications, work/study-permit questions, and broader opinions
+      on immigration policies. Their scope is relatively comprehensive, covering various immigration programmes
+      and diverse user backgrounds. Hence, they serve as valuable vantage points for capturing how people respond
+      to federal-level immigration policy changes.</p>
+ 
+      <p>
+In contrast, other specialised or regional subreddits—like
+      <em>r/ExpressEntry</em>—tend to have narrower discussions. Such spaces may offer in-depth information on single
+      aspects (e.g., Express Entry draws) but may not reflect a more general nationwide immigration discourse.
+      Since I aim to observe macro-level trends across different applicant types, <em>r/ImmigrationCanada</em> and
+      <em>r/CanadaImmigrant</em> are better suited to capturing diverse perspectives, from policy talk to practical visa
+      concerns.
+    </p>
+
+    <h2>4. Obtaining Reddit data</h2>
+    <p>
+      <strong>4.1 Initial attempts and limitations.</strong>
+      Initially, I intended to use Reddit’s official API through PRAW, but I soon ran into two major obstacles.
+      First, the search API typically returns only about 1,000 of the most recent or relevant posts per query—far
+      too few to cover several months of historical data from any given subreddit. Second, strict rate limits and
+      complex pagination made it difficult to handle large volumes of data. To retrieve daily or weekly posts
+      spanning multiple months, one would need to carefully manage segmented queries and track post IDs, which
+      quickly becomes cumbersome. In practice, these constraints make the official Reddit API unsuitable for
+      complete historical coverage of specific subreddits; I ultimately could only retrieve a limited subset of
+      recent posts.
+    </p>
+    <p>
+      I also attempted keyword-based searches using Python scripts (via Reddit’s official API or PRAW), but this
+      method proved unreliable for systematically collecting large volumes of historical immigration-related
+      posts. Keyword variations and synonyms are a major obstacle: searching “Canada immigration” or “visa” will
+      retrieve many posts but miss numerous alternative spellings (e.g. “IM Canada”, “enter Canada”) or synonymous
+      expressions (e.g. “work permit”, “PR process”) frequently used in casual conversations. Capturing all
+      relevant variations would require constructing an extensive keyword list, inevitably bringing in substantial
+      irrelevant content and demanding additional spelling corrections. Keyword search also produces a lot of
+      noise—searching “visa” returns posts about stolen VISA cards, for example—and does not guarantee complete
+      coverage of a specific time period.
+    </p>
+    <p>
+      <strong>4.2 Using monthly .zst archives.</strong>
+      To overcome these limitations, I turned to monthly <code>.zst</code> archives, which provide Reddit’s complete
+      historical data without the constraints imposed by the official API or keyword searches. On r/pushshift, I
+      found a post titled “<a href="https://www.reddit.com/r/pushshift/comments/1i4mlqu/dump_files_from_200506_to_202412/" rel="noopener" target="_blank">Dump files from 2005-06 to 2024-12</a>” by user Watchful1, which provides torrent files
+      containing monthly Reddit submissions (RS) and comments (RC) from June 2005 to December 2024. These archives
+      must be downloaded via a BitTorrent client. Each <code>.zst</code> file is approximately 15–20GB compressed, expanding
+      to over 50GB after decompression, thus requiring substantial disk space. Unlike keyword searches or API-based
+      methods, these archives guarantee complete coverage of all posts across every subreddit during each month,
+      effectively bypassing the 1,000-post API limit. The main drawback is the need for patience and bandwidth
+      during torrent downloads, but this method remains the most reliable approach for obtaining comprehensive
+      historical Reddit data.
+    </p>
+    <p>
+      <strong>4.3 Download and filtering.</strong>
+      To obtain all posts from the selected subreddits, I followed three main steps:
+    </p>
+    <p>
+      <em>Step&nbsp;1: Torrent download (selecting required months).</em>
+      I installed a torrent client (qBittorrent) and loaded the torrent file provided in the r/pushshift post. I
+      decided not to include RC (comment) files because, at this stage, I am not analysing the interplay between
+      top-level posts and subsequent discussion threads. Future expansions may look at comment dynamics.
+    </p>
+    <p>
+      <em>Step&nbsp;2: Stream decompression and subreddit filtering (Python + zstandard).</em>
+       Considering directly decompressing these large files would consume excessive disk space and memory, I employed stream-based decompression using Python's zstandard library. My <a href="https://github.com/FanmeiWang/AIDI-1003/blob/main/Extract_zst_files_FM.ipynb" target="_blank" rel="noopener">Python script on GitHub</a> reads and decompresses files incrementally (in ~1MB chunks), avoiding memory overload. Each line of the decompressed file is a JSON-formatted Reddit submission, and my script efficiently filters these submissions by checking if the subreddit field matches "immigrationcanada" or "canadaimmigrant" (lowercase). Matching submissions are immediately written into smaller monthly .jsonl files (e.g., filtered_YYYY-MM.jsonl), while irrelevant entries are skipped. This approach significantly reduces storage overhead and produces smaller files that are easier to load for subsequent analysis.
+    </p>
+    <p>
+      <em>Step&nbsp;3: JSONL→CSV conversion (Python + csv).</em>
+      To further simplify analysis and modelling, I converted the filtered monthly <code>.jsonl</code> files into CSV format.
+      Another script reads each JSON-formatted submission line-by-line, extracts relevant fields (subreddit, title,
+      <code>selftext</code>, and <code>created_utc</code>), and writes them into structured CSV files. CSVs are convenient for subsequent
+      analyses using Excel, R, Python pandas, or various ML tools. By the end of this step, I obtained a set of
+      monthly CSV files containing only the target subreddits’ posts across the specified timeline—greatly reducing
+      storage and preparing the data for the next stage.
+    </p>
+
+    <h2>5. Subsequent analysis</h2>
+    <p>
+      Having completed the above steps, I now have Reddit posts from both the pre-policy and post-policy periods.
+      Next, I plan to load them into an unsupervised topic-modelling tool (e.g. BERTopic) for comparative analysis
+      and check whether users’ topics or sentiments differ between the two timeframes. I also intend to explore
+      simple sentiment-analysis baselines to see whether they add any signal beyond the topic patterns.
+    </p>
+    <p>
+      If you are also interested in large-scale Reddit data collection, feel free to connect with me. In a future
+      post I plan to describe how I load these datasets into a model, tweak parameters, and share more thoughts on
+      the May 2023 policy changes from a methodological point of view.
+    </p>
+
+    <p><strong>Copyright notice.</strong> This blog post and its associated scripts contain
+      original work created by me. You are welcome to reference or adapt the information provided
+      here for your own purposes, but please clearly cite this source.<br>
+      © Fanmei Wang, 2025. All rights reserved.</p>
+  </article>
+
+  <div class="note-links">
+    <a href="{{ url_for('projects_ai', _anchor='more') }}">&larr; Data &amp; AI Lab</a>
+    <a href="{{ url_for('project_video', slug='presentation') }}">Project overview &amp; demo</a>
+    <a href="{{ url_for('publications') }}">Publications</a>
+  </div>
+</div>
+{% endblock %}
