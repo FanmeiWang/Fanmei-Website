@@ -1022,76 +1022,92 @@ body > .site-footer {
 
       {% for p in articles %}
 
+<article class="fp-entry">
 
-        {# Support original HTML and Markdown citations #}
+  <span style="
+    font-size:.85rem;
+    font-weight:700;
+    color:#795111;
+  ">
+    {% if p.get('translated') %}
+      译文
+    {% elif p.get('zh') %}
+      中文
+    {% else %}
+      English
+    {% endif %}
+  </span>
 
-        {% set text = p.cite
-          |replace('<em>', '*')
-          |replace('</em>', '*')
-          |striptags
-        %}
+  <div style="min-width:0; overflow-wrap:anywhere;">
 
+    <!-- APA citation -->
+    <p style="
+      margin:0;
+      font-size:1rem;
+      line-height:1.5;
+      color:#292f33;
+      padding-left:1.25em;
+      text-indent:-1.25em;
+    ">
 
-        {% set author, sep, rest =
-          text.partition(' (')
-        %}
+      {% for part in p.cite.split('*') -%}
+        {% if loop.index is even %}
+          <em>{{ part }}</em>
+        {% else %}
+          {{ part }}
+        {% endif %}
+      {%- endfor %}
 
+      {% if p.get('doi') %}
+        <a href="https://doi.org/{{ p.doi }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="background:none;color:#765013;">
+          https://doi.org/{{ p.doi }}
+        </a>
+      {% endif %}
 
-        {% set year, sep2, body =
-          rest.partition('). ')
-        %}
+    </p>
 
+    <!-- Original Chinese citation -->
+    {% if p.get('zh') %}
 
-        {% set parts = body.split('*') %}
+      <p lang="zh-Hans"
+         style="
+           margin:5px 0 0;
+           font-size:.94rem;
+           line-height:1.5;
+           color:#49545b;
+         ">
+        {{ p.zh }}
+      </p>
 
+    {% endif %}
 
+    <!-- Full-text PDF -->
+    {% if p.get('pdf') %}
 
-        <article class="fp-entry">
+      <a href="{{ p.pdf }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="
+           display:inline-block;
+           margin-top:5px;
+           background:none;
+           color:#765013;
+           font-weight:600;
+           text-decoration:underline;
+         ">
+        Full text (PDF) ↗
+      </a>
 
+    {% endif %}
 
-          {% if year.isdigit()
-                and sep2
-                and parts|length == 3 %}
+  </div>
 
+</article>
 
-            <!-- Publication Year -->
-
-            <time>
-
-              {{ year }}
-
-            </time>
-
-
-
-            <!-- Article Details -->
-
-            <div>
-
-
-              <h3>
-
-                {{ parts[0]|trim }}
-
-              </h3>
-
-
-              <p>
-
-                {{ author|trim }}
-
-                ·
-
-                <em>{{ parts[1]|trim }}</em>{{ parts[2] }}
-
-              </p>
-
-
-            </div>
-
-
-
-          {% else %}
+{% endfor %}
 
 
             <!-- Preserve Original Citation as Fallback -->
@@ -1120,7 +1136,94 @@ body > .site-footer {
 
 
   </section>
+<!-- ==============================
+     04 Research Reports
+     ============================== -->
 
+{% if reports %}
+
+<section id="research-reports"
+         aria-labelledby="reports-title"
+         style="
+           margin-top:18px;
+           border:1px solid #d7bc8e;
+           border-radius:14px;
+           overflow:hidden;
+           background:#fff;
+         ">
+
+  <div class="fp-head">
+    <h2 id="reports-title">
+      <i>04</i> Research Reports
+    </h2>
+  </div>
+
+  {% for r in reports %}
+
+  <div style="
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:14px;
+    padding:16px 22px;
+  ">
+
+    <div style="flex:1 1 34rem;min-width:0;">
+
+      <h3 style="
+        margin:0;
+        font-size:1rem;
+        color:#292f33;
+      ">
+
+        <span style="color:#805815;">
+          {{ r.year }} ·
+        </span>
+
+        {{ r.title }}
+
+      </h3>
+
+      <p style="
+        margin:5px 0 0;
+        font-size:.93rem;
+        color:#4f555b;
+        line-height:1.5;
+      ">
+
+        {{ r.authors }}
+
+        <br>
+
+        <em>{{ r.institution }}</em>
+
+      </p>
+
+    </div>
+
+    <a href="{{ r.pdf }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="
+         background:#292f33;
+         color:#f6d59a;
+         padding:11px 16px;
+         border-radius:8px;
+         font-weight:700;
+         text-decoration:none;
+       ">
+
+      Full report (PDF) ↗
+
+    </a>
+
+  </div>
+
+  {% endfor %}
+
+</section>
+
+{% endif %}
 
 </div>
 
