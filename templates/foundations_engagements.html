@@ -1317,6 +1317,50 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
   }
 
 }
+   /* Compact research statistics */
+
+.lm-study .lm-stats strong {
+  font-size: clamp(1.3rem, 1.6vw, 1.85rem);
+}
+
+.lm-study .lm-stats > div > span {
+  max-width: none;
+  font-size: .875rem;
+  text-wrap: normal;
+}
+
+@media (min-width: 44rem) {
+
+  .lm-study .lm-stats > div {
+    padding-inline: .25rem;
+  }
+
+  .lm-study .lm-stats {
+    grid-template-columns:
+      minmax(14rem, 1fr)
+      1fr
+      minmax(12rem, 1fr);
+  }
+
+}
+
+@media (min-width: 72.01rem) {
+
+  .lm-study {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(37.5rem, 1fr);
+  }
+
+}
+
+@media (max-width: 35rem) {
+
+  .lm-study .lm-stats > div {
+    grid-template-columns: 6.6rem 1fr;
+  }
+
+}
 </style>
 
 {% endblock %}
