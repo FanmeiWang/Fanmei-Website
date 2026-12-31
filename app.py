@@ -514,14 +514,6 @@ def publications():
         reports=research_reports,
     )
 
-@app.route("/publications")
-def publications():
-    return render_template(
-        "publications.html",
-        books=book_list,
-        articles=article_list,
-        reports=research_reports,
-    )
 
 # ----------------------------- Teaching -----------------------------
 teaching_data = {
