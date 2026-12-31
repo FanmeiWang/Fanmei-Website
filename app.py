@@ -210,11 +210,7 @@ article_list = [
             "*Journal of University of Science and Technology Beijing "
             "(Social Sciences Edition), 33*(1), 99–112."
         ),
-        "zh": (
-            "王凡妹、K. Papia、Z. X. Wang · "
-            "20世纪90年代以来的格鲁吉亚经济状况研究 · "
-            "《北京科技大学学报（社会科学版）》"
-        ),
+        
     },
 
     {
@@ -230,11 +226,7 @@ article_list = [
             "(Social Sciences Edition), 33*(6), 61–66. "
             "(Original work published 2011)"
         ),
-        "zh": (
-            "Vladimer Papava 著，王凡妹、邱建梅、张雪童、王子轩 译 · "
-            "格鲁吉亚在后革命时代的经济成就：误区与现实 · "
-            "《北京科技大学学报（社会科学版）》"
-        ),
+        
         "translated": True,
         "pdf": (
             "https://papava.info/publications/"
@@ -254,10 +246,7 @@ article_list = [
             "private enterprises in Tibetan industries with local advantages]. "
             "*Qinghai Journal of Ethnology, 27*(1), 166–171."
         ),
-        "zh": (
-            "王凡妹 · 西藏特色优势产业的中小型民营企业文化资本研究 · "
-            "《青海民族研究》"
-        ),
+        
     },
 
     # 2015
@@ -271,10 +260,7 @@ article_list = [
             "enterprise in the United States and what China can learn from them]. "
             "*Social Science Front*, (6), 187–197."
         ),
-        "zh": (
-            "王凡妹 · 美国对少数群体企业的扶持性措施及其对我国的借鉴意义 · "
-            "《社会科学战线》"
-        ),
+
     },
 
     # 2014
@@ -289,11 +275,7 @@ article_list = [
             "*Journal of University of Science and Technology Beijing "
             "(Social Sciences Edition), 30*(6), 100–108."
         ),
-        "zh": (
-            "王凡妹、李晓静 · 国际化环境下的教育理念与思考："
-            "基于文献分析的研究 · "
-            "《北京科技大学学报（社会科学版）》"
-        ),
+       
     },
 
     {
@@ -307,10 +289,7 @@ article_list = [
             "*Journal of Southwest University for Nationalities "
             "(Humanities and Social Science), 35*(7), 53–58."
         ),
-        "zh": (
-            "王凡妹 · 藏族员工在西藏中小型民营企业内的职业发展研究 · "
-            "《西南民族大学学报（人文社科版）》"
-        ),
+       
     },
 
     {
@@ -323,10 +302,7 @@ article_list = [
             "structure of African American labour force]. "
             "*Chinese Journal of Population Science*, (2), 84–95."
         ),
-        "zh": (
-            "王凡妹 · 美国黑人劳动力的教育和职业结构变动状况研究 · "
-            "《中国人口科学》"
-        ),
+        
     },
 
     # 2013
@@ -341,10 +317,7 @@ article_list = [
             "*Journal of University of Science and Technology Beijing "
             "(Social Sciences Edition), 29*(3), 90–97."
         ),
-        "zh": (
-            "王凡妹、黄子裕 · 国有文化企业绩效考核体系研究——以BPA公司为例 · "
-            "《北京科技大学学报（社会科学版）》"
-        ),
+       
     },
 
     {
@@ -358,11 +331,7 @@ article_list = [
             "*Journal of South-Central University for Nationalities "
             "(Humanities and Social Sciences), 33*(5), 128–131."
         ),
-        "zh": (
-            "王凡妹、马鑫、席炜炜 · "
-            "中餐连锁企业绩效考核体系的构建研究——以RC餐饮公司为例 · "
-            "《中南民族大学学报（人文社会科学版）》"
-        ),
+    
     },
 
     # 2012
@@ -378,11 +347,7 @@ article_list = [
             "*Journal of University of Science and Technology Beijing "
             "(Social Sciences Edition), 28*(4), 124–133."
         ),
-        "zh": (
-            "王凡妹、席炜炜 · 企业运营中薪酬体系问题研究"
-            "——以中餐RC餐饮公司的调查分析为例 · "
-            "《北京科技大学学报（社会科学版）》"
-        ),
+      
     },
 
     {
@@ -397,10 +362,7 @@ article_list = [
             "educational field – An example of affirmative action]. "
             "*Northwestern Journal of Ethnology*, (2), 65–82, 128."
         ),
-        "zh": (
-            "王凡妹 · 西方教育领域的种族或族群优惠政策对于我国的借鉴意义"
-            "——以美国“肯定性行动”为例 · 《西北民族研究》"
-        ),
+   
         "doi": "10.16486/j.cnki.62-1035/d.2012.02.012",
     },
 
@@ -415,10 +377,7 @@ article_list = [
             "in the United States]. "
             "*Northwestern Journal of Ethnology*, (2), 45–80."
         ),
-        "zh": (
-            "王凡妹 · 美国“肯定性行动”的历史沿革"
-            "——从法律性文件的角度进行回顾与分析 · 《西北民族研究》"
-        ),
+       
         "doi": "10.16486/j.cnki.62-1035/d.2010.02.019",
     },
 
@@ -433,10 +392,7 @@ article_list = [
             "*Journal of Southwest University for Nationalities "
             "(Humanities and Social Science), 31*(5), 64–70."
         ),
-        "zh": (
-            "王凡妹 · 试论意大利裔美国人在“肯定性行动”中遭遇的困境 · "
-            "《西南民族大学学报（人文社科版）》"
-        ),
+     
     },
 
     {
@@ -448,10 +404,7 @@ article_list = [
             "*Journal of South-Central University for Nationalities "
             "(Humanities and Social Sciences), 30*(3), 38–42."
         ),
-        "zh": (
-            "王凡妹 · 论京剧改革中传统文化的保护问题 · "
-            "《中南民族大学学报（人文社会科学版）》"
-        ),
+       
     },
 
     # 2009
@@ -465,10 +418,7 @@ article_list = [
             "*Journal of University of Science and Technology Beijing "
             "(Social Sciences Edition), 25*(4), 14–22."
         ),
-        "zh": (
-            "王凡妹 · “转基因之战”的权力分析 · "
-            "《北京科技大学学报（社会科学版）》"
-        ),
+       
     },
 
 ]
