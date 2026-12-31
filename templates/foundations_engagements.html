@@ -1146,6 +1146,177 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
   background: #F6CA6F;
   box-shadow: 0 0 8px #DAA63866;
 }
+   /* ==================================================
+   RESEARCH PAGE — OPTIMIZED LAYOUT
+   ================================================== */
+
+/* Photo cards: titles and links above photographs */
+
+.ra-cover {
+  order: 1;
+}
+
+.ra-name {
+  display: flex;
+  align-items: center;
+  font-size: clamp(1.1rem, 1.2vw, 1.35rem);
+  padding: .85rem 1rem .3rem;
+}
+
+.ra-meta {
+  margin: 0 1rem;
+  padding: 0 0 .7rem;
+  border: 0;
+  font-size: .95rem;
+}
+
+
+/* Move background introduction below the cards */
+
+.ra-foundations {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  margin-top: 1.1rem;
+}
+
+.ra-foundations .ra-bridge {
+  order: 1;
+  margin: 0;
+}
+
+
+/* ==================================================
+   DESKTOP LAYOUT
+   ================================================== */
+
+@media (min-width: 65.01rem) {
+
+  body > #content {
+    padding-top: 1rem;
+  }
+
+  /* Current Research */
+
+  .ra-spot {
+    --art: clamp(14rem, 16vw, 18rem);
+    padding-block: .95rem;
+    margin-top: 1rem;
+  }
+
+  .ra-tabs {
+    margin-top: .3rem;
+  }
+
+  .ra-tabs button {
+    min-height: 3.3rem;
+    padding-block: .6rem;
+  }
+
+  .ra-topic {
+    padding-top: .75rem;
+  }
+
+}
+
+
+/* ==================================================
+   LABOUR MARKET RESEARCH
+   ================================================== */
+
+@media (min-width: 72.01rem) {
+
+  .lm-study {
+    padding-block: 1rem !important;
+    margin-top: 1rem;
+  }
+
+  .lm-study .lm-stats {
+    padding: 0 0 .7rem !important;
+    border-top: 0 !important;
+  }
+
+  .lm-study .lm-track {
+    margin-top: .75rem;
+  }
+
+  .lm-study .lm-open {
+    margin-top: .6rem !important;
+  }
+
+  .ra-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ==================================================
+   SMALLER LAPTOP SCREENS
+   ================================================== */
+
+@media (min-width: 72.01rem)
+       and (max-height: 49rem) {
+
+  body > #content {
+    padding-top: .65rem;
+  }
+
+  .ra-spot,
+  .lm-study {
+    margin-top: .75rem;
+    padding-block: .75rem !important;
+  }
+
+  .ra-foundations {
+    margin-top: .85rem;
+    gap: .6rem;
+  }
+
+  .ra-tabs button {
+    min-height: 2.9rem;
+    padding-block: .45rem;
+  }
+
+}
+
+
+/* ==================================================
+   MOBILE AND TABLET
+   ================================================== */
+
+@media (max-width: 65rem) {
+
+  .rs-art {
+    width: min(45%, 11rem);
+  }
+
+}
+
+
+/* Quick navigation on smaller screens */
+
+.ra-jump {
+  display: none;
+}
+
+@media (max-width: 76rem),
+       (max-height: 44rem) {
+
+  .ra-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.2rem;
+    margin-top: .65rem;
+    font-size: 1rem;
+  }
+
+  #ra-foundations-title {
+    scroll-margin-top: 1rem;
+  }
+
+}
 </style>
 
 {% endblock %}
@@ -1393,7 +1564,19 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
   <!-- ================================================
        CURRENT RESEARCH
        ================================================ -->
+<!-- Quick navigation for smaller screens -->
 
+<div class="ra-jump">
+
+  <a href="#us-labour-market">
+    Labour Market ↓
+  </a>
+
+  <a href="#ra-foundations-title">
+    Project Cards ↓
+  </a>
+
+</div>
   <section class="ra-research ra-spot"
            aria-labelledby="ra-research-title">
 
