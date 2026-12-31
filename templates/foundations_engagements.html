@@ -1624,17 +1624,21 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
 
   <!-- LABOUR MARKET RESEARCH -->
 
+<!-- ==================================================
+     LABOUR MARKET RESEARCH
+     ================================================== -->
+
 <section class="lm-study"
          id="us-labour-market"
          aria-labelledby="lm-title"
          style="
-           padding: 1.4rem var(--pad);
-           gap: 1rem 2rem;
-           align-items: center;
-           box-shadow: none;
+           padding:1.25rem var(--pad);
+           gap:1rem 2rem;
+           align-items:center;
+           box-shadow:none;
          ">
 
-  <!-- Left: Academic background -->
+  <!-- LEFT: Research background -->
 
   <div class="lm-copy" style="padding:0">
 
@@ -1646,23 +1650,84 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
       Affirmative Action in the United States
     </h3>
 
-    <p style="font-size:1rem; color:#60594E;">
+    <p style="
+      font-size:1rem;
+      color:#655739;
+      margin-bottom:.55rem;
+    ">
       PhD in Sociology, Peking University (2010)
       · Monograph (2015)
     </p>
 
-  </div>
+    <p style="text-wrap:pretty">
 
-  <!-- Right: Research focus -->
-
-  <div class="lm-copy" style="padding:0">
-
-    <p>
       I traced the history of U.S. affirmative action
       and examined how broad racial and ethnic
       categories can mask differences in education
-      and employment both within and across groups.
+      and employment within and across groups.
+
     </p>
+
+  </div>
+
+
+  <!-- RIGHT: Quantitative research highlights -->
+
+  <div style="text-align:center; min-width:0">
+
+    <div class="lm-stats"
+         style="
+           padding:1rem 0;
+           border-block:1px solid var(--line);
+         ">
+
+      <!-- Historical Census Data -->
+
+      <div>
+
+        <strong style="color:var(--gold)">
+          1870–1990
+        </strong>
+
+        <span>
+          U.S. Census &amp; historical statistics
+        </span>
+
+      </div>
+
+
+      <!-- Current Population Survey -->
+
+      <div>
+
+        <strong style="color:var(--gold)">
+          1964–2011
+        </strong>
+
+        <span>
+          Current Population Survey
+        </span>
+
+      </div>
+
+
+      <!-- Animated occupation count -->
+
+      <div>
+
+        <strong id="lm-count"
+                style="color:var(--gold)">392</strong>
+
+        <span>
+          O*NET occupations analysed
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- Research details button -->
 
     <button type="button"
             class="lm-open"
@@ -1672,7 +1737,9 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
               background:none;
               color:var(--gold);
               padding:0;
-              margin-top:.6rem;
+              margin-top:.9rem;
+              font-size:1rem;
+              font-weight:700;
             ">
 
       Explore findings &amp; methods →
@@ -1785,7 +1852,7 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
     </p>
 
     <p>
-      <b><span id="lm-count">392</span></b>
+      392
       · Occupations analysed using O*NET
       educational requirements data
     </p>
