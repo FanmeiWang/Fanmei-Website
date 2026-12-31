@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from openai import OpenAI   # 仅保留一次导入
 
 app = Flask(__name__)
+from portfolio_assistant import install_assistant
+install_assistant(app)
 
 # ----------------------------- OpenAI Chat backend -----------------------------
 # 仅保留一个客户端获取函数；避免应用启动时就因缺环境变量而崩溃
