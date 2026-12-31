@@ -617,35 +617,7 @@ def projects_consulting():
 # AI projects cards
 @app.route("/projects/ai")
 def projects_ai():
-    cards = [
-        {
-            "title": "Azure Data & AI Architecture",
-            "summary": "12‑step lakehouse flow on Azure (sources → ADF/Synapse Link → Delta Lake → Databricks → Serverless SQL/Power BI/ML @Fanmei Wang).",
-            "cover": "img/covers/Azure_Architecture.png",
-            "href": url_for("projects_azure_arch"),
-            "badge": "Azure"
-        },
-        {
-            "title": "Text Classification Demo (video)",
-            "summary": "Course project overview and demo video.",
-            "cover": "img/covers/reddit_project_FanmeiHongan.png",
-            "href": url_for("project_video", slug="presentation"),
-            "badge": "Video"
-        },
-        {
-    "title": "AI Translation Tool (Azure) – Accessible Demo",
-    "summary": (
-        "Video demo of a non-production AI translation tool built on Azure Translator, "
-        "showing visual accessibility choices such as dark mode, high-contrast theme, "
-        "adjustable font and line spacing, and a screen-reader friendly status message.@Fanmei Wang"
-    ),
-    "cover": "img/covers/translator_demo_poster.jpg",
-    "href": url_for("project_video", slug="translator-demo"),
-    "badge": "Video"
-},
-
-    ]
-    return render_template("projects_cards.html", page_title="My AI & Education Product Lab", projects=cards)
+    return render_template("fanmei_lab_v2.html")
 
 @app.route("/projects/ai/<slug>")
 def project_video(slug):
