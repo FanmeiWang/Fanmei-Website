@@ -1274,12 +1274,16 @@ body > nav .nav-links a:is(:hover, :focus-visible) {
 .pub-header h1 {
 
   font-size: clamp(
-    1.5rem,
-    1.25rem + .55vw,
-    1.875rem
+    1.625rem,
+    1.375rem + .55vw,
+    2rem
   ) !important;
 
   line-height: 1.2;
   font-weight: 700;
 
+}
+/* Global page background */
+html, body {
+  background-color: #F0F0F0 !important;
 }
