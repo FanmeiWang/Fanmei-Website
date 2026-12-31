@@ -1096,7 +1096,56 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
   }
 
 }
+/* ==================================================
+   GOLD OCCUPATIONAL CROSSWALK — LIGHT THEME
+   ================================================== */
 
+.lm-study .lm-track {
+  margin-top: 1rem;
+  color: #52585B;
+}
+
+/* Years */
+
+.lm-study .lm-track b {
+  color: var(--gold);
+  font-size: 1.06rem;
+}
+
+/* Continuous gold line */
+
+.lm-study .lm-track::before {
+  background: #C89D49;
+}
+
+/* Travelling golden light */
+
+.lm-study .lm-track::after {
+  background-image: linear-gradient(
+    90deg,
+    transparent 42%,
+    #FFBF30 48%,
+    #FFFAD2 50%,
+    #FFBF30 52%,
+    transparent 58%
+  );
+
+  filter: drop-shadow(0 0 4px #EEA915);
+}
+
+/* Gold circular nodes */
+
+.lm-study .lm-track span::before {
+  background: #FFFDF8;
+  border: 2px solid #B58326;
+}
+
+/* Final illuminated node */
+
+.lm-study .lm-track span:last-child::before {
+  background: #F6CA6F;
+  box-shadow: 0 0 8px #DAA63866;
+}
 </style>
 
 {% endblock %}
@@ -1664,7 +1713,7 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
       I traced the history of U.S. affirmative action
       and examined how broad racial and ethnic
       categories can mask differences in education
-      and employment within and across groups.
+      and employment within and across ethnic groups.
 
     </p>
 
@@ -1726,7 +1775,28 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
 
     </div>
 
+<!-- Animated occupational classification crosswalk -->
 
+<div class="lm-track"
+     role="group"
+     aria-label="U.S. Census occupation codes">
+
+  <span>
+    <b>1990</b>
+    Census codes
+  </span>
+
+  <span>
+    <b>2000</b>
+    Crosswalk
+  </span>
+
+  <span>
+    <b>2010</b>
+    Code check
+  </span>
+
+</div>
     <!-- Research details button -->
 
     <button type="button"
