@@ -1622,109 +1622,66 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
        17. LABOUR MARKET RESEARCH
        ================================================== -->
 
-  <section class="lm-study"
-           id="us-labour-market"
-           aria-labelledby="lm-title">
+  <!-- LABOUR MARKET RESEARCH -->
 
-    <!-- Left research introduction -->
+<section class="lm-study"
+         id="us-labour-market"
+         aria-labelledby="lm-title"
+         style="
+           padding: 1.4rem var(--pad);
+           gap: 1rem 2rem;
+           align-items: center;
+           box-shadow: none;
+         ">
 
-    <div class="lm-copy">
+  <!-- Left: Academic background -->
 
-      <h2 id="lm-title">
-        Labour Market Research
-      </h2>
+  <div class="lm-copy" style="padding:0">
 
-      <h3>
-        U.S. Employment, Education &amp;
-        Occupational Structure
-      </h3>
+    <h2 id="lm-title">
+      Labour Market Research
+    </h2>
 
-      <p>
-        Did Black Americans’ gains in education
-        coincide with a shift into higher-status
-        occupations? I compared education and
-        employment trends for Black and White
-        workers by gender.
-      </p>
+    <h3>
+      Affirmative Action in the United States
+    </h3>
 
-      <button class="lm-open"
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="lm-dialog">
+    <p style="font-size:1rem; color:#60594E;">
+      PhD in Sociology, Peking University (2010)
+      · Monograph (2015)
+    </p>
 
-        Explore research &amp; methods
+  </div>
 
-        <span aria-hidden="true">→</span>
+  <!-- Right: Research focus -->
 
-      </button>
+  <div class="lm-copy" style="padding:0">
 
-    </div>
+    <p>
+      I traced the history of U.S. affirmative action
+      and examined how broad racial and ethnic
+      categories can mask differences in education
+      and employment both within and across groups.
+    </p>
 
+    <button type="button"
+            class="lm-open"
+            aria-haspopup="dialog"
+            aria-controls="lm-dialog"
+            style="
+              background:none;
+              color:var(--gold);
+              padding:0;
+              margin-top:.6rem;
+            ">
 
-    <!-- Right charcoal data panel -->
+      Explore findings &amp; methods →
 
-    <div class="lm-data">
+    </button>
 
-      <div class="lm-stats">
+  </div>
 
-        <div>
-
-          <strong>1870–1990</strong>
-
-          U.S. Census &amp; historical statistics
-
-        </div>
-
-        <div>
-
-          <strong>1964–2011</strong>
-
-          <span>
-            Current Population Survey
-          </span>
-
-        </div>
-
-        <div>
-
-          <strong>
-            <span id="lm-count">392</span>
-          </strong>
-
-          O*NET occupations analysed
-
-        </div>
-
-      </div>
-
-
-      <!-- Occupational classification crosswalk -->
-
-      <h3>Census occupation codes</h3>
-
-      <div class="lm-track">
-
-        <span>
-          <b>1990</b>
-          Original codes
-        </span>
-
-        <span>
-          <b>2000</b>
-          Crosswalk
-        </span>
-
-        <span>
-          <b>2010</b>
-          Code check
-        </span>
-
-      </div>
-
-    </div>
-
-  </section>
-
+</section>
 
   <!-- ==================================================
        18. LABOUR MARKET RESEARCH POP-UP
@@ -1767,29 +1724,75 @@ html:has(#ra-dialog[open], #lm-dialog[open]) {
 
           <!-- Research findings -->
 
-          <li>
+          <!-- Research findings -->
 
-            <span class="ra-year">
-              Findings
-            </span>
+<li>
 
-            <div class="ra-record">
+  <span class="ra-year">
+    Findings
+  </span>
 
-              <strong>
-                Where did gaps persist?
-              </strong>
+  <div class="ra-record">
 
-              <p>
-                Overall, the gaps between Black and White
-                workers narrowed in both educational
-                attainment and the types of jobs they held.
-                Gaps remained at the highest levels of
-                education and in higher-status occupations.
-              </p>
+    <strong>
+      What can broad statistical categories hide?
+    </strong>
 
-            </div>
+    <p>
+      My analysis revealed substantial differences
+      in educational attainment, unemployment and
+      occupational distribution across racial and
+      ethnic groups, as well as variation within
+      broader population categories.
+    </p>
 
-          </li>
+    <p>
+      For example, historical Census data showed
+      considerable differences in employment outcomes
+      among Americans of Chinese, Japanese and
+      Filipino origin, illustrating the limitations
+      of treating Asian Americans as a single
+      homogeneous population.
+    </p>
+
+  </div>
+
+</li>
+
+
+<!-- Research data coverage -->
+
+<li>
+
+  <span class="ra-year">
+    Data coverage
+  </span>
+
+  <div class="ra-record">
+
+    <strong>
+      Historical and occupational data
+    </strong>
+
+    <p>
+      <b>1870–1990</b> · U.S. Census and
+      historical statistics
+    </p>
+
+    <p>
+      <b>1964–2011</b> · Current Population
+      Survey (CPS)
+    </p>
+
+    <p>
+      <b><span id="lm-count">392</span></b>
+      · Occupations analysed using O*NET
+      educational requirements data
+    </p>
+
+  </div>
+
+</li>
 
 
           <!-- Data harmonization -->
