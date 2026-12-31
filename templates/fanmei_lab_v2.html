@@ -239,7 +239,56 @@ body{padding-inline:0}
 #fm-lab #lcett .lcett-slide img{width:100%;height:auto}
 @media(max-width:760px){html{scroll-padding-top:54px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* FairRoute - original YouTube cover */
+#fm-lab .fairroute-cover {
+  min-width: 0;
+  width: 100%;
+}
 
+#fm-lab .fairroute-cover:hover {
+  opacity: 1;
+  filter: none;
+}
+
+/* Reduce left and right whitespace */
+@media (min-width: 761px) {
+  #fm-lab .frame {
+    width: min(1280px, 92%);
+  }
+}
+
+/* Reduce vertical spacing between projects */
+#fm-lab .showcase,
+#fm-lab .app + .app,
+#fm-lab .pair {
+  padding-block: clamp(24px, min(2.7vw, 4vh), 38px);
+}
+
+/* Reduce spacing above section titles */
+#fm-lab .section-title {
+  padding-top: clamp(26px, 2.6vw, 38px);
+}
+
+/* More Projects */
+#fm-lab .more .row {
+  padding-block: clamp(20px, 1.7vw, 24px);
+}
+
+/* Mobile adjustments */
+@media (max-width: 760px) {
+  #fm-lab .pair {
+    row-gap: 20px;
+  }
+
+  #fm-lab .pair article + article {
+    padding-top: 20px !important;
+  }
+
+  #fm-lab .fairroute-cover {
+    max-width: 540px;
+    justify-self: center;
+  }
+}
 </style>
 {% endblock %}
 {% block content %}
@@ -261,33 +310,16 @@ body{padding-inline:0}
    <div class="copy"><p>How can people describe their circumstances in their own language and find out which benefits to explore?</p>
    <p>I built a multilingual prototype that uses a language model to organise each person’s account. Separate rules identify possible benefits and explain case priorities to staff.</p></div>
    <a class="action primary" href="https://www.youtube.com/watch?v=HrDQ3uurOiU" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.6v12.8L14 8Z"/></svg>Watch demo</a></div>
-   <svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 540 306" role="img" aria-label="FairRoute. An account becomes a case profile. Rules identify potential benefits and flag priorities for staff review.">
-<defs>
- <radialGradient id="lit"><stop stop-color="#485256"/><stop offset="1" stop-color="#293136"/></radialGradient>
- <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#fff" opacity=".17"/></pattern>
- <linearGradient id="hair"><stop stop-color="#b99a60" stop-opacity="0"/><stop offset=".5" stop-color="#f8dc9c"/><stop offset="1" stop-color="#b99a60" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="540" height="306" fill="url(#lit)"/><rect width="540" height="306" fill="url(#dots)"/>
-<g fill="none" stroke="#e6c485" stroke-width="1.3">
- <circle cx="241" cy="133" r="102" stroke-dasharray="1 6" opacity=".34"/><circle cx="241" cy="133" r="85" opacity=".27"/>
- <path d="M2 133H44M126 133H185M297 133H321Q340 133 340 115V84Q340 65 359 65H389M321 133Q340 133 340 152V185Q340 204 359 204H389M461 65H540M461 204H540"/>
- <path d="M1 116H20Q30 116 30 124T41 133M1 150H22Q31 150 31 142T42 133M461 65H495Q503 65 503 57T514 49H540M461 204H497Q505 204 505 212T514 220H540" opacity=".5"/>
- <g fill="#343d41"><circle cx="85" cy="133" r="41"/><circle cx="241" cy="133" r="56" stroke-width="2"/><circle cx="425" cy="65" r="36"/><circle cx="425" cy="204" r="36"/></g>
- <circle cx="241" cy="133" r="66" stroke-dasharray="2 5"/>
- <path d="M196 84A66 66 0 0 1 258 69M282 184A66 66 0 0 1 223 196" stroke-width="2.2"/>
- <g fill="#ffe5ad"><circle cx="157" cy="133" r="3"/><circle cx="340" cy="133" r="3.5"/><circle cx="476" cy="65" r="2"/><circle cx="490" cy="204" r="2"/><circle cx="30" cy="133" r="2"/></g>
- <g stroke="#f6d9a1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M69 116H101Q108 116 108 123V138Q108 145 101 145H84L72 154V145H69Q62 145 62 138V123Q62 116 69 116Z"/><path d="M72 126H98M72 134H88"/>
-  <rect x="218" y="102" width="46" height="62" rx="5"/><circle cx="233" cy="119" r="6"/><path d="M224 134Q233 122 242 134M248 117H257M248 125H257M226 144H256M226 153H245"/>
-  <path d="M410 53L413 56L420 49M426 54H440M410 65L413 68L420 61M426 66H440M410 77L413 80L420 73M426 78H440"/>
-  <circle cx="424" cy="198" r="9"/><path d="M406 219Q423 198 441 219M434 204L439 209L447 199"/>
- </g>
-</g>
-<g font-family="LabLato, sans-serif" font-weight="700" font-size="16" fill="#fff7e8" text-anchor="middle">
-<text x="85" y="204">Your account</text><text x="241" y="224">Case profile</text><text x="425" y="127">Possible benefits</text><text x="425" y="266">Staff review</text>
-</g><path stroke="url(#hair)" d="M160 305H390"/>
-</svg>
+   
+<a class="lcett-slide fairroute-cover"
+   href="https://www.youtube.com/watch?v=HrDQ3uurOiU"
+   target="_blank" rel="noopener">
 
+  <img src="https://i.ytimg.com/vi/HrDQ3uurOiU/maxresdefault.jpg"
+       width="1280" height="720"
+       alt="Watch the FairRoute demo on YouTube">
+
+</a>
   </article>
   <article class="showcase feature" id="lcett" aria-labelledby="lcett-title">
    <div class="intro-lcett">
