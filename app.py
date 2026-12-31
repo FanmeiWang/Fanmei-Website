@@ -170,39 +170,313 @@ book_list = [
         "cite": ("Pruitt, D.G. & Carnevale, P.J. (2021). Social Conflict (3rd ed.). Chinese translation by Fanmei Wang."),
     },
 ]
+# ==============================
+# 03 Journal Articles
+# ==============================
+
 article_list = [
-    {"type": "Journal Article", "cite": "Wang, F.M. (2019). Career Advancement for Tibetan Employees in Companies in the Tibet Autonomous Region. *China: An International Journal*, 17(1), 194-222."},
-        {
+
+    # 2019
+    {
         "type": "Journal Article",
         "cite": (
-            "Charaia, V., Papava, V., & Wang, F.M. (2018). "
-            "China-Georgia Economic Relations in the Context of the Belt and Road Initiative. "
-            "*Bulletin of the Georgian National Academy of Sciences*, 12(1), 153–160."
+            "Wang, F. (2019). Career advancement for Tibetan employees "
+            "in companies in the Tibet Autonomous Region. "
+            "*China: An International Journal, 17*(1), 194–222."
+        ),
+        "doi": "10.1353/chn.2019.0010",
+    },
+
+    # 2018
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Charaia, V., Papava, V., & Wang, F. (2018). "
+            "China-Georgia economic relations in the context of "
+            "the Belt and Road Initiative. "
+            "*Bulletin of the Georgian National Academy of Sciences, "
+            "12*(1), 153–160."
+        ),
+        "pdf": "https://science.org.ge/bnas/t12-n1/25_Charaia.pdf",
+    },
+
+    # 2017
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M., Papia, K., & Wang, Z. X. (2017). "
+            "20 shiji 90 niandai yilai de Gelujiya jingji zhuangkuang yanjiu "
+            "[A research on economic development of Georgia since the 1990s]. "
+            "*Journal of University of Science and Technology Beijing "
+            "(Social Sciences Edition), 33*(1), 99–112."
+        ),
+        "zh": (
+            "王凡妹、K. Papia、Z. X. Wang · "
+            "20世纪90年代以来的格鲁吉亚经济状况研究 · "
+            "《北京科技大学学报（社会科学版）》"
         ),
     },
-    {"type": "Journal Article", "cite": "Wang, F.M.; Papia, K.; & Wang, Z.X. (2017). A Research on Economic Development of Georgia Since the 1990s. *Journal of University of Science and Technology Beijing (Social Sciences Edition)*, 33(1), 99-112."},
-        {
+
+    {
         "type": "Journal Article",
         "cite": (
-            "Papava, V. (2017). Economic Achievements of Postrevolutionary Georgia: Myths and Reality. "
-            "*Journal of University of Science and Technology Beijing (Social Sciences Edition)*, "
-            "33(6), 61–66. Translated into Chinese by F.M. Wang, J.M. Qiu, X.T. Zhang & Z.X. Wang."
+            "Papava, V. (2017). "
+            "Gelujiya zai hou geming shidai de jingji chengjiu: "
+            "Wuqu yu xianshi "
+            "[Economic achievements of postrevolutionary Georgia: "
+            "Myths and reality] "
+            "(F. M. Wang, J. M. Qiu, X. T. Zhang, & Z. X. Wang, Trans.). "
+            "*Journal of University of Science and Technology Beijing "
+            "(Social Sciences Edition), 33*(6), 61–66. "
+            "(Original work published 2011)"
         ),
-    },{"type": "Journal Article", "cite": "Wang, F.M. (2016). Research on Cultural Capital of Small- and Medium-Sized Private Enterprises in Tibetan Industries with Local Advantages. *Qinghai Journal of Ethnology*, 27(1), 166-171."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2015). The Preferential Policies towards Minority Business Enterprise in the United States and What China Can Learn from Them. *Social Science Front*, 6, 187-197."},
-    {"type": "Journal Article", "cite": "Wang, F.M. & Li, X.J. (2014). The Educational Ideas and Thoughts in the Internationalization: A Study Based on the Literature Analysis. *Journal of University of Science and Technology Beijing (Social Sciences Edition)*, 30(6), 100-108."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2014). Research on Career Development of Tibetan Employees in Middle- and Small- Sized Private Companies in Tibet. *Journal of Southwest University for Nationalities (Humanities and Social Science)*, 7, 53-58."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2014). The Analysis of the Change in Education and Occupational Structure of African American Labour Force. *Chinese Journal of Population Science*, 2, 84-95."},
-    {"type": "Journal Article", "cite": "Wang, F.M. & Huang, Z.Y. (2013). Research on the Performance Evaluation System of State-owned Cultural Enterprises - With BPA Company as an Example. *Journal of University of Science and Technology Beijing (Social Sciences Edition)*, 29(3), 90-97."},
-    {"type": "Journal Article", "cite": "Wang, F.M., Ma, X. & Xi, W.W. (2013). Research on the Establishment of Performance Evaluation System of Chinese Restaurant. *J. South‑Central Univ. for Nationalities*, 33(5), 128-131."},
-    {"type": "Journal Article", "cite": "Wang, F.M. & Xi, W.W. (2012). Investigation of the Problems in the Salary System in the Operation of Enterprises - Taking the RC Catering Company as a Case. *Journal of South-Central University for Nationalities (Humanities and Social Sciences)*, 28(4), 124-133."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2012). Positive Experiences and Negative Lessons Brought by Western Racial or Ethnic Preferential Policy in Western Educational Field - An Example of Affirmative Action. *Northwestern Journal of Ethnology*, 2, 65-82 & 128."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2010). The Historical Development of Affirmative Action in the United States), Northwestern Journal of Ethnology. *Northwestern Journal of Ethnology*, 2, 45-80."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2010). The Difficulties Encountered by Italian Americans in Affirmative Action. *Journal of Southwest University for Nationalities (Humanities and Social Science) *, 5, 64-70."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2010). How to Protect Traditional Culture in the Reform of Peking Opera *Journal of Southwest University for Nationalities (Humanities and Social Science) *, 30(3), 38-42."},
-    {"type": "Journal Article", "cite": "Wang, F.M. (2009). Power Analysis for Campaigns Related to Genetically Modified Technology. *Journal of University of Science and Technology Beijing (Social Sciences Edition) *, 25(4), 14-22."},
+        "zh": (
+            "Vladimer Papava 著，王凡妹、邱建梅、张雪童、王子轩 译 · "
+            "格鲁吉亚在后革命时代的经济成就：误区与现实 · "
+            "《北京科技大学学报（社会科学版）》"
+        ),
+        "translated": True,
+        "pdf": (
+            "https://papava.info/publications/"
+            "Papava_Economic-Achievements-of-Postrevolutionary-Georgia_"
+            "Myths-and-Reality_in-Chinese.pdf"
+        ),
+    },
+
+    # 2016
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2016). "
+            "Xizang tese youshi chanye de zhongxiaoxing minying "
+            "qiye wenhua ziben yanjiu "
+            "[Research on cultural capital of small- and medium-sized "
+            "private enterprises in Tibetan industries with local advantages]. "
+            "*Qinghai Journal of Ethnology, 27*(1), 166–171."
+        ),
+        "zh": (
+            "王凡妹 · 西藏特色优势产业的中小型民营企业文化资本研究 · "
+            "《青海民族研究》"
+        ),
+    },
+
+    # 2015
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2015). "
+            "Meiguo dui shaoshu qunti qiye de fuchixing cuoshi "
+            "jiqi dui woguo de jiejian yiyi "
+            "[The preferential policies towards minority business "
+            "enterprise in the United States and what China can learn from them]. "
+            "*Social Science Front*, (6), 187–197."
+        ),
+        "zh": (
+            "王凡妹 · 美国对少数群体企业的扶持性措施及其对我国的借鉴意义 · "
+            "《社会科学战线》"
+        ),
+    },
+
+    # 2014
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M., & Li, X. J. (2014). "
+            "Guojihua huanjing xia de jiaoyu linian yu sikao: "
+            "Jiyu wenxian fenxi de yanjiu "
+            "[The educational ideas and thoughts in the internationalization: "
+            "A study based on the literature analysis]. "
+            "*Journal of University of Science and Technology Beijing "
+            "(Social Sciences Edition), 30*(6), 100–108."
+        ),
+        "zh": (
+            "王凡妹、李晓静 · 国际化环境下的教育理念与思考："
+            "基于文献分析的研究 · "
+            "《北京科技大学学报（社会科学版）》"
+        ),
+    },
+
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2014). "
+            "Zangzu yuangong zai Xizang zhongxiaoxing minying "
+            "qiye nei de zhiye fazhan yanjiu "
+            "[Research on career development of Tibetan employees "
+            "in middle- and small-sized private companies in Tibet]. "
+            "*Journal of Southwest University for Nationalities "
+            "(Humanities and Social Science), 35*(7), 53–58."
+        ),
+        "zh": (
+            "王凡妹 · 藏族员工在西藏中小型民营企业内的职业发展研究 · "
+            "《西南民族大学学报（人文社科版）》"
+        ),
+    },
+
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2014). "
+            "Meiguo heiren laodongli de jiaoyu he zhiye jiegou "
+            "biandong zhuangkuang yanjiu "
+            "[The analysis of the change in education and occupational "
+            "structure of African American labour force]. "
+            "*Chinese Journal of Population Science*, (2), 84–95."
+        ),
+        "zh": (
+            "王凡妹 · 美国黑人劳动力的教育和职业结构变动状况研究 · "
+            "《中国人口科学》"
+        ),
+    },
+
+    # 2013
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M., & Huang, Z. Y. (2013). "
+            "Guoyou wenhua qiye jixiao kaohe tixi yanjiu: "
+            "Yi BPA gongsi wei li "
+            "[Research on the performance evaluation system of "
+            "state-owned cultural enterprises: With BPA Company as an example]. "
+            "*Journal of University of Science and Technology Beijing "
+            "(Social Sciences Edition), 29*(3), 90–97."
+        ),
+        "zh": (
+            "王凡妹、黄子裕 · 国有文化企业绩效考核体系研究——以BPA公司为例 · "
+            "《北京科技大学学报（社会科学版）》"
+        ),
+    },
+
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M., Ma, X., & Xi, W. W. (2013). "
+            "Zhongcan liansuo qiye jixiao kaohe tixi de goujian yanjiu: "
+            "Yi RC canyin gongsi wei li "
+            "[Research on the establishment of performance evaluation "
+            "system of Chinese restaurant]. "
+            "*Journal of South-Central University for Nationalities "
+            "(Humanities and Social Sciences), 33*(5), 128–131."
+        ),
+        "zh": (
+            "王凡妹、马鑫、席炜炜 · "
+            "中餐连锁企业绩效考核体系的构建研究——以RC餐饮公司为例 · "
+            "《中南民族大学学报（人文社会科学版）》"
+        ),
+    },
+
+    # 2012
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M., & Xi, W. W. (2012). "
+            "Qiye yunying zhong xinchou tixi wenti yanjiu: "
+            "Yi Zhongcan RC canyin gongsi de diaocha fenxi wei li "
+            "[Investigation of the problems in the salary system "
+            "in the operation of enterprises: "
+            "Taking the RC Catering Company as a case]. "
+            "*Journal of University of Science and Technology Beijing "
+            "(Social Sciences Edition), 28*(4), 124–133."
+        ),
+        "zh": (
+            "王凡妹、席炜炜 · 企业运营中薪酬体系问题研究"
+            "——以中餐RC餐饮公司的调查分析为例 · "
+            "《北京科技大学学报（社会科学版）》"
+        ),
+    },
+
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2012). "
+            "Xifang jiaoyu lingyu de zhongzu huo zuqun youhui "
+            "zhengce duiyu woguo de jiejian yiyi: "
+            "Yi Meiguo “kendingxing xingdong” wei li "
+            "[Positive experiences and negative lessons brought by "
+            "Western racial or ethnic preferential policy in Western "
+            "educational field – An example of affirmative action]. "
+            "*Northwestern Journal of Ethnology*, (2), 65–82, 128."
+        ),
+        "zh": (
+            "王凡妹 · 西方教育领域的种族或族群优惠政策对于我国的借鉴意义"
+            "——以美国“肯定性行动”为例 · 《西北民族研究》"
+        ),
+        "doi": "10.16486/j.cnki.62-1035/d.2012.02.012",
+    },
+
+    # 2010
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2010). "
+            "Meiguo “kendingxing xingdong” de lishi yange: "
+            "Cong falüxing wenjian de jiaodu jinxing huigu yu fenxi "
+            "[The historical development of affirmative action "
+            "in the United States]. "
+            "*Northwestern Journal of Ethnology*, (2), 45–80."
+        ),
+        "zh": (
+            "王凡妹 · 美国“肯定性行动”的历史沿革"
+            "——从法律性文件的角度进行回顾与分析 · 《西北民族研究》"
+        ),
+        "doi": "10.16486/j.cnki.62-1035/d.2010.02.019",
+    },
+
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2010). "
+            "Shilun Yidali yi Meiguoren zai “kendingxing xingdong” "
+            "zhong zaoyu de kunjing "
+            "[The difficulties encountered by Italian Americans "
+            "in affirmative action]. "
+            "*Journal of Southwest University for Nationalities "
+            "(Humanities and Social Science), 31*(5), 64–70."
+        ),
+        "zh": (
+            "王凡妹 · 试论意大利裔美国人在“肯定性行动”中遭遇的困境 · "
+            "《西南民族大学学报（人文社科版）》"
+        ),
+    },
+
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2010). "
+            "Lun jingju gaige zhong chuantong wenhua de baohu wenti "
+            "[How to protect traditional culture in the reform of Peking opera]. "
+            "*Journal of South-Central University for Nationalities "
+            "(Humanities and Social Sciences), 30*(3), 38–42."
+        ),
+        "zh": (
+            "王凡妹 · 论京剧改革中传统文化的保护问题 · "
+            "《中南民族大学学报（人文社会科学版）》"
+        ),
+    },
+
+    # 2009
+    {
+        "type": "Journal Article",
+        "cite": (
+            "Wang, F. M. (2009). "
+            "“Zhuanjiyin zhi zhan” de quanli fenxi "
+            "[Power analysis for campaigns related to genetically "
+            "modified technology]. "
+            "*Journal of University of Science and Technology Beijing "
+            "(Social Sciences Edition), 25*(4), 14–22."
+        ),
+        "zh": (
+            "王凡妹 · “转基因之战”的权力分析 · "
+            "《北京科技大学学报（社会科学版）》"
+        ),
+    },
+
 ]
-# ---------------- Research Reports ----------------
+
+
+# ==============================
+# 04 Research Reports
+# ==============================
 
 research_reports = [
     {
@@ -215,11 +489,30 @@ research_reports = [
             "John C. Hogenbirk, Fanmei Wang, Raymond W. Pong, "
             "Geoff Tesson & Roger Strasser"
         ),
-        "institution": "Centre for Rural and Northern Health Research, Laurentian University",
-        "pdf": "https://www.cranhr.ca/_files/ugd/bca2bf_0c051def8e89479693eecf4687cb9f7b.pdf",
-    }
+        "institution": (
+            "Centre for Rural and Northern Health Research, "
+            "Laurentian University"
+        ),
+        "pdf": (
+            "https://www.cranhr.ca/_files/ugd/"
+            "bca2bf_0c051def8e89479693eecf4687cb9f7b.pdf"
+        ),
+    },
 ]
 
+
+# ==============================
+# Publications Route
+# ==============================
+
+@app.route("/publications")
+def publications():
+    return render_template(
+        "publications.html",
+        books=book_list,
+        articles=article_list,
+        reports=research_reports,
+    )
 
 @app.route("/publications")
 def publications():
