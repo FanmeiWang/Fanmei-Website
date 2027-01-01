@@ -105,9 +105,35 @@ body > footer.site-footer { margin-top:0 !important; }
 #ra-page .link { display:inline-block; font-weight:700; color:var(--gold); margin-top:.73rem; text-decoration:underline; text-underline-offset:.27em; text-decoration-color:#ceb188; }
 #ra-page .link:hover { color:var(--ink); text-decoration-color:currentColor; }
 
-/* Labour market case study */
+/* Sociology of race and ethnicity — monograph and empirical analysis */
+#ra-page .inner .compact-policy { display:none; }
+@media(max-width:960px) {
+  #ra-page .inner .compact-policy { display:inline; }
+  #ra-page .inner .full-policy { display:none; }
+}
+#ra-page .study .discipline {
+  margin-bottom:.5rem; color:var(--gold); font-size:.88rem;
+  font-weight:700; letter-spacing:.085em; line-height:1.45; text-transform:uppercase;
+}
+#ra-page .study h1 { margin-bottom:.6rem; }
+#ra-page .study .description p+p { margin-top:.75rem; }
+#ra-page .study .description { margin-bottom:1.3rem; }
+#ra-page .study .description a { margin-top:.85rem; font-size:1rem; }
+#ra-page .themes summary { padding-block:.9rem; }
+#ra-page .themes details[open] summary { padding-bottom:.5rem; }
+#ra-page .themes p { font-size:1.03rem; }
+#ra-page .analysis { padding-top:2.2rem; }
+#ra-page .analysis h2 { margin-bottom:.45rem; scroll-margin-top:4.5rem; }
+#ra-page .analysis h2:focus { outline:none; }
+#ra-page .analysis .method { font-size:1.03rem; }
+@media(max-width:720px) {
+  #ra-page .study .discipline { font-size:.78rem; letter-spacing:.06em; }
+  #ra-page .study h1 { text-wrap:pretty; }
+  #ra-page .study .themes { clear:both; }
+  #ra-page .analysis h2 { scroll-margin-top:6.5rem; }
+}
 #ra-page .labour, #ra-page .collection { display:grid; grid-template-columns:34% minmax(0,1fr); align-items:start; gap:5%; }
-#ra-page .labour { grid-template-columns:23% minmax(0,1fr); border-top:1px solid var(--line); padding-top:2.1rem; }
+#ra-page .labour { grid-template-columns:23% minmax(0,1fr); }
 #ra-page .book .photo { aspect-ratio:31/45; box-shadow:0 8px 19px #33280d1d; max-width:16.5rem; }
 #ra-page .book .photo img { object-fit:contain; border-radius:1px; }
 #ra-page .book>span { display:block; margin-top:1.1rem; font-size:.95rem; color:var(--muted); }
@@ -196,7 +222,6 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
   #ra-page .thumbs { gap:.64rem; }
   #ra-page .thumbs a { aspect-ratio:1.12; }
   #ra-page .photobar { padding:.6rem 0 .72rem; }
-  #ra-page .wide-only { display:none; }
   #ra-page .inner { display:grid; grid-template-columns:1fr 1fr; gap:0 .65rem; }
   #ra-page .inner a { min-height:42px; justify-content:center; text-align:center; padding:.4rem 0; font-size:.91rem; line-height:1.42; }
   #ra-page .inside { padding:1.65rem 0 2.25rem; }
@@ -436,7 +461,7 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
 {% elif name=='plus' %}<path d="M4 12h16M12 4v16"/>
 {% elif name=='close' %}<path d="M5 5l14 14M19 5 5 19"/>
 {% elif name=='topics' %}<circle cx="9" cy="10" r="6.8"/><circle cx="15" cy="14" r="6.8"/><path d="M9.8 13.9 14 9.7m-3.5 6.5 5-5"/>
-{% elif name=='data' %}<path d="M2 21h20M5 17v-5m5.3 5V7m5.4 10V9M21 17V3"/>
+{% elif name=='monograph' %}<path d="M12 6Q7 3 1.7 4.8v14Q7 17 12 20q5-3 10.3-1.2v-14Q17 3 12 6Zm0 0v14"/>
 {% elif name=='files' %}<path d="M2.2 18V5.5c0-.9.5-1.5 1.5-1.5H9l2.3 2.8h8.5c1 0 1.6.5 1.6 1.5V10M2.2 18.8l2.4-7.2c.2-.8.6-1.1 1.3-1.1H22l-2.5 8c-.2.8-.6 1.1-1.3 1.1H3.1c-.6 0-1-.2-.9-.8Z"/>
 {% endif %}
 </svg>
@@ -458,7 +483,10 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
     <div role="navigation" class="wrap inner" aria-label="Research and advisory sections">
       <a href="#overview">Overview</a>
       <a href="#current-research">Current Research</a>
-      <a href="#us-labour-market">Labour Market<span class="wide-only">&nbsp;Research</span></a>
+      <a href="#race-ethnicity-policy">
+        <span class="full-policy">Race, Ethnicity &amp; Public Policy</span>
+        <span class="compact-policy">Race &amp; Ethnicity</span>
+      </a>
       <a href="#selected-projects">Selected Projects</a>
     </div>
   </div>
@@ -471,7 +499,7 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
       <div role="navigation" class="index" aria-label="Explore my research and advisory work">
         {% for id,ic,title,desc in [
         ('current-research','topics','Current Research','AI in public administration, governance and evaluation'),
-        ('us-labour-market','data','Labour Market Research','Affirmative action and employment in the United States'),
+        ('race-ethnicity-policy','monograph','Race, Ethnicity & Public Policy','Affirmative action, social inequality and labour market outcomes'),
         ('selected-projects','files','Selected Projects',total ~ ' projects in research, consulting and teaching')] %}
         <a href="#{{ id }}">
           {{ icon(ic) }}<span><b>{{ title }}</b><span class="sub">{{ desc }}</span></span>{{ icon('plus') }}
@@ -509,33 +537,66 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
         {% endfor %}
       </div>
     </section>
-    <section id="us-labour-market" class="view inside">
-      <h1 id="lm-title">Labour Market Research</h1>
+    <section id="race-ethnicity-policy" class="view inside" aria-labelledby="policy-title">
       <div class="labour">
         <div class="book">
           {{ image_button('book') }}
           <span>Monograph in Chinese · 2015</span>
         </div>
         <div class="study">
-          <h2>Affirmative Action in the United States</h2>
-          <p class="year">PhD in Sociology, Peking University (2010) · Monograph (2015)</p>
-          <p>I traced the history of U.S. affirmative action and examined how broad racial and ethnic categories can mask differences in education and employment. To track change over time, I had to distinguish shifts in employment from changes in how surveys classified jobs.</p>
-          <dl>
-            <div><dt>1870–1990</dt><dd>U.S. Census and historical statistics</dd></div>
-            <div><dt>1964–2011</dt><dd>Current Population Survey</dd></div>
-            <div><dt>392</dt><dd>Occupations with O*NET education data</dd></div>
-          </dl>
-          <details open><summary>What can broad categories hide? {{ icon('plus') }}</summary>
-            <p>I found differences in educational attainment, unemployment and occupational distribution both across and within racial and ethnic groups. Historical Census data, for example, showed considerable differences in employment outcomes among Americans of Chinese, Japanese and Filipino origin.</p>
-          </details>
-          <details><summary>Comparing data across decades {{ icon('plus') }}</summary>
-            <p>I aligned education categories across published Current Population Survey (CPS) tables and individual records as survey questions and demographic definitions changed.</p>
-            <p>When the CPS changed its occupational categories in 2003, I used U.S. Bureau of Labor Statistics conversion factors to recast the 2003–2011 figures in the major occupational groups used through 2002.</p>
-          </details>
-          <details><summary>Matching occupations to education requirements {{ icon('plus') }}</summary>
-            <p>I used a U.S. Census Bureau crosswalk to map 1990 occupation codes to the 2000 classification. I kept matches with a redistribution weight of at least 80% and checked the codes against the 2010 Census classification.</p>
-            <p>O*NET reported educational requirements for 392 of the 495 occupations I selected across three groups. I used O*NET’s 2010 Standard Occupational Classification codes to compare job requirements with workers’ educational attainment.</p>
-          </details>
+          <header class="description">
+            <p class="discipline">Sociology of Race and Ethnicity</p>
+            <h1 id="policy-title">Affirmative Action in the United States</h1>
+            <p class="year">PhD in Sociology, Peking University · 2010<br>Research monograph · 2015</p>
+            <p>My doctoral research and subsequent monograph traced the development of affirmative action in the United States and examined its social consequences.</p>
+            <p>How did public institutions define equal opportunity? Whose experiences did broad racial and ethnic categories overlook? I examined these questions through executive orders, legislation, court decisions, historical records and national statistics.</p>
+            <a class="link" href="#us-labour-market">View labour market analysis <span aria-hidden="true">↓</span></a>
+          </header>
+
+          <div class="themes">
+            <details>
+              <summary>Policy Formation &amp; Institutional Change {{ icon('plus') }}</summary>
+              <p>I traced the origins of affirmative action to wartime employment orders in the 1940s. I examined how the civil rights movement, federal agencies and the courts shaped the policy and how its meaning changed over time.</p>
+            </details>
+            <details>
+              <summary>Social Inequality &amp; Intergroup Relations {{ icon('plus') }}</summary>
+              <p>I examined competing views of how society should address past discrimination. I also explored debates about stigma and reverse discrimination, and what those debates revealed about relations among racial and ethnic groups.</p>
+            </details>
+            <details>
+              <summary>Policy Implementation &amp; Evaluation {{ icon('plus') }}</summary>
+              <p>I reviewed evidence on how affirmative action worked in employment, higher education and government contracting. I drew on published evaluations alongside official statistics to distinguish broader social trends from evidence about specific policies.</p>
+            </details>
+            <details>
+              <summary>Labour Market &amp; Educational Outcomes {{ icon('plus') }}</summary>
+              <p>I compared educational attainment, unemployment and occupational patterns across groups and within them. Looking at specific communities helped me identify differences that disappear when researchers report a single average for a broad category.</p>
+              <a class="link" href="#us-labour-market">Explore the data and methods <span aria-hidden="true">↓</span></a>
+            </details>
+            <details>
+              <summary>Policy Implications {{ icon('plus') }}</summary>
+              <p>In the final chapter, I considered what researchers studying preferential policies for ethnic minorities in China could learn from the U.S. experience. One question was how governments could address inequalities between groups while taking differences within each group into account.</p>
+            </details>
+          </div>
+
+          <section class="analysis" aria-labelledby="us-labour-market">
+            <h2 id="us-labour-market" tabindex="-1">Labour Market Analysis</h2>
+            <p class="method">To compare employment patterns over time, I had to distinguish changes in the jobs people held from changes in how surveys classified those jobs.</p>
+            <dl>
+              <div><dt>1870–1990</dt><dd>U.S. Census and historical statistics</dd></div>
+              <div><dt>1964–2011</dt><dd>Current Population Survey</dd></div>
+              <div><dt>392</dt><dd>Occupations with O*NET education data</dd></div>
+            </dl>
+            <details open><summary>What can broad categories hide? {{ icon('plus') }}</summary>
+              <p>I found differences in educational attainment, unemployment and occupational distribution both across and within racial and ethnic groups. Historical Census data, for example, showed considerable differences in employment outcomes among Americans of Chinese, Japanese and Filipino origin.</p>
+            </details>
+            <details><summary>Comparing data across decades {{ icon('plus') }}</summary>
+              <p>I aligned education categories across published Current Population Survey (CPS) tables and individual records as survey questions and demographic definitions changed.</p>
+              <p>When the CPS changed its occupational categories in 2003, I used U.S. Bureau of Labor Statistics conversion factors to recast the 2003–2011 figures in the major occupational groups used through 2002.</p>
+            </details>
+            <details><summary>Matching occupations to education requirements {{ icon('plus') }}</summary>
+              <p>I used a U.S. Census Bureau crosswalk to map 1990 occupation codes to the 2000 classification. I kept matches with a redistribution weight of at least 80% and checked the codes against the 2010 Census classification.</p>
+              <p>O*NET reported educational requirements for 392 of the 495 occupations I selected across three groups. I used O*NET’s 2010 Standard Occupational Classification codes to compare job requirements with workers’ educational attainment.</p>
+            </details>
+          </section>
           <details><summary>Related publications in Chinese {{ icon('plus') }}</summary>
             <p class="ref">Wang, F. M. (2014). The analysis of the change in education and occupational structure of African American labour force. <i>Chinese Journal of Population Science</i>, (2), 84–95.</p>
             <p class="ref">Wang, F. M. (2015). <i>Affirmative action – The historical development and social influence of preferential policies for ethnic minorities in the United States.</i> Social Sciences Academic Press.</p>
@@ -596,7 +657,9 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
   const groups = list('.collection');
   const aliases = {
     'ra-research-title': 'current-research',
-    'lm-title': 'us-labour-market',
+    'policy-title': 'race-ethnicity-policy',
+    'us-labour-market': 'race-ethnicity-policy',
+    'lm-title': 'race-ethnicity-policy',
     'ra-foundations-title': 'selected-projects'
   };
 
@@ -620,7 +683,12 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
       }
     });
 
-    if (moveFocus) {
+    // Keep links from the original page pointing directly to the quantitative results.
+    if (hash === 'us-labour-market' || hash === 'lm-title') {
+      const heading = find('#us-labour-market');
+      if (moveFocus) heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:'start', behavior:'instant'});
+    } else if (moveFocus) {
       const target = category ? find('.filters [aria-current]') : view.querySelector('h1');
       if (!category) target.setAttribute('tabindex', '-1');
       target.focus({preventScroll:true});
@@ -631,7 +699,13 @@ body:has(#ra-viewer[open]) { overflow:hidden; }
   window.addEventListener('hashchange', () => showSection(true));
   if (location.hash) {
     window.addEventListener('load', () => {
-      requestAnimationFrame(() => window.scrollTo({top:0, behavior:'instant'}));
+      requestAnimationFrame(() => {
+        if (location.hash === '#us-labour-market' || location.hash === '#lm-title') {
+          find('#us-labour-market').scrollIntoView({block:'start', behavior:'instant'});
+        } else {
+          window.scrollTo({top:0, behavior:'instant'});
+        }
+      });
     }, {once:true});
   }
 
