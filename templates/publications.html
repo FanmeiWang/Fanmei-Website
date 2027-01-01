@@ -514,89 +514,130 @@ body > .site-footer {
 }
 
 
-/* =====================================================
-   10. Compact Journal Article Layout
-   ===================================================== */
-
-.fp-entry {
-
-  display: grid;
-
-  grid-template-columns: 64px 1fr;
-
-  align-items: center;
-
-  gap: 18px;
-
-  padding: 7px 22px;
-
-  line-height: 1.23;
-
+/* 10. Journal articles. Only the citation paragraph hangs.
+   Keep the links on a separate line aligned with the continuation. */
+.fp-journals {
+  --fp-indent: 0.5in;
+  --fp-gutter: clamp(1rem, 2vw, 2.1rem);
+  scroll-margin-top: .75rem;
+}
+.fp-journals .fp-head {
+  padding: .85rem var(--fp-gutter);
+}
+.fp-journals .fp-controls {
+  flex-wrap: wrap;
+  row-gap: .65rem;
+  color: #4a3418;
+}
+.fp-controls select {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #b18c4e;
+  background: #fff9ed;
+  border-radius: 6px;
+  padding: .3rem .45rem;
+  min-height: 34px;
+  max-width: 100%;
+}
+.fp-journals output {
+  font-variant-numeric: tabular-nums;
+  margin-inline: .6rem .3rem;
+}
+.fp-journals .fp-list {
+  background: #fffdf8;
+  padding-inline: var(--fp-gutter);
+}
+.fp-journals .fp-entry {
+  display: block;
+  padding: 1.05rem 0;
+  scroll-margin-top: 1rem;
+}
+.fp-entry + .fp-entry { border-top: 1px solid #e5dbca; }
+.fp-entry:target {
+  background: #fff4d9;
+  box-shadow: 0 0 0 8px #fff4d9, -11px 0 0 #ae7b28;
+}
+.fp-entry .fp-cite {
+  padding-inline-start: var(--fp-indent);
+  text-indent: calc(-1 * var(--fp-indent));
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.075rem, 1.23vw, 1.25rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  color: #252e35;
+}
+.fp-entry .fp-resources {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .4rem 1.2rem;
+  margin: .38rem 0 0 var(--fp-indent);
+  line-height: 1.5;
+  font: 600 .9rem/1.55 "Trebuchet MS", Arial, sans-serif;
+}
+.fp-journals .fp-entry a,
+.fp-entry summary {
+  background: none;
+  color: #78500c;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  text-decoration-color: #d4ba8b;
+  text-decoration-thickness: 1px;
   overflow-wrap: anywhere;
 }
-
-
-/* Thin Separator */
-
-.fp-entry + .fp-entry {
-
-  border-top: 1px solid #E4D9C3;
+.fp-entry summary {
+  width: fit-content;
+  list-style: none;
+  font-size: .9rem;
 }
-
-
-/* Alternating Row Colours */
-
-.fp-entry:nth-child(even) {
-
-  background: #F7EFDF;
+.fp-entry summary::-webkit-details-marker { display: none; }
+.fp-entry summary::after {
+  content: '';
+  display: inline-block;
+  margin: 0 .18em .19em .52em;
+  width: .38em;
+  height: .38em;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
 }
-
-
-/* Publication Year */
-
-.fp-entry time {
-
-  font-weight: bold;
-
-  color: #805815;
-
-  font-size: 1.08em;
+.fp-entry details[open] summary::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
 }
-
-
-/* Article Information */
-
-.fp-entry > div {
-
-  border-left: 1px solid #D5BE91;
-
-  padding-left: 18px;
+.fp-entry .fp-resources details[open] { flex-basis: 100%; }
+.fp-entry .fp-resources p {
+  font: 400 1rem/1.8 "Noto Serif CJK SC","Songti SC",SimSun,serif;
+  border-inline-start: 2px solid #d4ba8b;
+  margin-top: .42rem;
+  padding-inline-start: .8rem;
+  color: #36424a;
+  overflow-wrap: anywhere;
 }
-
-
-/* Article Title */
-
-.fp-entry h3 {
-
-  font-size: 1em;
-
-  line-height: 1.23;
+.fp-entry .fp-resources a::after {
+  content: ' ↗';
+  font-size: .9em;
 }
-
-
-/* Author, Journal, Volume and Pages */
-
-.fp-entry p {
-
-  margin: 2px 0 0;
-
-  font-size: .93em;
-
-  line-height: 1.23;
-
-  color: #4F555B;
+.fp-journals .fp-entry a:hover,
+.fp-entry summary:hover { color: #46300d; text-decoration-color: currentColor; }
+.fp-journals :is(a,summary,select):focus-visible {
+  outline: 2px solid #8c5f12;
+  outline-offset: 3px;
 }
-
+@media (max-width: 720px) {
+  .fp-journals .fp-head { gap: .65rem; }
+  .fp-journals .fp-controls { width: 100%; font-size: .9rem; }
+  .fp-journals .fp-controls select { flex-basis: 100%; }
+  .fp-journals .fp-controls output { margin: 0 auto 0 0; }
+  .fp-journals .fp-controls :is(button,select) { min-height: 40px; }
+  .fp-journals .fp-controls button { min-width: 40px; }
+  .fp-entry .fp-cite { font-size: 1.04rem; line-height: 1.55; }
+  .fp-entry .fp-resources { column-gap: 1rem; }
+  .fp-entry .fp-resources :is(a,summary) { padding-block: .22rem; }
+}
 
 /* =====================================================
    11. Responsive Layout
@@ -661,22 +702,6 @@ body > .site-footer {
     padding: 13px;
   }
 
-  .fp-entry {
-
-    grid-template-columns: 44px 1fr;
-
-    gap: 8px;
-
-    padding: 10px;
-
-    align-items: start;
-  }
-
-  .fp-entry > div {
-
-    padding-left: 10px;
-  }
-
   .fw-pubs {
 
     padding-bottom: 72px;
@@ -690,14 +715,18 @@ body > .site-footer {
 
 @media print {
 
-  .fp-controls {
-
-    display: none;
+  .fw-pubs .fp-controls,
+  .fw-pubs .fp-resources,
+  #fma-widget {
+    display: none !important;
   }
+  .fp-journals { overflow: visible; }
+  .fp-journals .fp-list { padding: 0; }
+  .fp-journals .fp-entry { background: none; box-shadow: none; padding: 0; border: 0; }
+  .fp-entry .fp-cite { font-size: 12pt; line-height: 2; color: black; }
 
   .fw-pubs .fp-entry[hidden] {
-
-    display: grid !important;
+    display: block !important;
   }
 
   .fp-entry {
@@ -953,169 +982,53 @@ body > .site-footer {
        03. JOURNAL ARTICLES
        ================================================ -->
 
-  <section class="fp-journals">
-
-
-    <!-- Journal Header -->
-
+  <section class="fp-journals" id="journal-articles" aria-labelledby="journal-heading">
     <div class="fp-head">
-
-
-      <h2>
-
-        <i>03</i>
-
-        Journal Articles
-
-      </h2>
-
-
-
-      <!-- Pagination Controls -->
-
+      <h2 id="journal-heading"><i>03</i> Journal Articles</h2>
       <div class="fp-controls" hidden>
-
-
+        <select aria-label="Sort journal articles">
+          <option value="apa">APA order</option>
+          <option value="recent">Newest first</option>
+        </select>
         <output aria-live="polite"></output>
-
-
-        <button
-
-          type="button"
-
-          aria-label="Previous articles">
-
-          ‹
-
-        </button>
-
-
-        <button
-
-          type="button"
-
-          aria-label="Next articles">
-
-          ›
-
-        </button>
-
-
-        <button type="button">
-
-          All
-
-        </button>
-
-
+        <button type="button" data-page="prev" aria-label="Previous articles">‹</button>
+        <button type="button" data-page="next" aria-label="Next articles">›</button>
+        <button type="button" data-page="all" aria-pressed="false">All</button>
       </div>
-
-
     </div>
-
-
-
-    <!-- Journal Article List -->
 
     <div class="fp-list">
-
-
       {% for p in articles %}
-
-<article class="fp-entry">
-
-  <span style="
-    font-size:.85rem;
-    font-weight:700;
-    color:#795111;
-  ">
-    {% if p.get('translated') %}
-      Translation
-    {% elif p.get('zh') %}
-      中文
-    {% else %}
-      English
-    {% endif %}
-  </span>
-
-  <div style="min-width:0; overflow-wrap:anywhere;">
-
-    <!-- APA citation -->
-    <p style="
-      margin:0;
-      font-size:1rem;
-      line-height:1.5;
-      color:#292f33;
-      padding-left:1.25em;
-      text-indent:-1.25em;
-    ">
-
-      {% for part in p.cite.split('*') -%}
-        {% if loop.index is even %}
-          <em>{{ part }}</em>
-        {% else %}
-          {{ part }}
-        {% endif %}
-      {%- endfor %}
-
-      {% if p.get('doi') %}
-        <a href="https://doi.org/{{ p.doi }}"
-           target="_blank"
-           rel="noopener noreferrer"
-           style="background:none;color:#765013;">
-          https://doi.org/{{ p.doi }}
-        </a>
-      {% endif %}
-
-    </p>
-
-    <!-- Original Chinese citation -->
-    {% if p.get('zh') %}
-
-      <p lang="zh-Hans"
-         style="
-           margin:5px 0 0;
-           font-size:.94rem;
-           line-height:1.5;
-           color:#49545b;
-         ">
-        {{ p.zh }}
-      </p>
-
-    {% endif %}
-
-    <!-- Full-text PDF -->
-    {% if p.get('pdf') %}
-
-      <a href="{{ p.pdf }}"
-         target="_blank"
-         rel="noopener noreferrer"
-         style="
-           display:inline-block;
-           margin-top:5px;
-           background:none;
-           color:#765013;
-           font-weight:600;
-           text-decoration:underline;
-         ">
-        Full text (PDF) ↗
-      </a>
-
-    {% endif %}
-
-  </div>
-
-</article>
-
-{% endfor %}
-
-
-            
-
+        <article class="fp-entry" id="article-{{ p.id or loop.index }}" data-year="{{ p.year }}"
+                 aria-label="{{ p.label or 'Journal article' }}">
+          <p class="fp-cite">
+            {%- for part in p.cite.split('*') -%}
+              {%- if loop.index is even -%}<em>{{ part }}</em>{%- else -%}{{ part }}{%- endif -%}
+            {%- endfor -%}
+            {%- if p.doi %} <a href="https://doi.org/{{ p.doi }}" target="_blank"
+                  rel="noopener noreferrer">https://doi.org/{{ p.doi }}</a>{% endif -%}
+          </p>
+          {% if p.journal_url or p.pdf or p.title_zh %}
+            <div class="fp-resources">
+              {% if p.journal_url %}
+                <a href="{{ p.journal_url }}" target="_blank" rel="noopener noreferrer">Journal page</a>
+              {% endif %}
+              {% if p.pdf %}
+                <a href="{{ p.pdf }}" target="_blank" rel="noopener noreferrer">{{ 'Translation' if p.translated else 'Full text' }} (PDF)</a>
+              {% endif %}
+              {% if p.title_zh %}
+                <details lang="zh-Hans">
+                  <summary><span lang="en">Chinese title</span> · 中文原题</summary>
+                  <p>{{ p.title_zh }}</p>
+                </details>
+              {% endif %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
     </div>
-
-
   </section>
+
 <!-- ==============================
      04 Research Reports
      ============================== -->
@@ -1254,175 +1167,65 @@ body > .site-footer {
      2. Journal Article Pagination
      ================================================ */
 
-  const rows = [
-
-    ...root.querySelectorAll('.fp-entry')
-
-  ];
-
-
-  /* Articles displayed per page */
-
+  // APA order is the server order. The complete list works without JavaScript.
+  const section = root.querySelector('#journal-articles');
+  const list = section.querySelector('.fp-list');
+  const original = Array.from(list.children);
+  const controls = section.querySelector('.fp-controls');
+  const order = controls.querySelector('select');
+  const status = controls.querySelector('output');
+  const prev = controls.querySelector('[data-page="prev"]');
+  const next = controls.querySelector('[data-page="next"]');
+  const all = controls.querySelector('[data-page="all"]');
   const size = 6;
-
-
-  const count = rows.length;
-
-
-  if (count <= size) return;
-
-
-
-  const controls =
-    root.querySelector('.fp-controls');
-
-
-  const range =
-    controls.querySelector('output');
-
-
-  const [prev, next, all] =
-    controls.querySelectorAll('button');
-
-
-
-  let start = 0;
-
-  let showAll = false;
-
-
-
-  /* ================================================
-     3. Render Current Articles
-     ================================================ */
+  let entries = original.slice();
+  let page = 0;
+  let expanded = false;
 
   function draw() {
-
-
-    const end = Math.min(
-
-      start + size,
-
-      count
-
-    );
-
-
-    rows.forEach((row, i) => {
-
-
-      row.hidden =
-
-        !showAll &&
-
-        (i < start || i >= end);
-
-
-    });
-
-
-
-    range.textContent = showAll
-
-      ? count + ' articles'
-
-      : (start + 1)
-        + '–'
-        + end
-        + ' of '
-        + count;
-
-
-
-    prev.disabled =
-
-      showAll || start === 0;
-
-
-
-    next.disabled =
-
-      showAll || end === count;
-
-
-
-    all.textContent = showAll
-
-      ? size + ' per page'
-
-      : 'All ' + count;
-
-
+    const start = expanded ? 0 : page * size;
+    const end = expanded ? entries.length : Math.min(start + size, entries.length);
+    entries.forEach((entry, i) => { entry.hidden = i < start || i >= end; });
+    status.textContent = (start + 1) + '–' + end + ' of ' + entries.length;
+    prev.disabled = expanded || start === 0;
+    next.disabled = expanded || end >= entries.length;
+    all.textContent = expanded ? 'Pages' : 'All';
+    all.setAttribute('aria-pressed', String(expanded));
+    [prev, next, all].forEach(b => { b.hidden = entries.length <= size; });
   }
 
-
-
-  /* ================================================
-     4. Previous Page
-     ================================================ */
-
-  prev.onclick = () => {
-
-
-    start = Math.max(
-
-      0,
-
-      start - size
-
-    );
-
-
+  // Reveal the correct page before scrolling to a link from the assistant.
+  function reveal() {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = entries.indexOf(target);
+    if (index < 0) return;
+    page = Math.floor(index / size);
     draw();
-
-
-  };
-
-
-
-  /* ================================================
-     5. Next Page
-     ================================================ */
-
-  next.onclick = () => {
-
-
-    if (start + size < count) {
-
-      start += size;
-
+    requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+  }
+  function clearArticleHash() {
+    if (location.hash.startsWith('#article-')) {
+      history.replaceState(null, '', location.pathname + location.search);
     }
-
-
+  }
+  prev.onclick = () => { clearArticleHash(); page--; draw(); };
+  next.onclick = () => { clearArticleHash(); page++; draw(); };
+  all.onclick = () => { clearArticleHash(); expanded = !expanded; draw(); };
+  order.onchange = () => {
+    clearArticleHash();
+    entries = original.slice();
+    if (order.value === 'recent') entries.sort((a,b) => b.dataset.year - a.dataset.year);
+    list.replaceChildren(...entries);
+    page = 0;
     draw();
-
-
   };
-
-
-
-  /* ================================================
-     6. Show All Articles
-     ================================================ */
-
-  all.onclick = () => {
-
-
-    showAll = !showAll;
-
-
+  if (original.length) {
+    controls.hidden = false;
+    order.value = 'apa';
     draw();
-
-
-  };
-
-
-
-  controls.hidden = false;
-
-
-  draw();
-
+    reveal();
+    window.addEventListener('hashchange', reveal);
+  }
 
 })();
 
