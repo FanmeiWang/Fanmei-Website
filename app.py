@@ -1,6 +1,7 @@
 # app.py — clean merged
 from flask import Flask, render_template, url_for, abort, request, jsonify
 import os, json, re, difflib
+from markupsafe import Markup
 from datetime import datetime, timezone
 
 
@@ -152,24 +153,52 @@ def education():
     return render_template("education.html", edu_list=education_data, hrpa=hrpa)
 
 # ----------------------------- Publications -----------------------------
+from markupsafe import Markup
+
 book_list = [
     {
-        "title": "Affirmative Action - The Historical Development and Social Influence of Preferential Policies for Ethnic Minorities in the United States",
-        "role": "Book (Authored)",
+        "title": "Affirmative Action",
+        "subtitle": (
+            "The Historical Development and Social Influence of Preferential "
+            "Policies for Ethnic Minorities in the United States"
+        ),
+        "role": "Monograph",
+        "year": 2015,
+        "authors": "Fanmei Wang",
+        "publisher": "Social Sciences Academic Press",
+        "publisher_note": "Part of the Chinese Academy of Social Sciences",
+        "city": "Beijing, China",
+        "isbn": "9787509779606",
         "cover": "affirmative-action.jpg",
         "cite": (
-            "Wang, F.M. (2015). Affirmative Action – The Historical Development and Social Influence "
-            "of Preferential Policies for Ethnic Minorities in the United States. Beijing: SSAP. "
-            "ISBN 9787509779606."
+            "Wang, F. M. (2015). "
+            + Markup("<em>“Kendingxing xingdong”: Meiguo zuqun zhengce de yange yu shehui yingxiang</em>")
+            + " [Affirmative action: The historical development and social influence "
+            "of preferential policies for ethnic minorities in the United States]. "
+            "Social Sciences Academic Press."
         ),
     },
     {
-        "title": "Social Conflict: Escalation, Stalemate and Settlement (3rd ed.)",
-        "role": "Book (Translator)",
+        "title": "Social Conflict",
+        "subtitle": "Escalation, Stalemate, and Settlement (3rd ed.)",
+        "role": "Chinese translation",
+        "year": 2013,
+        "authors": "Dean G. Pruitt & Sung Hee Kim",
+        "translator": "Fanmei Wang",
+        "publisher": "Posts & Telecom Press",
+        "city": "Beijing, China",
+        "isbn": "9787115314062",
         "cover": "social-conflict-cn.jpg",
-        "cite": ("Pruitt, D.G. & Carnevale, P.J. (2021). Social Conflict (3rd ed.). Chinese translation by Fanmei Wang."),
+        "cite": (
+            "Pruitt, D. G., & Kim, S. H. (2013). "
+            + Markup("<em>Shehui chongtu: Shengji, jiangju ji jiejue</em>")
+            + " [Social conflict: Escalation, stalemate, and settlement] "
+            "(F. M. Wang, Trans.; 3rd ed.). Posts & Telecom Press. "
+            "(Original work published 2004)"
+        ),
     },
 ]
+
 # ==============================
 # 03 Journal Articles
 # ==============================
