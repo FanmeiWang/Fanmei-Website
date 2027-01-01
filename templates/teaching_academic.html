@@ -1,120 +1,54 @@
-{% extends "base.html" %}
-{% block title %}Academic Courses — Fanmei Wang{% endblock %}
+{% extends "_teaching_base.html" %}
+{% set section_index = 1 %}
 
-{% block extra_css %}
-<style>
-  :root{
-    --brand:#004F59;   /* 深青：强调色 */
-    --paper:#ffffff;   /* 白卡底 */
-    --ink:#1c2e32;     /* 正文色 */
-    --muted:#607177;   /* 次要信息色 */
-  }
-
-  /* 背景与页头 */
-  body{ background:#cfc9bd; }  /* 与 Publications 接近的淡灰米底 */
-  .wrap{ max-width:1100px; margin:0 auto; padding:0 1rem 64px; }
-  .page-title{ color:var(--brand); text-align:center; margin:52px 0 18px; }
-
-  /* 两栏布局（小屏改单栏） */
-  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
-  @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
-
-  .col h2{
-    margin:0 0 .75rem;
-    color:var(--ink);
-    font-size:1.45rem;
-    display:flex; align-items:center; gap:.5rem;
-  }
-  .count{
-    font-size:.9rem; font-weight:700; color:var(--brand);
-    background:#fff; border:1px solid rgba(0,0,0,.08);
-    border-radius:999px; padding:.1rem .5rem;
-  }
-
-  /* 列表容器（可滚动） */
-  .scroller{
-    background:transparent;
-    max-height:64vh;             /* 关键：列表可滚动 */
-    overflow:auto;
-    padding-right:4px;           /* 留出滚动条空间 */
-  }
-
-  /* 单条课程 = 白色卡片（无任何金色标签） */
-  .item{
-    position:relative;
-    background:var(--paper);
-    border-radius:12px;
-    box-shadow:0 8px 18px rgba(0,0,0,.07);
-    padding:1rem 1.1rem;
-    margin:0 0 .9rem;
-    border-left:6px solid var(--brand);   /* 深青强调条 */
-    transition:transform .18s ease, box-shadow .18s ease;
-  }
-  .item:hover{ transform:translateY(-2px); box-shadow:0 12px 24px rgba(0,0,0,.10); }
-
-  .title{
-    margin:0 0 .25rem;
-    color:var(--ink);
-    font-weight:700;
-    font-size:1.08rem;
-    line-height:1.35;
-  }
-  .meta{
-    margin:0;
-    color:var(--muted);
-    font-size:.98rem;
-    line-height:1.45;
-  }
-
-  .empty{
-    color:var(--muted);
-    padding:.6rem 0 1rem;
-  }
-</style>
-{% endblock %}
-
-{% block content %}
-<div class="wrap">
-  <h1 class="page-title">Academic Courses</h1>
-
-  {# 兜底处理，避免键不存在时报错 #}
-  {% set ug = (academic['Undergraduate Courses'] if academic and 'Undergraduate Courses' in academic else []) %}
-  {% set pg = (academic['Graduate / MBA Courses'] if academic and 'Graduate / MBA Courses' in academic else []) %}
-
-  <section class="grid">
-    <!-- 左：Undergraduate -->
-    <div class="col">
-      <h2>Undergraduate Courses <span class="count">{{ ug|length }}</span></h2>
-      <div class="scroller" role="list">
-        {% if ug %}
-          {% for c in ug %}
-            <article class="item" role="listitem">
-              <h3 class="title">{{ c.course }}</h3>
-              <p class="meta">{{ c.level }}</p>
-            </article>
-          {% endfor %}
-        {% else %}
-          <p class="empty">No undergraduate courses listed.</p>
-        {% endif %}
-      </div>
+{% block teaching %}
+{# Selected teaching years as documented in the dossier (pp. 9–10) and CV.
+   Edit the rows here. Each row has a course, language, years and audience. #}
+{% set courses = [
+  ["Undergraduate courses", [
+    ["Corporate Culture", "English", "2013–2016", ""],
+    ["Human Resources Management", "Chinese", "2012, 2016", ""],
+    ["Psychological Measurement and Selection", "Chinese", "2011, 2014–2017", ""],
+    ["Competency Development", "Chinese", "2012–2013", ""],
+    ["Management Communication", "Chinese", "2011", ""],
+    ["Social Issues in Contemporary China", "English", "2008", "IES Abroad Beijing Center"]
+  ]],
+  ["Graduate courses", [
+    ["Human Resources Management", "Chinese and English", "2010–2017", "MSc, MBA, EMBA and international students"],
+    ["Corporate Culture", "Chinese", "2013–2015, 2017", "MBA"],
+    ["Organizational Behaviour", "Chinese", "2010–2012", "MBA and EMBA"],
+    ["Chinese Economy and Industry", "English", "2010–2016", "International master’s students"],
+    ["Research Methods and Thesis Writing", "English", "2011–2012", "International master’s students"]
+  ]]
+] %}
+<article id="academic" class="tt-page">
+  <div class="wrap">
+   <div class="head split">
+    <div>
+     <h1>Academic Teaching</h1>
+     <p class="lead">I developed two courses at the University of Science and Technology Beijing (USTB). I taught <em>Corporate Culture</em> in English to undergraduates and adapted it for MBA students in Chinese. I designed <em>Chinese Economy and Industry</em> for international master’s students.</p>
+     {{source(11,'Course development in my teaching dossier')}}
     </div>
-
-    <!-- 右：Graduate / MBA / EMBA -->
-    <div class="col">
-      <h2>Graduate / MBA / EMBA Courses <span class="count">{{ pg|length }}</span></h2>
-      <div class="scroller" role="list">
-        {% if pg %}
-          {% for c in pg %}
-            <article class="item" role="listitem">
-              <h3 class="title">{{ c.course }}</h3>
-              <p class="meta">{{ c.level }}</p>
-            </article>
-          {% endfor %}
-        {% else %}
-          <p class="empty">No graduate / MBA courses listed.</p>
-        {% endif %}
-      </div>
+    <figure class="smallphoto"><img src="{{ url_for('static', filename='img/teaching/teaching9.jpg') }}" alt="A lecture theatre with students facing the projection screen"></figure>
+   </div>
+   <div class="coursehead">
+     <p>Selected teaching years at USTB and IES Abroad. {{source(9,'View USTB course records')}}</p>
+     <label class="select" hidden>Language <select id="lang"><option value="">All languages</option><option>English</option><option>Chinese</option></select></label>
+   </div>
+   {% for label,rows in courses %}
+   <section class="record courses">
+    <h2>{{label}}</h2>
+    <div>
+     {% for name,language,years,extra in rows %}
+     <div class="entry" data-language="{{language}}">
+       <span class="name">{{name}}{% if extra %}<small>{{extra}}</small>{% endif %}</span>
+       <span class="meta">{{language}}</span><span class="years">{{years}}</span>
+     </div>
+     {% endfor %}
     </div>
-  </section>
-</div>
+   </section>
+   {% endfor %}
+   <aside class="note"><h2>Teaching across cultures</h2><div><p>In my seminar for American students at IES Abroad in Beijing, we paired readings and discussion with visits to schools and a migrant workers’ association.</p>{{source(3,'Teaching Dossier, p. 3')}}</div></aside>
+  </div>
+</article>
 {% endblock %}

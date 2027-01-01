@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{# Shared layout for the five /teaching routes. Navigation uses the existing Flask endpoints. #}
+{% set sections = [
+  ["teaching_overview", "Overview"],
+  ["teaching_academic", "Academic Teaching"],
+  ["teaching_thesis", "Thesis Supervision"],
+  ["teaching_corporate", "Corporate Training"],
+  ["teaching_awards", "Teaching Recognition"]
+] %}
+{% set active = sections[section_index] %}
+{% set following = sections[(section_index + 1) % (sections|length)] %}
+{% set pdf = url_for('static', filename='docs/Teaching_Dossier.pdf') %}
+
+{% block title %}{{ 'Teaching & Training' if section_index == 0 else active[1] }} — Fanmei Wang, PhD{% endblock %}
+{% block extra_css %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='teaching/teaching.css') }}">
+  <script defer src="{{ url_for('static', filename='teaching/teaching.js') }}"></script>
+{% endblock %}
+
+{% macro icon(label, size=19) -%}
+<svg width="{{size}}" height="{{size}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if label=='ext' %}<path d="M5 19 18 6M6 6h12v12"/>
+{% elif label=='arrow' %}<path d="M3 12h17m-7-7 7 7-7 7"/>
+{% elif label=='pdf' %}<path d="M5 2h9l5 5v15H5zM14 2v6h5M8.5 12h7m-7 4h7"/>
+{% elif label=='find' %}<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>
+{% elif label=='download' %}<path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/>
+{% elif label=='down' %}<path d="m5 9 7 7 7-7"/>
+{% elif label=='max' %}<path d="M15 4h5v5m0-5-6 6M4 15v5h5m-5 0 6-6"/>
+{% elif label=='x' %}<path d="m5 5 14 14M5 19 19 5"/>
+{% endif %}</svg>
+{%- endmacro %}
+{% macro source(page,label) -%}
+<a class="source" href="{{pdf}}#page={{page}}" target="_blank" rel="noopener">{{label}} {{icon('ext',15)}}</a>
+{%- endmacro %}
+
+{% block content %}
+<div id="tt">
+  <a class="skip" href="#teaching-content">Skip to teaching content</a>
+  <div class="sub">
+    <div class="wrap">
+      <button type="button" id="open-sections" aria-expanded="false" aria-controls="sections">
+        <span>{{ 'Teaching & Training · Overview' if section_index == 0 else active[1] }}</span>
+        {{ icon('down', 18) }}
+      </button>
+      <div id="sections" role="navigation" aria-label="Teaching and training">
+        {% for endpoint, title in sections %}
+          <a href="{{ url_for(endpoint) }}"{% if loop.index0 == section_index %} aria-current="page"{% endif %}>{{ title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div id="teaching-content" tabindex="-1">
+    {% block teaching %}{% endblock %}
+  </div>
+  <div class="wrap bottom">
+    <a id="jump" href="{{ url_for(following[0]) }}">
+      {{ 'Teaching overview' if following[0] == 'teaching_overview' else following[1] }} {{ icon('arrow', 19) }}
+    </a>
+  </div>
+</div>
+{% endblock %}
