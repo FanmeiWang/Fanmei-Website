@@ -1,1477 +1,788 @@
 {% extends "base.html" %}
-
-{% block title %}
-Public Sector Projects — Fanmei Wang, PhD
-{% endblock %}
-
+{% block title %}Selected Public Sector Work — Fanmei Wang, PhD{% endblock %}
 {% block extra_css %}
+{{ super() }}
 <style>
-
-  /* =====================================================
-     01. GLOBAL PAGE LAYOUT
-     ===================================================== */
-
-  html, body {
-    height: auto;
-    margin: 0;
-    background: #F5E9D3;
-  }
-
-  body {
-    padding: 0;
-
-    min-height: 100vh;
-    min-height: 100dvh;
-
-    display: flex;
-    flex-direction: column;
-  }
-
-  body > #content {
-    flex: 1 0 auto;
-    min-width: 0;
-    padding: 1.8rem 0;
-  }
-
-  body > .site-footer {
-    margin-top: 0 !important;
-    padding-inline: 0;
-    flex-shrink: 0;
-  }
-
-  /* 页面整体宽度 */
-
-  .ps-page,
-  body > .site-footer > .container {
-    width: min(90%, 130rem);
-    max-width: none;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-
-  .ps-page {
-
-    --ink: #292F33;
-    --gold: #825A13;
-    --bright-gold: #A86200;
-    --line: #E5D8BE;
-
-    --gap: clamp(1rem, 1.2vw, 1.4rem);
-    --pad: clamp(1.25rem, 1.8vw, 2rem);
-
-    font-family: "Trebuchet MS", Arial, sans-serif;
-    font-size: clamp(1.075rem, 1.1vw, 1.25rem);
-
-    line-height: 1.45;
-
-    color: #41494F;
-    overflow-wrap: anywhere;
-  }
-
-  .ps-page *,
-  .ps-page *::before,
-  .ps-page *::after {
-    box-sizing: border-box;
-  }
-
-  .ps-page [hidden] {
-    display: none !important;
-  }
-
-  .ps-page :is(h1, h2, h3, p, ol) {
-    margin: 0;
-  }
-
-  .ps-page :is(h1, h2, h3, strong) {
-    color: var(--ink);
-  }
-
-  .ps-page :focus-visible {
-    outline: 3px solid #986916;
-    outline-offset: 4px;
-  }
-
-
-  /* =====================================================
-     02. PAGE HEADER
-     ===================================================== */
-
-  .ps-top {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-  }
-
-  .ps-top h1 {
-    font-size: clamp(2rem, 3vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -.025em;
-  }
-
-  /* 标题右边的金色横线 */
-
-  .ps-rule {
-    flex: 1;
-    height: 1px;
-
-    background: linear-gradient(
-      90deg,
-      #B5862C,
-      #D8BE90
-    );
-  }
-
-  .ps-top a {
-    background: none;
-    color: #69460D;
-    font-weight: 700;
-    text-decoration: none;
-    opacity: 1;
-    filter: none;
-  }
-
-  .ps-top a:hover {
-    text-decoration: underline;
-    text-underline-offset: .22em;
-  }
-
-  /* 顶部介绍段落，使用整个页面宽度 */
-
-  .ps-page .ps-intro {
-    width: 100%;
-    max-width: none;
-
-    margin: .65rem 0 1.2rem;
-
-    font-size: clamp(1.125rem, 1.2vw, 1.35rem);
-
-    line-height: 1.4;
-    color: #41494F;
-  }
-
-
-  /* =====================================================
-     03. FEATURED PROJECTS
-     ===================================================== */
-
-  .ps-featured {
-    display: grid;
-    gap: var(--gap);
-    align-items: stretch;
-  }
-
-  /* 所有白色内容区域 */
-
-  .ps-panel {
-    min-width: 0;
-
-    padding: 1.45rem var(--pad);
-
-    background: #FFFFFF;
-    border: 1px solid #E7DDCA;
-    border-radius: 16px;
-
-    box-shadow:
-      0 5px 18px rgba(69, 51, 22, .06);
-
-    transition:
-      border-color .3s ease,
-      box-shadow .3s ease;
-  }
-
-  /* 上方两个重点项目 */
-
-  .ps-card {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .ps-card:hover,
-  .ps-card:focus-within {
-    border-color: #CB9E4B;
-
-    box-shadow:
-      0 10px 26px rgba(104, 73, 19, .11),
-      0 0 14px rgba(222, 178, 95, .12);
-  }
-
-  /* 金色分类标题 */
-
-  .ps-label {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-
-    color: var(--bright-gold);
-
-    font-size: clamp(1.1rem, 1.25vw, 1.35rem);
-    font-weight: 700;
-
-    letter-spacing: .04em;
-    line-height: 1.25;
-    text-transform: uppercase;
-  }
-
-  /* 金色标题前面的短线 */
-
-  .ps-label::before {
-    content: "";
-
-    flex: 0 0 3rem;
-    height: 4px;
-
-    border-radius: 4px;
-
-    background: linear-gradient(
-      90deg,
-      #C48712,
-      #F5CA5D,
-      #D99A20
-    );
-
-    box-shadow:
-      0 0 6px rgba(224, 168, 45, .35);
-  }
-
-  /* 项目名称 */
-
-  .ps-card h2 {
-    font-size: clamp(1.4rem, 1.6vw, 1.75rem);
-    font-weight: 700;
-
-    line-height: 1.2;
-    letter-spacing: -.02em;
-
-    padding: .55rem 0 .65rem;
-  }
-
-  /* 项目介绍 */
-
-  .ps-card > p {
-    flex: 1 0 auto;
-    line-height: 1.45;
-  }
-
-  /* 展开后的通栏详情 */
-
-  .ps-more {
-    grid-column: 1 / -1;
-  }
-
-  .ps-more h3 {
-    font-size: 1.25rem;
-    margin-bottom: .55rem;
-    color: var(--gold);
-  }
-
-
-  /* =====================================================
-     04. ALIGNMENT OF TWO FEATURED PROJECTS
-     ===================================================== */
-
-  /* 桌面电脑上左右项目自动保持等高 */
-
-  @media (min-width: 76rem) {
-
-    .ps-featured {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .ps-card {
-      grid-row: 1;
-    }
-
-    /* 分别对齐分类、标题、正文、图示和按钮 */
-
-    @supports (grid-template-rows: subgrid) {
-
-      .ps-card {
-        display: grid;
-
-        grid-row: 1 / span 5;
-        grid-template-rows: subgrid;
-
-        row-gap: 0;
-      }
-
-    }
-
-  }
-
-
-  /* =====================================================
-     05. DATA QUALITY — PERFORMANCE FIGURES
-     ===================================================== */
-
-  .ps-stats,
-  .ps-page .ps-flow {
-    min-height: 4.8rem;
-    margin: .7rem 0;
-  }
-
-  .ps-stats {
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: .8rem;
-  }
-
-  .ps-stats div {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-
-    font-size: 1.06rem;
-    line-height: 1.22;
-
-    color: #41494F;
-  }
-
-  /* 数字 27 和 6 */
-
-  .ps-stats b {
-    font-size: 2.65rem;
-    font-weight: 700;
-
-    letter-spacing: -.035em;
-    color: var(--gold);
-
-    transition:
-      color .3s ease,
-      text-shadow .3s ease;
-  }
-
-  .ps-card:hover .ps-stats b {
-    color: #B37A18;
-
-    text-shadow:
-      0 0 14px rgba(218, 170, 70, .24);
-  }
-
-  /* 数字之间的分隔线 */
-
-  .ps-stats i {
-    width: 1px;
-    height: 2.6rem;
-    background: var(--line);
-  }
-
-
-  /* =====================================================
-     06. END-TO-END DATA AUTOMATION PIPELINE
-     ===================================================== */
-
-  .ps-flow {
-
-    /* 六个节点对应的起点和终点 */
-
-    --edge: calc(100% / 12);
-
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-
-    position: relative;
-
-    padding: 0;
-    list-style: none;
-
-    text-align: center;
-
-    font-size: clamp(.88rem, 1.03vw, 1.08rem);
-    font-weight: 700;
-    line-height: 1.25;
-
-    color: #343C42;
-  }
-
-  .ps-flow li {
-    position: relative;
-    padding-top: 2.8rem;
-  }
-
-  /* 金色数据连接线 */
-
-  .ps-flow::before {
-    content: "";
-
-    position: absolute;
-
-    left: var(--edge);
-    right: var(--edge);
-
-    top: calc(1.45rem - 2px);
-
-    height: 4px;
-
-    border-radius: 10px;
-
-    background: linear-gradient(
-      90deg,
-      #C58B20,
-      #F2CC70,
-      #C58B20
-    );
-
-    box-shadow:
-      0 0 5px rgba(218, 165, 55, .33);
-  }
-
-  /* 金色圆形节点和移动光点 */
-
-  .ps-flow li::before,
-  .ps-flow::after {
-    content: "";
-
-    position: absolute;
-
-    top: 1.45rem;
-    left: 50%;
-
-    width: 1rem;
-    height: 1rem;
-
-    border-radius: 50%;
-
-    transform: translate(-50%, -50%);
-  }
-
-  .ps-flow li::before {
-    background: #FFFDF7;
-
-    border: 3px solid #BE8B2E;
-
-    box-shadow:
-      0 0 0 4px rgba(218, 175, 89, .13);
-  }
-
-  /* 持续流动的光点 */
-
-  .ps-flow::after {
-    opacity: 0;
-    pointer-events: none;
-    z-index: 2;
-
-    background: radial-gradient(
-      circle,
-      #FFFFFF 0%,
-      #FFF6C4 25%,
-      #FFD65A 50%,
-      #E5A523 80%,
-      #C58B20 100%
-    );
-
-    box-shadow:
-      0 0 5px #FFD76A,
-      0 0 12px #F4BD45,
-      0 0 22px rgba(234, 174, 54, .75);
-  }
-
-
-  /* =====================================================
-     07. EXPANDABLE PROJECT DETAILS
-     ===================================================== */
-
-  .ps-page button {
-    font: inherit;
-    cursor: pointer;
-    background: none;
-    border: 0;
-    padding: 0;
-  }
-
-  .ps-page .ps-toggle,
-  .ps-list summary {
-
-    display: flex;
-    align-items: center;
-
-    gap: 1rem;
-
-    width: 100%;
-
-    color: var(--ink);
-
-    font-weight: 700;
-    text-align: left;
-
-    cursor: pointer;
-    line-height: 1.3;
-
-    list-style: none;
-  }
-
-  /* 两个重点项目下方的展开按钮 */
-
-  .ps-page .ps-toggle {
-    padding-top: .85rem;
-
-    border-top: 1px solid var(--line);
-
-    color: var(--gold);
-
-    font-size: 1.1rem;
-  }
-
-  .ps-page .ps-toggle:hover {
-    color: #A86200;
-  }
-
-  .ps-list summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* 金色下拉箭头 */
-
-  .ps-toggle::after,
-  .ps-list summary::after {
-    content: "";
-
-    flex: 0 0 .58rem;
-
-    width: .58rem;
-    height: .58rem;
-
-    margin: 0 .25rem .25rem auto;
-
-    transform: rotate(45deg);
-
-    border: solid #A67820;
-    border-width: 0 2px 2px 0;
-  }
-
-  .ps-toggle[aria-expanded="true"]::after,
-  .ps-list details[open] summary::after {
-    transform: rotate(225deg);
-  }
-
-  .ps-toggle[aria-expanded="true"] {
-    color: #A86200;
-  }
-
-
-  /* =====================================================
-     08. ADDITIONAL PROJECTS
-     ===================================================== */
-
-  .ps-list {
-    margin-top: var(--gap);
-
-    padding-block: .3rem;
-  }
-
-  .ps-list details + details {
-    border-top: 1px solid var(--line);
-  }
-
-  .ps-list summary {
-    padding: .95rem 0;
-
-    font-size: clamp(1.15rem, 1.35vw, 1.45rem);
-
-    transition: color .25s ease;
-  }
-
-  .ps-list summary:hover,
-  .ps-list details[open] summary {
-    color: var(--gold);
-  }
-
-  /* 右侧技术分类 */
-
-  .ps-list small {
-    margin-left: auto;
-
-    color: #66583F;
-
-    font-size: 1.04rem;
-    font-weight: 400;
-  }
-
-  .ps-list summary::after {
-    margin-left: 0;
-  }
-
-  /* 展开后的内容 */
-
-  .ps-body {
-    color: #41494F;
-    line-height: 1.5;
-  }
-
-  .ps-list .ps-body {
-    border-left: 2px solid #D8BB81;
-
-    padding-left: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .ps-body p + p {
-    margin-top: .55rem;
-  }
-
-  /* 页面底部说明 */
-
-  .ps-page .ps-note {
-    margin-top: .9rem;
-
-    color: #5B554A;
-
-    font-size: 1rem;
-    line-height: 1.4;
-  }
-
-
-  /* =====================================================
-     09. ANIMATION
-     ===================================================== */
-
-  /* 桌面端六个节点之间的流光 */
-
-  @keyframes ps-pass {
-
-    0% {
-      left: var(--edge);
-      opacity: 0;
-    }
-
-    6%, 94% {
-      opacity: 1;
-    }
-
-    100% {
-      left: calc(100% - var(--edge));
-      opacity: 0;
-    }
-
-  }
-
-  /* 手机端纵向流光 */
-
-  @keyframes ps-down {
-
-    0% {
-      top: var(--edge);
-      opacity: 0;
-    }
-
-    6%, 94% {
-      opacity: 1;
-    }
-
-    100% {
-      top: calc(100% - var(--edge));
-      opacity: 0;
-    }
-
-  }
-
-  /* 页面进入和详情展开 */
-
-  @keyframes ps-enter {
-
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-  }
-
-  /* 流光暂停按钮 */
-
-  .ps-page .ps-motion {
-    display: none;
-
-    margin-left: auto;
-
-    color: var(--gold);
-    min-width: 1.8rem;
-
-    font-size: 1rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-
-    .ps-page .ps-motion {
-      display: block;
-    }
-
-    .ps-flow::after {
-      animation: ps-pass 4s linear infinite;
-    }
-
-    .ps-flow.paused::after {
-      animation-play-state: paused;
-    }
-
-    .ps-panel,
-    .ps-list details[open] .ps-body {
-      animation: ps-enter .32s ease-out;
-    }
-
-    .ps-toggle::after,
-    .ps-list summary::after {
-      transition: transform .22s ease;
-    }
-
-  }
-
-
-  /* =====================================================
-     10. TABLET AND MOBILE
-     ===================================================== */
-
-  @media (max-width: 76rem) {
-
-    body > nav,
-    body > nav .nav-links {
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: .6rem 1rem;
-    }
-
-  }
-
-  @media (max-width: 46rem) {
-
-    .ps-page {
-      width: 94%;
-      --pad: 1.1rem;
-    }
-
-    body > #content {
-      padding: 1.2rem 0;
-    }
-
-    .ps-top {
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: .5rem;
-    }
-
-    .ps-rule {
-      display: none;
-    }
-
-    .ps-label::before {
-      flex-basis: 1.5rem;
-    }
-
-    .ps-stats div {
-      flex-direction: column;
-      text-align: center;
-      gap: .2rem;
-    }
-
-    .ps-list summary {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: .3rem .6rem;
-    }
-
-    .ps-list small {
-      grid-area: 2 / 1;
-      margin: 0;
-      font-size: .96rem;
-    }
-
-    .ps-list summary::after {
-      grid-area: 1 / 2 / 3 / 3;
-    }
-
-    /* 手机上切换成纵向流程图 */
-
-    .ps-flow {
-      grid-template-columns: 1fr;
-      grid-template-rows: repeat(6, 2.35rem);
-
-      text-align: left;
-      font-size: 1rem;
-    }
-
-    .ps-flow li {
-      display: flex;
-      align-items: center;
-
-      padding: 0 0 0 2.7rem;
-    }
-
-    .ps-flow::before {
-      top: var(--edge);
-      bottom: var(--edge);
-
-      left: calc(1rem - 2px);
-
-      width: 4px;
-      height: auto;
-
-      right: auto;
-    }
-
-    .ps-flow li::before {
-      top: 50%;
-      left: 1rem;
-    }
-
-    .ps-flow::after {
-      left: 1rem;
-      animation-name: ps-down;
-    }
-
-    body > .site-footer > .container {
-      flex-wrap: wrap;
-    }
-
-  }
-
+/* 仅在这个模板里加载。字体沿用 Data & AI Lab，系统字体作为后备。 */
+@font-face {
+  font-family: PSWLato;
+  src: url("{{ url_for('static', filename='fanmei-lab-v2/Lato-Regular.ttf') }}") format("truetype");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: PSWLato;
+  src: url("{{ url_for('static', filename='fanmei-lab-v2/Lato-Bold.ttf') }}") format("truetype");
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+
+/* Fit the existing Flask header and footer to the project page. */
+html, body { height: auto; margin: 0; }
+body { padding-inline: 0; }
+body > nav { padding: 16px max(4.45%, (100% - 1280px)/2); gap: 12px 24px; }
+body > nav .brand a, body > nav .nav-links a {
+  font-family: PSWLato, "Segoe UI", sans-serif; padding: 0; line-height: 1.4;
+}
+body > nav .brand a { font-size: 24px; letter-spacing: 0; }
+body > nav .nav-links { gap: 9px clamp(18px, 2.45vw, 36px); max-width: 100%; }
+body > nav .nav-links a { font-size: clamp(17px, 1.56vw, 20px); }
+body > nav .nav-links a[href="{{ url_for('projects') }}"] {
+  color: #ffe1b0; font-weight: 700; text-decoration: underline; text-underline-offset: 8px;
+}
+body > .site-footer { margin-top: 0 !important; padding: 15px 4.45% 22px; }
+body > .site-footer > .container { max-width: 1280px; padding-right: max(60px, 220px - 4.45vw) !important; flex-wrap: wrap; }
+
+#psw {
+  --ink: #272e32; --text: #424c52; --muted: #5c676d; --line: #d9dddd;
+  --gold: #805a13; --accent: #b58b41; --sand: #f1ce91; --pale: #f5f6f6;
+  --dark: #323b40; --line-dark: #606d72; --pad: clamp(20px, 2.35vw, 33px);
+  background: #fff; color: var(--ink); font: 400 18px/1.48 PSWLato,"Segoe UI",Arial,sans-serif;
+  text-align: left; overflow-wrap: break-word; isolation: isolate;
+}
+#psw *, #psw *::before, #psw *::after { box-sizing: border-box; }
+#psw [hidden], #psw .ps-phone { display: none; }
+#psw :where(figure, blockquote, article, p, dl, dd, ol, li, section) { margin: 0; padding: 0; }
+#psw h1, #psw h2, #psw h3 {
+  font-family: inherit; font-weight: 700; margin: 0; padding: 0; color: inherit;
+  line-height: 1.2; text-align: left; letter-spacing: -.018em; text-wrap: balance;
+}
+#psw h1::before, #psw h1::after, #psw h2::before, #psw h2::after,
+#psw h3::before, #psw h3::after { display: none; }
+#content #psw h1 { font-size: clamp(31px, 2.9vw, 40px) !important; }
+#content #psw #ps-title { font-size: clamp(32px, 3.2vw, 44px) !important; }
+#psw h1:focus { outline: 0; }
+#psw h2 { font-size: clamp(25px, 2.35vw, 32px); }
+#psw p { color: var(--text); text-wrap: pretty; }
+#psw a { text-decoration: none; color: var(--gold); background: transparent; font-weight: 700; }
+#psw a:hover { opacity: 1; filter: none; text-decoration: underline; text-underline-offset: 4px; }
+#psw a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#psw .ps-frame { width: min(1280px, 91.1%); margin-inline: auto; }
+#psw .ps-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 22px; }
+#psw .ps-heading a, #psw .ps-return, #psw .ps-pager a {
+  display: inline-flex; font-size: 16.5px; align-items: center; line-height: 1.3;
+}
+#psw a span[aria-hidden="true"]:not(.ps-num, .ps-go) {
+  font: 400 23px/1 "Segoe UI Symbol", Arial, sans-serif; margin-right: 9px;
+}
+#psw .ps-micro, #psw .ps-kicker, #psw .ps-index-labels, #psw .ps-count {
+  color: var(--gold); font-size: 12.5px; font-weight: 700; line-height: 1.38;
+  text-transform: uppercase; letter-spacing: .112em;
+}
+#psw .ps-kicker { display: flex; align-items: center; gap: 11px; }
+#psw .ps-kicker::before { content: ""; width: 23px; height: 2px; background: var(--accent); flex: none; }
+
+/* Overview */
+#psw .ps-intro { background: var(--pale); padding: 25px 0 28px; border-bottom: 1px solid var(--line); }
+#psw .ps-intro p, #psw .ps-area-head p { font-size: clamp(18px, 1.55vw, 21px); margin-top: 11px; }
+#psw .ps-columns { display: grid; grid-template-columns: minmax(0,54%) minmax(0,1fr) 36px; }
+#psw .ps-index-labels { color: var(--muted); padding: 20px 0 17px; }
+#psw .ps-choice {
+  position: relative; align-items: center; min-height: clamp(138px,11.8vw,165px);
+  padding-block: 16px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 400;
+}
+#psw .ps-choice:hover, #psw .ps-choice:focus-visible { background: #fcfaf6; text-decoration: none; }
+#psw .ps-choice:hover h2, #psw .ps-choice:focus-visible h2 { color: var(--gold); }
+#psw .ps-scope { padding-left: clamp(38px,4vw,54px); padding-right: clamp(26px,4vw,58px); position: relative; }
+#psw .ps-num { color: var(--gold); position: absolute; left: 0; top: .13em; font-size: 18.5px; font-weight: 700; }
+#psw .ps-choice h2 { font-size: clamp(23px,2.15vw,30px); margin-bottom: 9px; }
+#psw .ps-scope p { font-size: clamp(17px,1.45vw,19px); line-height: 1.43; }
+#psw .ps-samples { display: grid; gap: 4px; font-size: clamp(17px,1.46vw,19px); line-height: 1.32; padding-right: 9px; }
+#psw .ps-samples .ps-kicker { margin-bottom: 5px; }
+#psw strong .ps-sub { white-space: nowrap; }
+#psw .ps-sub { font-size: 16.5px; font-weight: 400; color: var(--muted); }
+#psw .ps-go { font: 400 29px/1 "Segoe UI Symbol", Arial, sans-serif; color: var(--gold); text-align: right; }
+#psw .ps-strip { padding-block: 20px; background: var(--pale); }
+#psw .ps-strip p { font-size: 17.5px; }
+#psw .ps-strip .ps-kicker { margin-bottom: 9px; }
+#psw .ps-disclaimer { border-top: 1px solid var(--line); }
+#psw .ps-disclaimer p { font-size: 16.5px; color: var(--muted); }
+
+/* Area navigation and project rows */
+#psw .ps-nav { position: sticky; top: 0; z-index: 3; background: var(--pale); border-bottom: 1px solid var(--line); }
+#psw .ps-nav .ps-frame { display: flex; justify-content: space-between; align-items: stretch; min-height: 64px; gap: 12px; }
+#psw .ps-nav a { display: flex; align-items: center; position: relative; font-size: clamp(15px,1.38vw,18px); color: var(--muted); }
+#psw .ps-nav a:hover { color: var(--gold); text-decoration: none; }
+#psw .ps-nav a[aria-current] { color: var(--ink); }
+#psw .ps-nav a[aria-current]::after { content: ""; position: absolute; bottom: -1px; inset-inline: 0; height: 3px; background: var(--accent); }
+#psw .ps-nav .ps-return { color: var(--gold); }
+#psw .ps-nav .ps-return::after { content: ""; margin-left: clamp(14px,2.15vw,31px); height: 23px; border-right: 1px solid #c7cccf; }
+#psw .ps-area-head { padding-block: clamp(23px,2.45vw,34px); border-bottom: 1px solid #d1bd94; }
+#psw .ps-area-head p { max-width: 990px; }
+#psw .ps-entry {
+  display: grid; grid-template-columns: minmax(0,1.125fr) minmax(0,1fr);
+  align-items: center; gap: clamp(33px,3.65vw,54px);
+  padding-block: clamp(26px,2.8vw,40px); scroll-margin-top: 68px;
+}
+#psw #research .ps-entry { padding-block: clamp(22px,2vw,30px); }
+#psw .ps-entry + .ps-entry { border-top: 1px solid var(--line); }
+#psw .ps-no-break { white-space: nowrap; }
+#psw .ps-meta { color: var(--muted); font-size: 16.5px; margin: 9px 0 14px; text-wrap: balance; }
+#psw .ps-copy .ps-kicker { margin-bottom: 10px; }
+#psw .ps-copy > p { font-size: clamp(17px,1.45vw,19px); }
+#psw .ps-copy .ps-result { font-size: 16.5px; margin-top: 13px; }
+#psw .ps-result b { color: var(--gold); margin-right: 12px; }
+#psw .ps-pager {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
+  align-items: center; min-height: 65px; border-top: 1px solid var(--line);
+}
+#psw .ps-pager a { min-height: 45px; width: fit-content; }
+#psw .ps-pager a:last-child { justify-self: end; text-align: right; }
+#psw .ps-pager a:last-child span[aria-hidden="true"] { margin: 0 0 0 10px; }
+#psw .ps-count { color: var(--muted); font-size: 14px; }
+
+/* Figures — no image files required */
+#psw .ps-figure {
+  container-type: inline-size; width: 100%; min-width: 0; background: #fff;
+  padding: var(--pad); border-radius: 13px; border: 1px solid #d7ddde;
+  color: var(--ink); font-size: 17px; line-height: 1.36;
+}
+#psw .ps-dark { color: white; background: var(--dark); border-color: var(--dark); }
+#psw .ps-dark .ps-micro, #psw .ps-dark dt { color: var(--sand); }
+#psw .ps-metric-row { display: grid; grid-template-columns: 44% 1fr; align-items: center; padding-bottom: 20px; }
+#psw .ps-metric-row b { font-size: clamp(16px, 4.25cqi, 21px); }
+#psw .ps-metric {
+  display: block; font-size: clamp(54px,16cqi,82px); line-height: 1;
+  margin: -7px 0 8px; letter-spacing: -.038em; color: var(--sand);
+}
+#psw .ps-docs {
+  display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: clamp(3px,1.85cqi,10px);
+  align-content: center; color: var(--sand); padding-left: 5px;
+}
+#psw .ps-docs i { aspect-ratio: .86; border: 1.35px solid; border-radius: 2px; position: relative; }
+#psw .ps-docs i::before {
+  content: ""; display: block; height: 18%; background: currentColor;
+}
+#psw .ps-docs i::after {
+  content: ""; position: absolute; left: 15%; right: 15%; bottom: 22%; height: 27%;
+  border-block: 1px solid currentColor;
+}
+#psw .ps-quality figcaption, #psw .ps-tables figcaption, #psw .ps-quote p, #psw .ps-goal {
+  padding-top: 17px; border-top: 1px solid var(--line-dark); font-size: 16.5px;
+}
+#psw .ps-quality figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-weight: 700; }
+#psw .ps-quality figcaption span { display: flex; gap: 9px; align-items: center; }
+#psw .ps-quality figcaption span::before {
+  content: "✓"; color: var(--sand); width: 21px; height: 21px; display: grid; place-items: center;
+  border-radius: 50%; border: 1.4px solid; font: bold 14px/1 Arial,sans-serif;
+}
+#psw .ps-tables .ps-metric { color: var(--gold); }
+#psw .ps-tables .ps-docs { grid-template-columns: repeat(7,minmax(0,1fr)); color: #af8742; gap: 1.48cqi 2.25cqi; }
+#psw .ps-tables .ps-docs i { aspect-ratio: 1.35; }
+#psw .ps-tables .ps-docs i::after {
+  inset: 18% 0 0; height: auto; border: 0;
+  background: linear-gradient(currentColor,currentColor) 37% center / 1px 100% no-repeat,
+              linear-gradient(currentColor,currentColor) center 48% / 100% 1px no-repeat;
+}
+#psw .ps-tables figcaption { font-weight: 700; border-top-color: var(--line); }
+#psw .ps-branch { background: #fcfbf8; }
+#psw .ps-branch-row {
+  display: grid; grid-template-columns: auto 1fr 42%; gap: 4%;
+  align-items: center; font-weight: 700; font-size: clamp(16px,3.95cqi,19px); margin-top: 24px;
+}
+#psw .ps-branch-row > b { font-size: clamp(17px,4.6cqi,22px); }
+#psw .ps-branch-row svg { width: 100%; height: 96px; stroke: var(--accent); stroke-width: 2.1; fill: none; overflow: visible; }
+#psw .ps-branch-row svg circle { fill: var(--accent); }
+#psw .ps-branch-row > div { display: grid; gap: 28px; }
+#psw .ps-branch-row .ps-micro { display: block; font-size: 11.5px; margin-bottom: 3px; }
+
+/* Engineering diagrams */
+#psw .ps-figure ol, #psw .ps-questions ol { list-style: none; }
+#psw .ps-figure ol {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); font-weight: 700;
+  font-size: clamp(14px,3.65cqi,17px); text-align: center;
+}
+#psw .ps-figure li { position: relative; }
+#psw .ps-figure svg:not(.ps-branch svg) {
+  fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+#psw .ps-figure li svg { display: block; margin: 0 auto 9px; width: 37px; height: 37px; color: var(--sand); }
+#psw .ps-flow {
+  --step: 52px; --pitch: 105px; position: relative;
+  padding: 22px 0 16px; background: #fcfbf8;
+}
+#psw .ps-flow li svg {
+  height: var(--step); width: var(--step); background: white; color: var(--ink);
+  padding: 9px; border-radius: 50%; border: 2px solid var(--accent);
+}
+#psw .ps-flow .ps-route {
+  position: absolute; inset: calc(22px + var(--step)/2) 0 auto;
+  width: 100%; height: var(--pitch); color: #ad8031; overflow: visible; pointer-events: none;
+}
+#psw .ps-route path { stroke-width: 2px; vector-effect: non-scaling-stroke; }
+#psw .ps-route .ps-pulse { opacity: 0; }
+#psw .ps-flow ol { position: relative; grid-template-rows: var(--pitch) auto; }
+#psw .ps-flow li:nth-child(4) { grid-area: 2 / 3; }
+#psw .ps-flow li:nth-child(5) { grid-area: 2 / 2; }
+#psw .ps-flow li:nth-child(6) { grid-area: 2 / 1; }
+#psw .ps-refresh figcaption { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+#psw .ps-refresh figcaption strong { font-size: 15px; text-align: right; }
+#psw .ps-refresh ol { position: relative; margin: 22px -5% 21px; }
+#psw .ps-refresh ol::after, #psw .ps-refresh ol::before {
+  position: absolute; content: "→"; left: 33.333%; top: 17px; transform: translate(-50%,-50%);
+  color: var(--sand); font: 400 30px/1 "Segoe UI Symbol",Arial,sans-serif;
+}
+#psw .ps-refresh ol::after { left: 66.667%; }
+#psw .ps-goal b { color: var(--sand); margin-right: 13px; }
+
+/* Applied research */
+#psw .ps-quote blockquote {
+  margin: 22px 0; font-size: clamp(18px,4.85cqi,23.5px); font-weight: 700; line-height: 1.4;
+}
+#psw .ps-quote mark { color: inherit; background: #f7e7c9; }
+#psw .ps-quote p { border-top-color: var(--line); font-size: 17px; }
+#psw .ps-interview { padding-bottom: 13px; }
+#psw .ps-interview dl { margin-top: 10px; }
+#psw .ps-interview dl > div { padding-block: 13px; display: grid; grid-template-columns: 24% 1fr; gap: 6px; font-size: 16.5px; }
+#psw .ps-interview dl > div + div { border-top: 1px solid var(--line-dark); }
+#psw dt { font-weight: 700; }
+
+/* Responsible AI */
+#psw .ps-review {
+  display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,1fr); align-items: start;
+  gap: clamp(38px,3.4vw,54px); padding-block: clamp(25px,2.6vw,39px);
+}
+#psw .ps-review h2 { font-size: clamp(25px,2.2vw,31px); margin-bottom: 12px; }
+#psw .ps-review dl > div { padding: 10px 0 11px 30px; position: relative; }
+#psw .ps-review dl > div::before {
+  position: absolute; left: 0; top: 22px; content: ""; width: 17px; height: 2px; background: var(--accent);
+}
+#psw .ps-review dl > div + div { border-top: 1px solid var(--line); }
+#psw .ps-review dt { font-size: 19.5px; line-height: 1.32; }
+#psw .ps-review dd { font-size: 17.5px; line-height: 1.32; margin-top: 4px; color: var(--text); }
+#psw .ps-questions { padding: var(--pad); border-radius: 13px; }
+#psw .ps-questions h2 { margin: 12px 0 22px; }
+#psw .ps-questions ol { counter-reset: ps-example; }
+#psw .ps-questions li { position: relative; padding: 19px 0 23px 42px; border-top: 1px solid var(--line-dark); }
+#psw .ps-questions li:last-child { padding-bottom: 0; }
+#psw .ps-questions li::before {
+  counter-increment: ps-example; content: counter(ps-example, decimal-leading-zero);
+  position: absolute; top: 19px; left: 0; color: var(--sand); font-weight: 700; font-size: 16.5px;
+}
+#psw .ps-questions h3 { font-size: 20.5px; line-height: 1.25; }
+#psw .ps-questions p { margin-top: 9px; font-size: 17.8px; line-height: 1.4; color: #e0e6e9; }
+
+/* Reduced motion is respected. The brief sweep follows the six pipeline stages. */
+@media (prefers-reduced-motion: no-preference) {
+  #psw .ps-go { transition: transform .18s; }
+  #psw .ps-choice:hover .ps-go { transform: translateX(4px); }
+  #psw .ps-route .ps-pulse {
+    stroke: #ebc479; stroke-dasharray: 50 1500; stroke-width: 3;
+    animation: psw-flow 4.5s linear 1;
+  }
+}
+@keyframes psw-flow {
+  0% { opacity: 0; stroke-dashoffset: 0; }
+  5%, 92% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -1320; }
+}
+@container (max-width: 420px) {
+  #psw .ps-metric-row { grid-template-columns: 42% 1fr; gap: 6px; }
+  #psw .ps-quality figcaption { flex-direction: column; }
+  #psw .ps-branch-row { grid-template-columns: 32% 1fr 44%; }
+  #psw .ps-branch-row > div { gap: 22px; }
+  #psw .ps-interview dl > div { grid-template-columns: 99px 1fr; }
+  #psw .ps-refresh ol { font-size: 14px; }
+  #psw .ps-refresh li { padding: 0 4px; }
+  #psw .ps-goal { font-size: 15px; }
+}
+@media (max-width: 1100px) {
+  body > nav { padding-block: 12px; flex-wrap: wrap; }
+  body > nav .nav-links { gap: 6px 17px; }
+  #psw .ps-index-labels, #psw .ps-choice { grid-template-columns: minmax(0,52%) minmax(0,1fr) 28px; }
+  #psw .ps-questions li { padding-left: 33px; }
+}
+@media (max-width: 930px) {
+  #psw .ps-nav .ps-wide { display: none; }
+  #psw .ps-nav .ps-phone { display: inline; }
+  #psw .ps-nav .ps-frame { min-height: 54px; }
+  #psw .ps-area-head .ps-heading { align-items: start; flex-direction: column; }
+  #psw .ps-pager { grid-template-columns: 1fr 1fr; }
+  #psw .ps-count { display: none; }
+  #psw .ps-figure { --pad: 18px; }
+}
+@media (max-width: 790px) {
+  body > nav { padding: 12px 5%; gap: 8px; }
+  body > nav .nav-links { gap: 5px 16px; justify-content: flex-start; flex-wrap: wrap; }
+  body > nav .brand a { font-size: 22px; }
+  body > nav .nav-links a { font-size: 15.5px; text-underline-offset: 4px; }
+  body > .site-footer { padding-bottom: 78px; }
+  body > .site-footer > .container { font-size: 14px; padding-inline: 0 !important; }
+  #psw .ps-frame { width: 90%; }
+  #psw .ps-index-labels { display: none; }
+  #psw .ps-intro { padding-block: 23px; }
+  #psw .ps-choice { display: block; padding-block: 23px; }
+  #psw .ps-choice:first-of-type { border-top: 0; }
+  #psw .ps-scope { padding: 0; }
+  #psw .ps-scope h2 { padding: 0 31px 0 34px; }
+  #psw .ps-scope .ps-num { font-size: 17px; }
+  #psw .ps-go { position: absolute; top: 23px; right: 0; font-size: 25px; }
+  #psw .ps-samples { margin-top: 14px; padding: 0; font-size: 16.5px; }
+  #psw .ps-samples .ps-kicker { margin-bottom: 2px; }
+  #psw .ps-kicker, #psw .ps-micro { font-size: 11.7px; }
+  #psw .ps-entry, #psw .ps-review { grid-template-columns: minmax(0,1fr); gap: 21px; }
+  #psw .ps-figure { max-width: 540px; justify-self: center; --pad: clamp(18px,5vw,28px); }
+  #psw .ps-strip p, #psw .ps-result, #psw .ps-copy .ps-result, #psw .ps-meta { font-size: 16px; }
+  #psw .ps-review dt { font-size: 18.5px; }
+  #psw .ps-review dd, #psw .ps-questions p { font-size: 17px; }
+  #psw .ps-pager a { font-size: 15px; }
+  #psw .ps-pager .ps-wide { display: none; }
+  #psw .ps-pager .ps-phone { display: inline; }
+}
+@media (max-width: 610px) {
+  #psw .ps-heading { flex-direction: column; align-items: flex-start; }
+  #psw .ps-heading a { order: -1; font-size: 15px; }
+  #psw .ps-nav .ps-frame { display: grid; grid-template-columns: auto 1fr 1fr; align-items: stretch; gap: 0 6px; }
+  #psw .ps-nav a { min-height: 44px; justify-content: center; font-size: clamp(13px,3.6vw,15px); line-height: 1.2; }
+  #psw .ps-nav .ps-return { grid-row: 1 / 3; justify-content: flex-start; }
+  #psw .ps-nav .ps-return::after { margin-left: 9px; height: 43px; }
+  #psw .ps-nav .ps-return span[aria-hidden="true"] { margin-right: 3px; font-size: 17px; }
+  #psw .ps-nav a[aria-current]::after { bottom: 1px; height: 2px; inset-inline: 4px; }
+  #psw .ps-entry { scroll-margin-top: 92px; }
+  #psw .ps-flow { --step: 44px; --pitch: 90px; }
+  #psw .ps-flow li svg { padding: 7px; }
+  #psw .ps-disclaimer p { padding-right: 38px; }
+  #psw .ps-questions li { padding-left: 30px; }
+}
+@media (max-width: 380px) {
+  #psw .ps-figure { --pad: 15px; }
+  #psw .ps-interview dl > div { grid-template-columns: 1fr; gap: 3px; }
+  #psw .ps-flow ol { font-size: 13px; }
+  #psw .ps-nav a { font-size: 12.5px; }
+  #psw .ps-branch-row { font-size: 15px; grid-template-columns: 31% 1fr 45%; }
+  #psw .ps-metric-row b { font-size: 15px; }
+}
+@media print {
+  body > nav, body > .site-footer, #psw .ps-nav, #psw .ps-pager, .fw-chat, #fma-widget, #fwChat { display: none !important; }
+  #psw [data-ps-view][hidden] { display: block !important; }
+  #psw [data-ps-view] + [data-ps-view] { break-before: page; }
+  #psw .ps-entry, #psw .ps-figure, #psw .ps-questions li, #psw .ps-choice { break-inside: avoid; }
+  #psw { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 </style>
 {% endblock %}
 
-
 {% block content %}
+{# 本文件包含完整总览和四个领域。每个片段地址都能单独分享，不增加 Flask 路由。 #}
+{% set areas = [
+  ('governance', 'Data Governance & Quality', 'Governance & Quality', 'Governance'),
+  ('engineering', 'Data Engineering & Automation', 'Engineering & Automation', 'Engineering'),
+  ('research', 'Applied Research & Methodology', 'Applied Research', 'Research'),
+  ('responsible-ai', 'Responsible AI', 'Responsible AI', 'Responsible AI')
+] %}
 
-<div class="ps-page">
+{% macro area_nav(active) -%}
+  <div class="ps-nav" role="navigation" aria-label="Areas of work">
+    <div class="ps-frame">
+      <a href="#overview" class="ps-return"><span aria-hidden="true">←</span> All areas</a>
+      {% for id, title, label, mobile in areas %}
+      <a href="#{{ id }}" aria-label="{{ title }}"{% if loop.index == active %} aria-current="page"{% endif %}>
+        <span class="ps-wide">{{ label }}</span><span class="ps-phone">{{ mobile }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+{%- endmacro %}
 
-
-  <!-- ===================================================
-       PAGE HEADER
-       =================================================== -->
-
-  <div class="ps-top">
-
-    <h1>Public Sector Projects</h1>
-
-    <span class="ps-rule" aria-hidden="true"></span>
-
-    <a href="{{ url_for('projects') }}">
-      ← All Projects
+{% macro area_bottom(active) -%}
+  {% set next_area = areas[active % (areas|length)] %}
+  <div class="ps-pager ps-frame" role="navigation" aria-label="More areas of work">
+    <a href="#overview"><span aria-hidden="true">←</span> All areas<span class="ps-wide">&nbsp;of work</span></a>
+    <span class="ps-count">Area {{ active }} / {{ areas|length }}</span>
+    <a href="#{{ next_area[0] }}" aria-label="Next area, {{ next_area[1] }}">
+      <span class="ps-wide">{{ next_area[1] }}</span><span class="ps-phone">{{ next_area[3] }}</span>
+      <span aria-hidden="true">→</span>
     </a>
-
   </div>
+{%- endmacro %}
 
-
-  <!-- 页面介绍 -->
-
-  <p class="ps-intro">
-
-    My work in Canada’s federal public service brings
-    together data governance, data engineering and
-    applied research. I design data quality frameworks,
-    develop automated data pipelines, apply AI to survey
-    research and advise on the responsible use of AI
-    in the workplace.
-
-  </p>
-
-
-  <!-- ===================================================
-       FEATURED PROJECTS
-       =================================================== -->
-
-  <div class="ps-featured">
-
-
-    <!-- ===============================================
-         PROJECT 01 — DATA QUALITY
-         =============================================== -->
-
-    <article class="ps-panel ps-card">
-
-      <div class="ps-label">
-        Data Governance · Pilot Lead
-      </div>
-
-      <h2>Data Quality Assessment Framework</h2>
-
-      <p>
-        I led a six-person team in piloting a data
-        quality framework. I translated public-sector
-        guidelines into checks analysts could repeat
-        and program teams could interpret.
-      </p>
-
-
-      <!-- 数字成果 -->
-
-      <div class="ps-stats">
-
-        <div>
-          <b>27</b>
-
-          <span>
-            Reusable<br>
-            indicators
-          </span>
+<div id="psw">
+  <!-- 00 · 总览。调整标题、项目名或介绍时，也可以在下面对应的领域中同步修改。 -->
+  <section data-ps-view id="overview" aria-labelledby="ps-title">
+    <div class="ps-intro">
+      <div class="ps-frame">
+        <div class="ps-heading">
+          <h1 id="ps-title" tabindex="-1">Selected Public Sector Work</h1>
+          <a href="{{ url_for('projects') }}"><span aria-hidden="true">←</span> All Projects</a>
         </div>
+        <p>These examples draw on my project and advisory work in Canada’s federal public service.</p>
+      </div>
+    </div>
+    <div class="ps-frame">
+      <div class="ps-columns ps-index-labels">
+        <span>Areas of work</span><span>Selected examples</span>
+      </div>
 
-        <i aria-hidden="true"></i>
-
-        <div>
-          <b>6</b>
-
-          <span>
-            Pilot team<br>
-            members
-          </span>
+      <a class="ps-columns ps-choice" href="#governance" aria-labelledby="ps-name-1">
+        <div class="ps-scope">
+          <span class="ps-num" aria-hidden="true">01</span>
+          <h2 id="ps-name-1">{{ areas[0][1] }}</h2>
+          <p>I led a six-person pilot that developed 27 data quality indicators. I also help teams agree on data definitions and responsibilities.</p>
         </div>
-
-      </div>
-
-
-      <!-- 项目详情按钮 -->
-
-      <button
-        type="button"
-        class="ps-toggle"
-        aria-controls="ps-quality"
-        hidden>
-
-        How we defined the measures
-
-      </button>
-
-    </article>
-
-
-    <!-- PROJECT 01 展开详情 -->
-
-    <section
-      id="ps-quality"
-      class="ps-panel ps-more ps-body">
-
-      <h3>How we defined the measures</h3>
-
-      <p>
-        <strong>What counts as a duplicate?</strong>
-        Two records can describe the same case at
-        different stages. I worked with program staff
-        and data owners to clarify what each measure
-        should count.
-      </p>
-
-      <p>
-        Drawing on established public-sector data quality
-        guidance, I developed a framework combining
-        quantitative indicators and qualitative assessments.
-      </p>
-
-      <p>
-        I wrote step-by-step measurement instructions,
-        assessment templates and an issue log. For each
-        finding, I explained what it affected, why it
-        mattered and what decision the program team
-        needed to make.
-      </p>
-
-    </section>
-
-
-    <!-- ===============================================
-         PROJECT 02 — DATA ENGINEERING AND AUTOMATION
-         =============================================== -->
-
-    <article class="ps-panel ps-card">
-
-      <div class="ps-label">
-
-        Data Engineering &amp; Automation
-
-        <button
-          type="button"
-          class="ps-motion"
-          aria-label="Pause animation"
-          hidden>Ⅱ</button>
-
-      </div>
-
-      <h2>Configuration-Driven Data Pipeline</h2>
-
-      <p>
-        I designed and piloted a Python pipeline that
-        automates data processing from extraction to
-        upload. Teams can change supported business
-        rules in YAML without editing the Python code.
-      </p>
-
-
-      <!-- 六个完整的数据处理阶段 -->
-
-      <ol
-        class="ps-flow"
-        aria-label="Data processing stages">
-
-        <li>Extract</li>
-
-        <li>Clean</li>
-
-        <li>Transform</li>
-
-        <li>DQ Checks</li>
-
-        <li>Validate</li>
-
-        <li>Upload</li>
-
-      </ol>
-
-
-      <!-- 项目详情按钮 -->
-
-      <button
-        type="button"
-        class="ps-toggle"
-        aria-controls="ps-pipeline"
-        hidden>
-
-        Architecture &amp; Automation
-
-      </button>
-
-    </article>
-
-
-    <!-- PROJECT 02 展开详情 -->
-
-    <section
-      id="ps-pipeline"
-      class="ps-panel ps-more ps-body">
-
-      <h3>Architecture &amp; Automation</h3>
-
-      <p>
-        <strong>End-to-End Automation.</strong>
-        I designed an integrated workflow covering
-        data extraction, cleaning, transformation,
-        data quality checks, final validation and
-        upload for downstream reporting.
-      </p>
-
-      <p>
-        <strong>Configuration-Driven Architecture.</strong>
-        I developed a reusable Python transformation
-        engine supported by YAML configurations and
-        a domain-specific language (DSL). Analysts
-        can define variables, calculations, data
-        contracts and validation rules through
-        configuration files.
-      </p>
-
-      <p>
-        <strong>Data Quality &amp; Validation.</strong>
-        The pipeline checks transformed records for
-        quality issues, then validates the final dataset
-        against reporting requirements before upload.
-      </p>
-
-      <p>
-        <strong>Reusability &amp; Scalability.</strong>
-        I documented the implementation for other
-        teams and am adapting the pilot for a second
-        team’s Power BI reporting workflow.
-      </p>
-
-    </section>
-
-  </div>
-
-
-  <!-- ===================================================
-       ADDITIONAL PROJECTS
-       =================================================== -->
-
-  <section
-    class="ps-panel ps-list"
-    aria-label="Additional projects">
-<!-- ===============================================
-     PUBLIC SERVICE EMPLOYEE SURVEY ANALYSIS
-     =============================================== -->
-
-<details id="pses-rtra">
-
-  <summary>
-
-    <span>
-      Public Service Employee Survey Analysis
-    </span>
-
-    <small>
-      SAS · RTRA · 35 statistical tables
-    </small>
-
-  </summary>
-
-  <div class="ps-body">
-
-    <p>
-      I led an analysis of the Public Service Employee
-      Survey (PSES) for colleagues working on official
-      languages. I submitted SAS programs through
-      Statistics Canada’s Real Time Remote Access
-      (RTRA) system and validated the results.
-    </p>
-
-    <p>
-      <strong>
-        How could rounding affect the results?
-      </strong>
-
-      I consulted Statistics Canada and developed
-      SAS code to account for the potential loss
-      of precision when working with rounded counts.
-    </p>
-
-    <p>
-      My report included
-      <strong>35 statistical tables</strong>,
-      each with a written interpretation.
-
-      I also wrote a step-by-step guide with SAS
-      examples, trained colleagues and shared the
-      approach with another team.
-    </p>
-
-  </div>
-
-</details>
-
-    <!-- ===============================================
-         PROJECT 03 — WORKFORCE DATA INTEGRATION
-         =============================================== -->
-
-    <details>
-
-      <summary>
-
-        <span>
-          Workforce Data Integration &amp; Reporting
-        </span>
-
-        <small>
-          SQL · SAS · Power BI
-        </small>
-
-      </summary>
-
-      <div class="ps-body">
-
-        <p>
-          <strong>
-            Which team should a report show when someone
-            changes jobs mid-month?
-          </strong>
-
-          The answer depends on the reporting date and
-          which assignment was active then.
-        </p>
-
-        <p>
-          I investigated discrepancies across reporting
-          systems by examining how data sources,
-          effective dates and historical organizational
-          structures were combined.
-        </p>
-
-        <p>
-          I compared how Power BI and SAS selected and
-          matched records. I am testing revised SQL
-          against existing reports and reviewing
-          exceptions with reporting colleagues.
-        </p>
-
-      </div>
-
-    </details>
-
-
-    <!-- ===============================================
-         PROJECT 04 — DATA STEWARDSHIP
-         =============================================== -->
-
-    <details>
-
-      <summary>
-
-        <span>
-          Data Stewardship Across Programs
-        </span>
-
-        <small>
-          Definitions · Data Ownership
-        </small>
-
-      </summary>
-
-      <div class="ps-body">
-
-        <p>
-          Two programs can use the same term for
-          different stages of a process.
-        </p>
-
-        <p>
-          For a workforce placement project, I mapped
-          what each program records, who maintains
-          the data and how teams share information.
-        </p>
-
-        <p>
-          The goal is to identify which definitions
-          and responsibilities need agreement before
-          teams can combine data and compare results
-          across programs.
-        </p>
-
-      </div>
-
-    </details>
-
-
-    <!-- ===============================================
-         PROJECT 05 — SURVEY RESEARCH
-         =============================================== -->
-
-    <details>
-
-      <summary>
-
-        <span>
-          Survey Research &amp; AI-Assisted Text Analysis
-        </span>
-
-        <small>
-          Sampling · Qualitative Methods
-        </small>
-
-      </summary>
-
-      <div class="ps-body">
-
-        <p>
-          I design sampling strategies and advise
-          teams on questionnaire design, measurement
-          and survey methodology.
-        </p>
-
-        <p>
-          For a workplace well-being survey,
-          I developed a method to analyse open-ended
-          responses using BERTopic and generative AI.
-        </p>
-
-        <p>
-          <strong>
-            Does a theme reflect what people actually wrote?
-          </strong>
-
-          I compare suggested themes with the original
-          comments and use human review to check for
-          missing context or misleading interpretations.
-        </p>
-
-      </div>
-
-    </details>
-
-
-    <!-- ===============================================
-         PROJECT 06 — RESPONSIBLE AI
-         =============================================== -->
-
-    <details>
-
-      <summary>
-
-        <span>
-          Responsible AI &amp; Automation Reviews
-        </span>
-
-        <small>
-          Workforce Impacts · Human Oversight
-        </small>
-
-      </summary>
-
-      <div class="ps-body">
-
-        <p>
-          I review impact assessments for proposed
-          AI and automation tools from a workforce
-          perspective.
-        </p>
-
-        <p>
-          My review considers potential workforce
-          impacts, employee data and privacy,
-          organizational readiness, validation,
-          human oversight and responsible use.
-        </p>
-
-        <p>
-          I examine what information a tool needs,
-          how teams will validate its outputs and
-          who can intervene when a result looks wrong.
-        </p>
-
-      </div>
-
-    </details>
-
-
-    <!-- ===============================================
-         PROJECT 07 — AI LANGUAGE-LEARNING HUB
-         =============================================== -->
-
-    <details>
-
-      <summary>
-
-        <span>
-          AI Language-Learning Hub
-        </span>
-
-        <small>
-          2025 Cross-Agency Challenge · Semifinalist
-        </small>
-
-      </summary>
-
-      <div class="ps-body">
-
-        <p>
-          As the sole developer on a cross-agency team,
-          I built a Python and Flask prototype for
-          language learning and assessment.
-        </p>
-
-        <p>
-          The application included timed practice,
-          rule-based scoring, review of incorrect
-          answers and interactive performance dashboards.
-        </p>
-
-        <p>
-          I implemented the application using Python,
-          Flask, pandas, Matplotlib and Chart.js,
-          and deployed the prototype on Render.
-        </p>
-
-        <p>
-          Our team reached the semifinals of the
-          2025 Public Service Data/AI Challenge.
-        </p>
-
-      </div>
-
-    </details>
-
+        <div class="ps-samples">
+          <span class="ps-kicker">Individual projects</span>
+          <strong>Data Quality Assessment Framework</strong>
+          <strong>Data Stewardship Across Programs</strong>
+        </div>
+        <span class="ps-go" aria-hidden="true">→</span>
+      </a>
+
+      <a class="ps-columns ps-choice" href="#engineering" aria-labelledby="ps-name-2">
+        <div class="ps-scope">
+          <span class="ps-num" aria-hidden="true">02</span>
+          <h2 id="ps-name-2">{{ areas[1][1] }}</h2>
+          <p>I build reusable data pipelines and automate the steps teams use to prepare workforce data.</p>
+        </div>
+        <div class="ps-samples">
+          <span class="ps-kicker">Individual projects</span>
+          <strong>Configuration-Driven Data Pipeline</strong>
+          <strong>Automating Workforce Data Integration</strong>
+        </div>
+        <span class="ps-go" aria-hidden="true">→</span>
+      </a>
+
+      <a class="ps-columns ps-choice" href="#research" aria-labelledby="ps-name-3">
+        <div class="ps-scope">
+          <span class="ps-num" aria-hidden="true">03</span>
+          <h2 id="ps-name-3">{{ areas[2][1] }}</h2>
+          <p>I lead qualitative analysis, conduct interviews and advise teams on survey design and statistical methods.</p>
+        </div>
+        <div class="ps-samples">
+          <span class="ps-kicker">Selected research</span>
+          <strong>Workplace Well-Being · Qualitative Analysis</strong>
+          <strong>Operational Preparedness · Interview Study</strong>
+          <strong>Public Service Employee Survey (PSES) <span class="ps-sub">· Earlier work</span></strong>
+        </div>
+        <span class="ps-go" aria-hidden="true">→</span>
+      </a>
+
+      <a class="ps-columns ps-choice" href="#responsible-ai" aria-labelledby="ps-name-4">
+        <div class="ps-scope">
+          <span class="ps-num" aria-hidden="true">04</span>
+          <h2 id="ps-name-4">{{ areas[3][1] }}</h2>
+          <p>I review AI proposals from an HR perspective, focusing on how they affect employees and how their data are used.</p>
+        </div>
+        <div class="ps-samples">
+          <span class="ps-kicker">Ongoing responsibility</span>
+          <strong>AIAA Reviews</strong>
+          <span class="ps-sub">Workforce impacts · Employee data · Human oversight</span>
+        </div>
+        <span class="ps-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="ps-strip ps-disclaimer">
+      <p class="ps-frame">I describe this work in a personal capacity. I omit internal system names, operational data and unpublished findings.</p>
+    </div>
   </section>
 
+  <!-- 01 · Data Governance & Quality -->
+  <section data-ps-view id="governance" aria-labelledby="ps-gov-title">
+    {{ area_nav(1) }}
+    <div class="ps-frame">
+      <div class="ps-area-head">
+        <h1 id="ps-gov-title" tabindex="-1">{{ areas[0][1] }}</h1>
+        <p>I work with data owners and program teams to define what a measure counts, who maintains the data and how to interpret a quality issue.</p>
+      </div>
+      <article class="ps-entry" id="ps-quality" aria-labelledby="ps-dq-title">
+        <div class="ps-copy">
+          <div class="ps-kicker">Selected project</div>
+          <h2 id="ps-dq-title">Data Quality Assessment Framework</h2>
+          <div class="ps-meta">Pilot lead · Six-person team · 2025–2026</div>
+          <p>I led a pilot that translated public-sector guidelines into 27 reusable indicators. I worked with program staff and data owners to clarify what each measure should count.</p>
+          <p class="ps-result"><b>Deliverables</b> Measurement instructions, assessment templates and an issue log</p>
+        </div>
+        <figure class="ps-figure ps-dark ps-quality">
+          <div class="ps-metric-row">
+            <div><strong class="ps-metric">27</strong><b>reusable indicators</b></div>
+            <div class="ps-docs" aria-hidden="true">
+              {% for i in range(27) %}<i></i>{% endfor %}
+            </div>
+          </div>
+          <figcaption><span>Quantitative checks</span><span>Qualitative assessments</span></figcaption>
+        </figure>
+      </article>
+      <article class="ps-entry" id="stewardship" aria-labelledby="ps-steward-title">
+        <div class="ps-copy">
+          <div class="ps-kicker">Selected project</div>
+          <h2 id="ps-steward-title">Data Stewardship Across Programs</h2>
+          <div class="ps-meta">Data mapping · Workforce placement</div>
+          <p>For a workforce placement project, I mapped what each program records, who maintains the data and how teams share it. I looked for terms that might refer to different events across programs.</p>
+          <p class="ps-result"><b>Focus</b> Definitions and ownership across program boundaries</p>
+        </div>
+        <figure class="ps-figure ps-branch">
+          <figcaption class="ps-micro">Illustrative example</figcaption>
+          <div class="ps-branch-row">
+            <b>Placement date</b>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 50 C44 50 42 12 96 12 M0 50 C44 50 42 88 96 88"/>
+              <circle cx="96" cy="12" r="4"/><circle cx="96" cy="88" r="4"/>
+            </svg>
+            <div>
+              <div><span class="ps-micro">Program A</span>Offer accepted</div>
+              <div><span class="ps-micro">Program B</span>First day of work</div>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </div>
+    <div class="ps-strip">
+      <div class="ps-frame">
+        <div class="ps-kicker">Ongoing responsibilities</div>
+        <p>I support database schema migrations by comparing source and target tables to check that the data remain consistent.</p>
+      </div>
+    </div>
+    {{ area_bottom(1) }}
+  </section>
 
-  <!-- ===================================================
-       CONFIDENTIALITY NOTE
-       =================================================== -->
+  <!-- 02 · Data Engineering & Automation -->
+  <section data-ps-view id="engineering" aria-labelledby="ps-eng-title">
+    {{ area_nav(2) }}
+    <div class="ps-frame">
+      <div class="ps-area-head">
+        <h1 id="ps-eng-title" tabindex="-1">{{ areas[1][1] }}</h1>
+        <p>I turn manual data preparation into repeatable workflows. I translate business rules into Python and SQL, then test the results against existing processes.</p>
+      </div>
+      <article class="ps-entry" id="ps-pipeline" aria-labelledby="ps-engine-title">
+        <div class="ps-copy">
+          <div class="ps-kicker">Selected project</div>
+          <h2 id="ps-engine-title"><span class="ps-no-break">Configuration-Driven</span> Data Pipeline</h2>
+          <div class="ps-meta">Pipeline design and development · Python · YAML</div>
+          <p>I built and piloted a six-stage data pipeline. Analysts can change supported calculations and validation rules in YAML without editing the Python engine.</p>
+          <p class="ps-result"><b>Next step</b> Adapting the pilot for a second team’s Power BI reports</p>
+        </div>
+        <figure class="ps-figure ps-flow" aria-label="Six stages in the data pipeline">
+          <svg class="ps-route" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ps-wire" d="M100 0 H548 Q573 0 573 24 V86 Q573 110 548 110 H100"/>
+            <path class="ps-pulse" d="M100 0 H548 Q573 0 573 24 V86 Q573 110 548 110 H100"/>
+            <path d="M192 -5l8 5 -8 5 M392 -5l8 5 -8 5 M567 51l6 8 6-8 M408 105l-8 5 8 5 M208 105l-8 5 8 5"/>
+          </svg>
+          <ol>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v17a11 4 0 0 0 22 0V7M5 15a11 4 0 0 0 22 0"/></svg>
+              <span>Extract</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3c0 8-3 11-10 11 7 0 10 3 10 11 0-8 3-11 10-11-7 0-10-3-10-11ZM24 18v11m-5.5-5.5h11M24 3v6m-3-3h6"/></svg>
+              <span>Clean</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h9c6 0 4 16 10 16h5m-4-4 4 4-4 4M4 24h7c2 0 3-2 4-5M18 13c1-3 2-5 5-5h5m-4-4 4 4-4 4"/></svg>
+              <span>Transform</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9.5"/><path d="m20 20 8 8M9 13l3 3 5-6"/></svg>
+              <span>DQ Checks</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 6 12 11 14 5-2 11-7 11-14V7L16 3Zm-5 12 4 4 7-8"/></svg>
+              <span>Validate</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 21V4m-7 7 7-7 7 7M4 19v8h24v-8"/></svg>
+              <span>Upload</span>
+            </li>
+          </ol>
+        </figure>
+      </article>
+      <article class="ps-entry" id="workforce" aria-labelledby="ps-workforce-title">
+        <div class="ps-copy">
+          <div class="ps-kicker">Automation in progress</div>
+          <h2 id="ps-workforce-title">Automating Workforce Data Integration</h2>
+          <div class="ps-meta">SQL development and validation · SAS · Power BI · 2026</div>
+          <p>I translated the rules for matching employees to organizational units into SQL. I am testing whether Power BI can use those rules to refresh the dashboard with fewer manual lookups and corrections.</p>
+          <p class="ps-result"><b>Validation</b> I compare the results with SAS outputs and investigate differences.</p>
+        </div>
+        <figure class="ps-figure ps-dark ps-refresh">
+          <figcaption><span class="ps-micro">Target workflow</span><strong>Testing SQL rules</strong></figcaption>
+          <ol>
+            <li><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="7" rx="11" ry="4"/><path d="M5 7v17a11 4 0 0 0 22 0V7M5 15a11 4 0 0 0 22 0"/></svg>Source refresh</li>
+            <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h9c6 0 4 16 10 16h5m-4-4 4 4-4 4M4 24h7c2 0 3-2 4-5M18 13c1-3 2-5 5-5h5m-4-4 4 4-4 4"/></svg>SQL matching</li>
+            <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 29h28"/><path fill="currentColor" stroke="none" d="M4 25V15h6v10Zm9 0V9h6v16Zm9 0V3h6v22Z"/></svg>Power BI refresh</li>
+          </ol>
+          <div class="ps-goal"><b>Goal</b> Limit manual work to records that need review.</div>
+        </figure>
+      </article>
+    </div>
+    <div class="ps-strip">
+      <div class="ps-frame">
+        <div class="ps-kicker">Ongoing responsibilities</div>
+        <p>I prepare weekly reports, check the underlying data and document how changes to source fields affect the results.</p>
+      </div>
+    </div>
+    {{ area_bottom(2) }}
+  </section>
 
-  <p class="ps-note">
+  <!-- 03 · Applied Research & Methodology -->
+  <section data-ps-view id="research" aria-labelledby="ps-research-title">
+    {{ area_nav(3) }}
+    <div class="ps-frame">
+      <div class="ps-area-head">
+        <h1 id="ps-research-title" tabindex="-1">{{ areas[2][1] }}</h1>
+        <p>I use interviews, thematic analysis and statistical methods to study workplace issues. I also advise teams on sampling, questionnaire design and how to interpret survey findings.</p>
+      </div>
+      <article class="ps-entry" id="text-analysis" aria-labelledby="ps-text-title">
+        <div class="ps-copy">
+          <div class="ps-kicker">Current research</div>
+          <h2 id="ps-text-title">Qualitative Analysis of Employee Feedback</h2>
+          <div class="ps-meta">Qualitative analysis lead · Workplace well-being survey</div>
+          <p>I lead the analysis of open-ended responses about employee well-being. I designed a method that combines BERTopic and generative AI with human review of the original comments.</p>
+          <p class="ps-result"><b>Focus</b> Checking that proposed themes preserve what respondents meant</p>
+        </div>
+        <figure class="ps-figure ps-quote">
+          <figcaption class="ps-micro">Fictional survey comment</figcaption>
+          <blockquote>“The new schedule helps me plan, <mark>but my shifts still change at short notice.”</mark></blockquote>
+          <p>What would a theme of “better planning” miss?</p>
+        </figure>
+      </article>
+      <article class="ps-entry" id="preparedness" aria-labelledby="ps-interview-title">
+        <div class="ps-copy">
+          <div class="ps-kicker">Interview study</div>
+          <h2 id="ps-interview-title">Operational Preparedness Review</h2>
+          <div class="ps-meta">Co-lead · Qualitative research</div>
+          <p>I co-led a study of how teams prepared for a service disruption. I interviewed senior managers across regions and branches and co-authored a report on communication and contingency planning.</p>
+        </div>
+        <figure class="ps-figure ps-dark ps-interview">
+          <figcaption class="ps-micro">Interview study</figcaption>
+          <dl>
+            <div><dt>Participants</dt><dd>Senior managers across regions and branches</dd></div>
+            <div><dt>Topics</dt><dd>Preparedness and communication</dd></div>
+            <div><dt>Output</dt><dd>Joint report on planning for disruptions</dd></div>
+          </dl>
+        </figure>
+      </article>
+      <article class="ps-entry" id="pses-rtra" aria-labelledby="ps-pses-title">
+        <div class="ps-copy">
+          <div class="ps-kicker">Earlier research</div>
+          <h2 id="ps-pses-title">Public Service Employee Survey (PSES)</h2>
+          <div class="ps-meta">Analysis lead · Official languages · SAS · RTRA</div>
+          <p>I led an analysis for colleagues working on official languages. I consulted Statistics Canada about rounding, developed SAS code to account for it and wrote an interpretation for each of 35 statistical tables.</p>
+          <p class="ps-result"><b>Knowledge sharing</b> A practical SAS guide and training for colleagues</p>
+        </div>
+        <figure class="ps-figure ps-tables">
+          <div class="ps-metric-row">
+            <div><strong class="ps-metric">35</strong><b>statistical tables</b></div>
+            <div class="ps-docs" aria-hidden="true">
+              {% for i in range(35) %}<i></i>{% endfor %}
+            </div>
+          </div>
+          <figcaption>One written interpretation for every table</figcaption>
+        </figure>
+      </article>
+    </div>
+    <div class="ps-strip">
+      <div class="ps-frame">
+        <div class="ps-kicker">Other research</div>
+        <p>I also led a thematic analysis of workplace accommodation survey responses and analysed trends in exit surveys.</p>
+      </div>
+    </div>
+    {{ area_bottom(3) }}
+  </section>
 
-    I describe these projects in a personal capacity.
-    Internal system names, operational data and
-    unpublished findings are omitted.
-
-  </p>
-
+  <!-- 04 · Responsible AI — HR review responsibilities and hypothetical examples -->
+  <section data-ps-view id="responsible-ai" aria-labelledby="ps-ai-title">
+    {{ area_nav(4) }}
+    <div class="ps-frame">
+      <div class="ps-area-head">
+        <div class="ps-heading">
+          <h1 id="ps-ai-title" tabindex="-1">{{ areas[3][1] }}</h1>
+          <div class="ps-kicker">Ongoing responsibility · AIAA reviews</div>
+        </div>
+        <p>I review the human resources aspects of Algorithmic Impact and Alignment Assessment (AIAA) submissions. I provide written feedback on how proposed AI tools could affect employees and how their data would be used.</p>
+      </div>
+      <div class="ps-review">
+        <div>
+          <h2>What I review</h2>
+          <dl>
+            <div>
+              <dt>Workforce impacts</dt>
+              <dd>Changes to day-to-day tasks, managers’ workloads and how employee performance is assessed.</dd>
+            </div>
+            <div>
+              <dt>Employee data and privacy</dt>
+              <dd>What employee information the tool needs, who can access it and how it could be used.</dd>
+            </div>
+            <div>
+              <dt>Training and readiness</dt>
+              <dd>What employees and managers need to learn before using the tool in their work.</dd>
+            </div>
+            <div>
+              <dt>Validation</dt>
+              <dd>How teams check AI outputs against reliable sources and identify errors.</dd>
+            </div>
+            <div>
+              <dt>Human oversight</dt>
+              <dd>Who can question a result, correct it or stop it from influencing a decision.</dd>
+            </div>
+            <div>
+              <dt>Clear communication</dt>
+              <dd>How teams explain the tool’s purpose and limitations to the people affected.</dd>
+            </div>
+          </dl>
+        </div>
+        <aside class="ps-dark ps-questions" aria-labelledby="ps-questions-title">
+          <div class="ps-micro">Hypothetical examples</div>
+          <h2 id="ps-questions-title">Questions I would ask</h2>
+          <ol>
+            <li>
+              <h3>AI writing assistant</h3>
+              <p>Could a manager use an employee’s prompts in a performance review? What are employees told about that possibility?</p>
+            </li>
+            <li>
+              <h3>Workload allocation</h3>
+              <p>If the tool repeatedly assigns the most complex cases to the same employees, who would notice and who could redistribute the work?</p>
+            </li>
+            <li>
+              <h3>AI-generated summaries</h3>
+              <p>If a summary leaves out a key detail, can the reviewer check the original record and correct the summary before anyone acts on it?</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+    {{ area_bottom(4) }}
+  </section>
 </div>
 
-
-<!-- =====================================================
-     INTERACTIVE PROJECT DETAILS
-     ===================================================== -->
-
 <script>
+/* 使用原生片段链接。禁用 JavaScript 时仍可连续浏览全部内容。 */
+(function () {
+  'use strict';
+  const root = document.getElementById('psw');
+  const views = Array.from(root.querySelectorAll('[data-ps-view]'));
+  const overview = views[0];
+  const baseTitle = document.title;
 
-(() => {
+  function showView(onNavigation) {
+    const target = document.getElementById(location.hash.slice(1));
+    const section = target && root.contains(target) && target.closest('[data-ps-view]');
+    const active = section || overview;
+    for (const view of views) view.hidden = view !== active;
 
-  const page = document.querySelector('.ps-page');
+    const heading = active.querySelector('h1');
+    document.title = active === overview ? baseTitle : heading.textContent + ' — ' + baseTitle;
 
-  const buttons = page.querySelectorAll('.ps-toggle');
-
-
-  /* 控制项目详情展开和收起 */
-
-  function setOpen(button, open) {
-
-    const panel = document.getElementById(
-      button.getAttribute('aria-controls')
-    );
-
-    panel.hidden = !open;
-
-    button.setAttribute(
-      'aria-expanded',
-      String(open)
-    );
-
+    if (section && target !== active) {
+      // 支持原来保存的项目锚点，例如 #ps-quality、#ps-pipeline 和 #pses-rtra。
+      target.scrollIntoView({block: 'start'});
+    } else if (onNavigation || section) {
+      window.scrollTo(0, 0);
+    }
+    if (onNavigation && (!section || target === active)) {
+      heading.focus({preventScroll: true});
+    }
   }
-
-
-  /* 默认隐藏详情 */
-
-  buttons.forEach(button => {
-
-    button.hidden = false;
-
-    setOpen(button, false);
-
-
-    /* 一次展开一个重点项目 */
-
-    button.addEventListener('click', () => {
-
-      const open =
-        button.getAttribute('aria-expanded') !== 'true';
-
-      buttons.forEach(item => {
-
-        setOpen(
-          item,
-          item === button && open
-        );
-
-      });
-
-    });
-
+  showView(false);
+  window.addEventListener('hashchange', function () { showView(true); });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) showView(false);
   });
-
-
-  /* 控制金色流光动画 */
-
-  const motion = page.querySelector('.ps-motion');
-
-  const flow = page.querySelector('.ps-flow');
-
-  motion.hidden = false;
-
-  motion.addEventListener('click', () => {
-
-    const paused = flow.classList.toggle('paused');
-
-    motion.textContent = paused ? '▶' : 'Ⅱ';
-
-    motion.setAttribute(
-      'aria-label',
-      paused ? 'Resume animation' : 'Pause animation'
-    );
-
+  root.addEventListener('click', function (event) {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor && anchor.hash === location.hash && !event.metaKey && !event.ctrlKey &&
+        !event.shiftKey && !event.altKey && !event.defaultPrevented) {
+      event.preventDefault();
+      showView(true);
+    }
   });
-
 })();
-
 </script>
-
 {% endblock %}
+
