@@ -760,11 +760,114 @@
 
   }
 
+  /* Graduate research — 桌面端与学位并排，窄屏下移至校名后 */
+  .fw-education .ed-graduate {
+    grid-template-columns: clamp(8rem, 12vw, 12rem) minmax(13rem, 24%) minmax(0, 1fr);
+  }
+  .ed-study {
+    min-width: 0;
+    border-left: 2px solid #d4b270;
+    padding-left: clamp(1rem, 1.8vw, 2rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .ed-doctoral {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(3.9rem, 5.6vw, 5.6rem);
+    align-items: center;
+    column-gap: clamp(.85rem, 1.5vw, 1.6rem);
+  }
+  .ed-eyebrow {
+    display: block;
+    color: #845a13;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .095em;
+    text-transform: uppercase;
+    margin-bottom: .35rem;
+  }
+  .ed-published, .ed-field {
+    color: #555f66;
+    font-size: .96rem;
+  }
+  .ed-work {
+    display: block;
+    margin: .14rem 0 .25rem;
+    color: #262d32;
+    font: 400 clamp(1.11rem, 1.37vw, 1.38rem)/1.36 Georgia, "Times New Roman", serif;
+    text-wrap: pretty;
+  }
+  .ed-book-link {
+    display: inline-block;
+    color: #805611;
+    font-weight: 700;
+    font-size: .94rem;
+    text-decoration: none;
+    text-underline-offset: .24em;
+    margin-top: .18rem;
+  }
+  .ed-book-link:hover, .ed-book-link:focus-visible { text-decoration: underline; }
+  .ed-book-link:focus-visible { outline: 2px solid #91651b; outline-offset: 3px; }
+  .ed-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 3px 10px #13233125;
+  }
+  @media (max-width: 58rem) {
+    .fw-education .ed-graduate { grid-template-columns: 7rem minmax(0, 1fr); }
+    .ed-study { grid-column: 2; padding-left: .95rem; }
+    .ed-graduate .ed-logo { grid-row: 1 / span 2; }
+  }
+  @media (max-width: 36rem) {
+    .fw-education .ed-graduate { grid-template-columns: 1fr; }
+    .ed-study { grid-column: 1; }
+    .ed-graduate .ed-logo { grid-row: auto; }
+    .ed-doctoral { grid-template-columns: minmax(0, 1fr) 3.45rem; }
+  }
+  @media (max-width: 24rem) {
+    .ed-doctoral { grid-template-columns: 1fr; }
+    .ed-book-thumbnail { display: none; }
+  }
+  .fw-education .ed-book-link, .fw-education .ed-book-thumbnail { background: transparent; }
+  .fw-education .ed-book-link:hover { filter: none; opacity: 1; }
+  .ed-article { margin-top: .52rem; }
+  .ed-article summary {
+    cursor: pointer;
+    width: fit-content;
+    font-weight: 700;
+    font-size: .94rem;
+    color: #805611;
+    list-style: none;
+  }
+  .ed-article summary::-webkit-details-marker { display: none; }
+  .ed-article summary::after { content: " +"; margin-left: .2em; }
+  .ed-article[open] summary::after { content: " −"; }
+  .ed-article summary:hover { text-decoration: underline; text-underline-offset: .24em; }
+  .ed-article p { margin: .45rem 0 0; line-height: 1.5; font-size: .96rem; color: #404a51; }
+  .fw-education .ed-toggle { padding-right: .32rem; }
+  .fw-education .ed-count { flex-wrap: wrap; gap: .22rem .7rem; }
+  .fw-education .ed-actions.has-meter { grid-template-columns: minmax(0, 1fr) auto; }
+  .fw-education .ed-count strong { line-height: 1.35; }
+  @media (max-width: 36rem) {
+    .fw-education .ed-actions.has-meter { display: flex; flex-wrap: wrap; justify-content: space-between; }
+    .fw-education .ed-count strong { gap: 5px !important; font-size: 1rem !important; }
+    body > nav { padding: .8rem 1rem; }
+    body > nav .nav-links { gap: .45rem .9rem; padding: 0; }
+    body > nav .nav-links a { font-size: 1rem; }
+  }
 </style>
 {% endblock %}
 
 
 {% block content %}
+
+{# 论文原题确认后，只需在下面的英文双引号中填入原题。保留空值时，页面明确区分研究主题和出版物。 #}
+{% set doctoral_title = "" %}
+{% set masters_title = "Genetically Modified Food: Risks to Public Health, the Environment, and Global Food Security" %}
+{% set book_title = "Affirmative Action – The Historical Development and Social Influence of Preferential Policies for Ethnic Minorities in the United States" %}
+{% set book_url = "https://sociology.ssap.com.cn/skwx_shx/BookDetail.aspx?ID=3223" %}
+
 
 
 {# ========================================================
@@ -896,6 +999,9 @@
     <span class="ed-degree">
       {{ school }}
     </span>
+    {% if school == "Laurentian University" %}
+      <span class="ed-detail">Applied Social Research</span>
+    {% endif %}
 
     {% if detail %}
 
@@ -1143,10 +1249,50 @@
       style="--n: {{ n }}"
     >
 
-      <div class="ed-line">
-
+      {% set phd = school == "Peking University" %}
+      {% set ma = school == "Laurentian University" %}
+      <div class="ed-line{% if phd or ma %} ed-graduate{% endif %}">
         {{ row_content }}
 
+        {% if phd %}
+          <div class="ed-study ed-doctoral">
+            <div>
+              <span class="ed-eyebrow">Doctoral dissertation</span>
+              {% if doctoral_title %}
+                <cite class="ed-work">{{ doctoral_title }}</cite>
+              {% else %}
+                <span class="ed-published">Revised and published as</span>
+                <cite class="ed-work">{{ book_title }}</cite>
+              {% endif %}
+              <a class="ed-book-link" href="{{ book_url }}" hreflang="zh"
+                 target="_blank" rel="noopener noreferrer">
+                Book details (2015) <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <a class="ed-book-thumbnail" href="{{ book_url }}" hreflang="zh"
+               target="_blank" rel="noopener noreferrer" tabindex="-1">
+              <img class="ed-cover" src="{{ url_for('static', filename='img/books/affirmative-action.jpg') }}"
+                 alt="Book details for Affirmative Action, Chinese edition" width="310" height="450">
+            </a>
+          </div>
+        {% elif ma %}
+          <div class="ed-study ed-masters">
+            {% if masters_title %}
+              <span class="ed-eyebrow">Master’s thesis</span>
+              <cite class="ed-work">{{ masters_title }}</cite>
+            {% else %}
+              <span class="ed-eyebrow">Master’s thesis topic</span>
+              <span class="ed-work">Genetically modified foods</span>
+            {% endif %}
+            <details class="ed-article">
+              <summary>Related journal article (2009)</summary>
+              <p>Wang, F. M. (2009). <span lang="zh-Hans">“转基因之战”的权力分析</span>
+                [Power analysis for campaigns related to genetically modified technology].
+                <cite>Journal of University of Science and Technology Beijing
+                (Social Sciences Edition), 25</cite>(4), 14–22.</p>
+            </details>
+          </div>
+        {% endif %}
       </div>
 
     </div>
