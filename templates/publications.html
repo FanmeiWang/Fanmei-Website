@@ -134,286 +134,290 @@ body > .site-footer {
 }
 
 
-/* =====================================================
-   4. Upper Two Publication Modules
-   ===================================================== */
-
+/* 4. Book chapter and books */
 .fp-top {
-
+  --fp-pad: clamp(22px, 1.86vw, 34px);
+  --fp-meta: clamp(12px, .82vw, 15px);
+  --fp-small: clamp(15px, .96vw, 17.5px);
   display: grid;
-
-  grid-template-columns: 46fr 54fr;
-
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   gap: var(--gap);
-
   margin-bottom: var(--gap);
 }
-
-.fp-top section {
-
-  border-radius: 14px;
-
-  padding: clamp(23px, 1.9vw, 34px);
-
+.fp-top > section {
   display: flex;
-
   flex-direction: column;
-
-  gap: 20px;
-
-  color: var(--gold);
+  border-radius: 14px;
+  padding: var(--fp-pad);
 }
-
-.fp-top h2::after {
-
-  background: #A49167;
-}
-
-
-/* =====================================================
-   5. Book Chapter — Charcoal and Gold
-   ===================================================== */
-
-.fp-chapter {
-
-  background: linear-gradient(
-    135deg,
-    #414348,
-    #27292C 58%,
-    #343536
-  );
-
-  outline: 1px solid #93805C;
-
+.fp-top h2::after { background: #bda373; }
+.fp-top .fp-chapter {
+  background: linear-gradient(115deg, #25475e, #162e43 95%);
+  color: #fffaf1;
+  outline: 1px solid #ae9159;
   outline-offset: -8px;
 }
-
-
-/* Book Chapter Title */
-
-.fp-chapter h3 {
-
-  font-family: Georgia, "Times New Roman", serif;
-
-  font-size: 1.3em;
-
-  font-weight: bold;
-
-  line-height: 1.16;
-
-  text-wrap:  wrap;
-}
-
-
-/* Metallic Gold Typography */
-
-@supports (background-clip: text)
-  or (-webkit-background-clip: text) {
-
-  .fp-chapter h3 {
-
-    background: linear-gradient(
-      110deg,
-      #DBAD61,
-      #FFEDB5 32%,
-      #E8BD6E 55%,
-      #FFF2BA 82%,
-      #DEB568
-    );
-
-    -webkit-background-clip: text;
-
-    background-clip: text;
-
-    color: transparent;
-  }
-}
-
-
-/* Edited Volume Title */
-
-.fp-chapter cite {
-
-  color: #FAF5E8;
-
-  font-family: Georgia, serif;
-
-  font-style: italic;
-
-  font-size: 1.1em;
-
-  line-height: 1.3;
-}
-
-
-/* Publication Status */
-
-.fp-chapter p {
-
-  font-size: .94em;
-
-  margin-top: auto;
-}
-
-
-/* =====================================================
-   6. Books — Midnight Blue Bookshelf
-   ===================================================== */
-
-.fp-books {
-
-  background: linear-gradient(
-    135deg,
-    #294860,
-    #192C40
-  );
-}
-
-.fp-shelf {
-
+.fp-chapter h2 { color: #f1cf8c; }
+.fp-chapter h2::after { background: #ecbf778c; }
+.fp-chapter-body {
   flex: 1;
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-}
-
-
-/* Individual Book */
-
-.fp-volume {
-
   display: flex;
-
+  flex-direction: column;
   align-items: center;
-
-  gap: 16px;
-
-  padding-right: 16px;
+  justify-content: center;
+  text-align: center;
+  padding: 22px 0 8px;
 }
-
-.fp-volume + .fp-volume {
-
-  border-left: 1px solid #647380;
-
-  padding: 0 0 0 20px;
+.fp-ornament {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  color: #e7c581;
+  width: 60%;
+  margin-bottom: 33px;
 }
-
-
-/* Original Book Covers */
-
-.fp-volume img {
-
-  width: auto;
-
-  height: auto;
-
-  max-width: 39%;
-
-  max-height: 150px;
-
-  box-shadow:
-    4px 5px 8px rgba(0, 0, 0, .27);
+.fp-ornament::before, .fp-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c9ad75);
 }
-
-
-/* Author and Translator */
-
-.fp-volume small {
-
-  font-size: .8em;
-
-  font-weight: bold;
-
-  letter-spacing: .05em;
-
+.fp-ornament::after { transform: rotate(180deg); }
+.fp-ornament svg { width: clamp(62px, 4.5vw, 82px); height: auto; }
+.fp-chapter-body h3 {
+  font-size: clamp(28px, 2vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.fp-chapter-body h3 span {
+  font-family: var(--fw-type-heading, Georgia, serif);
+  font-weight: 400;
+  color: #ffe3a9;
+}
+.fp-chapter-body .fp-chapter-sub {
+  font-size: clamp(18px, 1.2vw, 22px);
+  line-height: 1.365;
+  margin-top: 8px;
+  text-wrap: balance;
+}
+.fp-collection { margin-top: 38px; }
+.fp-collection > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: var(--fp-meta);
+  letter-spacing: .1em;
+  color: #f1cf8c;
+  font-weight: 700;
   text-transform: uppercase;
 }
-
-
-/* Book Title */
-
-.fp-volume h3 {
-
-  color: #FFF9ED;
-
-  margin: 12px 0 18px;
-
-  font-family: Georgia, serif;
-
-  font-size: 1.3em;
-
-  line-height: 1.18;
-
-  font-weight: bold;
+.fp-collection cite {
+  display: block;
+  font-size: clamp(18px, 1.2vw, 22px);
+  font-style: italic;
+  line-height: 1.34;
+  text-wrap: balance;
+}
+.fp-collection cite span:last-child { display: block; }
+.fp-chapter-body .fp-publication-status {
+  border-top: 1px solid #c7b99173;
+  margin-top: 40px;
+  padding-top: 19px;
+  color: #f3d393;
+  font-size: var(--fp-small);
+  line-height: 1.4;
+}
+.fp-books {
+  background: #fffdf8;
+  outline: 1px solid #bd9e69;
+  outline-offset: -1px;
+  color: #1d3549;
+}
+.fp-books h2 i { color: #855f22; }
+.fp-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 22px;
+}
+.fp-volume {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(15px, .97vw, 18px);
+  text-align: center;
+}
+.fp-volume:nth-child(odd) { padding-right: clamp(20px, 1.5vw, 28px); }
+.fp-volume:nth-child(even) {
+  border-left: 1px solid #ccb991;
+  padding-left: clamp(20px, 1.5vw, 28px);
+}
+.fp-volume .fp-cover {
+  display: block;
+  width: auto;
+  height: clamp(129px, 9vw, 171px);
+  max-width: 100%;
+  object-fit: contain;
+  box-shadow: 4px 6px 13px #0004;
+  margin: 0 0 20px;
+}
+.fp-kind {
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: var(--fp-meta);
+  color: #855f22;
+  line-height: 1.25;
+  letter-spacing: .085em;
+  margin-bottom: 8px;
+}
+.fp-books .fp-volume h3 {
+  color: #192f44;
+  font-size: clamp(22px, 1.35vw, 25px);
+  line-height: 1.2;
+  letter-spacing: -.005em;
+}
+.fp-volume .fp-subtitle {
+  margin-top: 7px;
+  color: #374852;
+  font-size: clamp(16px, 1.046vw, 19px);
+  line-height: 1.31;
+  text-wrap: balance;
+}
+.fp-volume:nth-child(2) .fp-subtitle { max-width: 17em; }
+.fp-volume .fp-publishing {
+  margin-top: auto;
+  padding-top: 15px;
+  color: #384c5e;
+  line-height: 1.35;
+}
+.fp-publishing p + p { margin-top: 4px; }
+.fp-publishing strong { color: #20394c; }
+.fp-volume .fp-imprint {
+  color: #1c384c;
+  font-weight: 700;
+  font-size: clamp(16px, 1.1vw, 20px);
+  margin-top: 6px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.fp-volume .fp-publisher-note {
+  color: #4b5d6e;
+  font-size: clamp(14px, .9vw, 16px);
+  line-height: 1.38;
+  text-wrap: balance;
+}
+.fp-bib { width: 100%; margin-top: 15px; font-size: var(--fp-small); }
+.fp-bib summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 25px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  color: #7d501b;
+  text-underline-offset: 4px;
+}
+.fp-bib summary::-webkit-details-marker { display: none; }
+.fp-bib summary::after {
+  content: '';
+  width: .42em;
+  height: .42em;
+  border: solid currentColor;
+  border-width: 0 1.7px 1.7px 0;
+  transform: translateY(-.1em) rotate(45deg);
+}
+.fp-bib[open] summary::after { transform: translateY(.1em) rotate(225deg); }
+.fp-bib summary:hover { text-decoration: underline; }
+.fp-bib summary:focus-visible { outline: 2px solid #8c5f12; outline-offset: 4px; }
+.fp-bib-text {
+  margin-top: 13px;
+  line-height: 1.48;
+  text-align: left;
+  font-size: clamp(15px, .96vw, 17px);
+  color: #293d50;
+  background: #f6f0e5;
+  border-top: 2px solid #b28c4b;
+  padding: 16px 19px 17px;
+  border-radius: 2px 2px 7px 7px;
+  overflow-wrap: anywhere;
+}
+.fp-bib-text span {
+  display: block;
+  font-size: .95em;
+  margin-top: 10px;
+  color: #624a26;
+  font-variant-numeric: tabular-nums;
 }
 
-
-/* Citation Link */
-
-.fp-volume button {
-
-  padding: 0;
-
-  background: none;
-
-  border: 0;
-
-  color: var(--gold);
-
-  font-size: .93em;
+/* Align the covers, titles, publisher information and citation controls. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 801px) {
+    .fp-shelf { grid-template-rows: repeat(6, auto); }
+    .fp-volume {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      grid-row: span 6;
+      align-items: start;
+      justify-items: center;
+    }
+    .fp-volume .fp-publishing { margin-top: 0; align-self: center; }
+  }
 }
-
-.fp-volume button:hover {
-
-  text-decoration: underline;
+@media (max-width: 1120px) {
+  .fp-top { grid-template-columns: 1fr; }
+  .fp-ornament { width: 42%; }
 }
-
-
-/* =====================================================
-   7. Book Citation Dialog
-   ===================================================== */
-
-.fp-volume dialog {
-
-  width: min(92vw, 570px);
-
-  max-width: 92vw;
-
-  padding: 28px;
-
-  border: 1px solid #C7A66A;
-
-  border-radius: 14px;
-
-  background: #FFF9EE;
-
-  color: #292F33;
-
-  line-height: 1.55;
+@media (max-width: 800px) {
+  .fp-top { --fp-pad: 21px; --fp-small: 15px; --fp-meta: 12px; }
+  .fp-top > section { border-radius: 11px; }
+  .fp-top h2 { font-size: 20px; gap: 10px; }
+  .fp-top .fp-chapter { outline-offset: -5px; }
+  .fp-chapter-body { padding-top: 18px; }
+  .fp-chapter-body h3 { font-size: 25px; }
+  .fp-chapter-body .fp-chapter-sub { font-size: 17px; margin-top: 5px; }
+  .fp-chapter-body .fp-publication-status { margin-top: 21px; padding-top: 13px; }
+  .fp-publication-status span { display: block; }
+  .fp-ornament { margin-bottom: 18px; }
+  .fp-ornament svg { width: 44px; }
+  .fp-collection { margin-top: 18px; }
+  .fp-collection cite { font-size: 16px; }
+  .fp-shelf { grid-template-columns: 1fr; margin-top: 20px; }
+  .fp-shelf .fp-volume {
+    display: grid;
+    grid-template-columns: clamp(65px, 19vw, 100px) minmax(0, 1fr);
+    column-gap: 13px;
+    justify-items: start;
+    align-items: start;
+    font-size: 14px;
+    text-align: left;
+    padding: 0;
+    border: 0;
+  }
+  .fp-shelf .fp-volume + .fp-volume {
+    border-top: 1px solid #ccb991;
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+  .fp-volume > * { grid-column: 2; }
+  .fp-volume .fp-cover {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    justify-self: center;
+    height: auto;
+    max-height: clamp(80px, 24vw, 122px);
+  }
+  .fp-kind { font-size: 11px; line-height: 1.38; letter-spacing: .05em; margin-bottom: 7px; }
+  .fp-books .fp-volume h3 { font-size: 19px; }
+  .fp-volume .fp-subtitle { font-size: 15px; text-wrap: pretty; margin-top: 5px; }
+  .fp-volume .fp-publishing { padding-top: 10px; }
+  .fp-volume .fp-imprint { font-size: 15px; margin-top: 5px; text-wrap: pretty; }
+  .fp-volume .fp-publisher-note { line-height: 1.3; text-wrap: pretty; }
+  .fp-volume .fp-bib { grid-column: 1 / -1; margin-top: 6px; text-align: left; }
+  .fp-bib summary { min-height: 40px; margin-left: calc(clamp(65px, 19vw, 100px) + 13px); }
+  .fp-bib-text { margin-top: 4px; padding: 12px; }
 }
-
-.fp-volume dialog::backdrop {
-
-  background: rgba(21, 38, 52, .60);
-}
-
-.fp-volume dialog h3 {
-
-  color: #292F33;
-
-  margin: 0 0 12px;
-}
-
-.fp-volume dialog button {
-
-  color: #785018;
-
-  margin-top: 20px;
-
-  font-weight: bold;
-}
-
 
 /* =====================================================
    8. Journal Articles — Main Module
@@ -577,8 +581,7 @@ body > .site-footer {
   line-height: 1.5;
   font: 600 .9rem/1.55 "Trebuchet MS", Arial, sans-serif;
 }
-.fp-journals .fp-entry a,
-.fp-entry summary {
+.fp-journals .fp-entry a {
   background: none;
   color: #78500c;
   cursor: pointer;
@@ -588,42 +591,12 @@ body > .site-footer {
   text-decoration-thickness: 1px;
   overflow-wrap: anywhere;
 }
-.fp-entry summary {
-  width: fit-content;
-  list-style: none;
-  font-size: .9rem;
-}
-.fp-entry summary::-webkit-details-marker { display: none; }
-.fp-entry summary::after {
-  content: '';
-  display: inline-block;
-  margin: 0 .18em .19em .52em;
-  width: .38em;
-  height: .38em;
-  border-right: 1.5px solid;
-  border-bottom: 1.5px solid;
-  transform: rotate(45deg);
-}
-.fp-entry details[open] summary::after {
-  transform: rotate(225deg);
-  margin-bottom: 0;
-}
-.fp-entry .fp-resources details[open] { flex-basis: 100%; }
-.fp-entry .fp-resources p {
-  font: 400 1rem/1.8 "Noto Serif CJK SC","Songti SC",SimSun,serif;
-  border-inline-start: 2px solid #d4ba8b;
-  margin-top: .42rem;
-  padding-inline-start: .8rem;
-  color: #36424a;
-  overflow-wrap: anywhere;
-}
 .fp-entry .fp-resources a::after {
   content: ' ↗';
   font-size: .9em;
 }
-.fp-journals .fp-entry a:hover,
-.fp-entry summary:hover { color: #46300d; text-decoration-color: currentColor; }
-.fp-journals :is(a,summary,select):focus-visible {
+.fp-journals .fp-entry a:hover { color: #46300d; text-decoration-color: currentColor; }
+.fp-journals :is(a,select):focus-visible {
   outline: 2px solid #8c5f12;
   outline-offset: 3px;
 }
@@ -636,7 +609,7 @@ body > .site-footer {
   .fp-journals .fp-controls button { min-width: 40px; }
   .fp-entry .fp-cite { font-size: 1.04rem; line-height: 1.55; }
   .fp-entry .fp-resources { column-gap: 1rem; }
-  .fp-entry .fp-resources :is(a,summary) { padding-block: .22rem; }
+  .fp-entry .fp-resources a { padding-block: .22rem; }
 }
 
 /* =====================================================
@@ -655,47 +628,7 @@ body > .site-footer {
 }
 
 
-@media (max-width: 1120px) {
-
-  .fp-top {
-
-    grid-template-columns: 1fr;
-  }
-
-  .fp-top section {
-
-    gap: 16px;
-  }
-}
-
-
 @media (max-width: 680px) {
-
-  .fp-shelf {
-
-    grid-template-columns: 1fr;
-  }
-
-  .fp-volume {
-
-    padding: 0 0 16px;
-  }
-
-  .fp-volume + .fp-volume {
-
-    border: 0;
-
-    border-top: 1px solid #647380;
-
-    padding: 16px 0 0;
-  }
-
-  .fp-volume img {
-
-    max-height: 128px;
-
-    max-width: 34%;
-  }
 
   .fp-head {
 
@@ -734,21 +667,11 @@ body > .site-footer {
     break-inside: avoid;
   }
 
-  .fp-chapter h3 {
-
-    background: none;
-
-    color: #292F33;
-  }
-
-  .fp-top section,
-  .fp-top cite,
-  .fp-volume h3 {
-
-    color: #292F33;
-
-    background: white;
-  }
+  .fp-top > section, .fp-top .fp-volume { break-inside: avoid; }
+  .fp-top > section { background: white; outline: 1px solid #977535; }
+  .fp-top .fp-chapter, .fp-top .fp-chapter * { color: #292f33; }
+  .fp-ornament { display: none; }
+  .fp-bib:not([open]) { display: none; }
 }
 
 </style>
@@ -770,213 +693,68 @@ body > .site-footer {
 
 
 
-  <!-- ================================================
-       Upper Two Modules
-       ================================================ -->
-
+  <!-- Book chapter and books. Bibliographic data come from book_list in app.py. -->
   <div class="fp-top">
-
-
-    <!-- ==============================================
-         01. BOOK CHAPTER
-         ============================================== -->
-
-    <section class="fp-chapter">
-
-
-      <h2>
-
-        <i>01</i>
-
-        Book Chapter
-
-      </h2>
-
-
-      <h3>
-
-        Data as Social Infrastructure:
-        Community Influence and Autonomy
-        in Community AI
-
-      </h3>
-
-
-      <cite>
-
-        Community First Approaches to
-        Artificial Intelligence:<br>
-
-        AI for People, by People
-
-      </cite>
-
-
-      <p>
-
-        Routledge · Manuscript submitted, November 2026
-
-      </p>
-
-
-    </section>
-
-
-
-    <!-- ==============================================
-         02. BOOKS
-         ============================================== -->
-
-    <section class="fp-books">
-
-
-      <h2>
-
-        <i>02</i>
-
-        Books
-
-      </h2>
-
-
-      <div class="fp-shelf">
-
-
-        {% for b in books %}
-
-
-          {% set name = {
-
-            'affirmative-action.jpg':
-              'Affirmative Action',
-
-            'social-conflict-cn.jpg':
-              'Social Conflict'
-
-          }.get(b.cover, b.title|striptags) %}
-
-
-          {% set role = b.role
-            |replace('Book (Authored)', 'Author')
-            |replace('Book (Translator)', 'Translator')
-          %}
-
-
-          {% set cite = b.cite|striptags %}
-
-
-          {% set year =
-            cite.partition(' (')[2].partition(')')[0]
-          %}
-
-
-
-          <article class="fp-volume">
-
-
-            <!-- Original Book Cover -->
-
-            <img
-
-              src="{{ url_for('static', filename='img/books/' ~ b.cover) }}"
-
-              alt="{{ name }} cover"
-
-            >
-
-
-            <!-- Book Information -->
-
-            <div>
-
-
-              <small>
-
-                {{ role }}
-
-                {% if year.isdigit() %}
-
-                  · {{ year }}
-
-                {% endif %}
-
-              </small>
-
-
-              <h3>
-
-                {{ name }}
-
-              </h3>
-
-
-              <button
-
-                type="button"
-
-                aria-haspopup="dialog"
-
-                aria-controls="book-{{ loop.index }}"
-
-                aria-label="View citation for {{ name }}">
-
-                View citation ↗
-
-              </button>
-
-
-            </div>
-
-
-
-            <!-- Full Citation Dialog -->
-
-            <dialog
-
-              id="book-{{ loop.index }}"
-
-              aria-labelledby="book-title-{{ loop.index }}">
-
-
-              <h3 id="book-title-{{ loop.index }}">
-
-                {{ name }}
-
-              </h3>
-
-
-              <p>
-
-                {{ cite }}
-
-              </p>
-
-
-              <form method="dialog">
-
-                <button>Close</button>
-
-              </form>
-
-
-            </dialog>
-
-
-          </article>
-
-
-        {% endfor %}
-
-
+    <section class="fp-chapter" aria-labelledby="fp-chapter-heading">
+      <h2 id="fp-chapter-heading"><i>01</i> Book Chapter</h2>
+      <div class="fp-chapter-body">
+        <div class="fp-ornament" aria-hidden="true">
+          <svg viewBox="0 0 82 54" fill="none" stroke="currentColor" stroke-width="1.6"
+               stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M41 14 Q26 3 9 5V41Q27 39 41 49Q55 39 73 41V5Q56 3 41 14V49
+                     M5 11H2V46Q23 43 41 50Q59 43 80 46V11H77
+                     M16 15Q24 15 34 20M16 22Q24 22 34 27M16 29Q24 29 34 34
+                     M48 20 Q57 15 66 15M48 27Q57 22 66 22 M48 34Q57 29 66 29"/>
+          </svg>
+        </div>
+        <h3><span>Data as Social Infrastructure</span></h3>
+        <p class="fp-chapter-sub">Community Influence and Autonomy <span>in Community AI</span></p>
+        <div class="fp-collection">
+          <span>In</span>
+          <cite>Community First Approaches to <span>Artificial Intelligence</span>
+            <span>AI for People, by People</span></cite>
+        </div>
+        <p class="fp-publication-status">
+          Routledge &nbsp;·&nbsp; <strong>Forthcoming</strong>
+          <span>(accepted December 2026)</span>
+        </p>
       </div>
-
-
     </section>
 
-
+    <section class="fp-books" aria-labelledby="fp-books-heading">
+      <h2 id="fp-books-heading"><i>02</i> Books</h2>
+      <div class="fp-shelf">
+        {% for b in books %}
+          <article class="fp-volume" aria-labelledby="fp-book-{{ loop.index }}">
+            <img class="fp-cover" alt="{{ b.title }} cover"
+                 src="{{ url_for('static', filename='img/books/' ~ b.cover) }}">
+            <div class="fp-kind">{{ b.role }}{% if b.year %} &nbsp;·&nbsp; {{ b.year }}{% endif %}</div>
+            <h3 id="fp-book-{{ loop.index }}">{{ b.title }}</h3>
+            <p class="fp-subtitle">{{ b.subtitle|default('') }}</p>
+            <div class="fp-publishing">
+              {% if b.translator %}
+                <p>By {{ b.authors }}</p>
+                <p>Translated by <strong>{{ b.translator }}</strong></p>
+              {% elif b.authors %}
+                <p>By <strong>{{ b.authors }}</strong></p>
+              {% endif %}
+              {% if b.publisher %}<p class="fp-imprint">{{ b.publisher }}</p>{% endif %}
+              {% if b.publisher_note %}<p class="fp-publisher-note">{{ b.publisher_note }}</p>{% endif %}
+            </div>
+            <details class="fp-bib">
+              <summary aria-label="Full citation for {{ b.title }}">Full citation</summary>
+              <div class="fp-bib-text">
+                <p>{{ b.cite }}</p>
+                {% if b.isbn %}
+                  <span>{{ b.city }} &nbsp;·&nbsp; ISBN {{ b.isbn }}</span>
+                {% endif %}
+              </div>
+            </details>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
   </div>
-
-
 
   <!-- ================================================
        03. JOURNAL ARTICLES
@@ -1008,19 +786,13 @@ body > .site-footer {
             {%- if p.doi %} <a href="https://doi.org/{{ p.doi }}" target="_blank"
                   rel="noopener noreferrer">https://doi.org/{{ p.doi }}</a>{% endif -%}
           </p>
-          {% if p.journal_url or p.pdf or p.title_zh %}
+          {% if p.journal_url or p.pdf %}
             <div class="fp-resources">
               {% if p.journal_url %}
                 <a href="{{ p.journal_url }}" target="_blank" rel="noopener noreferrer">Journal page</a>
               {% endif %}
               {% if p.pdf %}
                 <a href="{{ p.pdf }}" target="_blank" rel="noopener noreferrer">{{ 'Translation' if p.translated else 'Full text' }} (PDF)</a>
-              {% endif %}
-              {% if p.title_zh %}
-                <details lang="zh-Hans">
-                  <summary><span lang="en">Chinese title</span> · 中文原题</summary>
-                  <p>{{ p.title_zh }}</p>
-                </details>
               {% endif %}
             </div>
           {% endif %}
@@ -1135,38 +907,8 @@ body > .site-footer {
 
 
 
-  /* ================================================
-     1. Book Citation Dialogs
-     ================================================ */
-
-  root.querySelectorAll(
-
-    '.fp-volume [aria-controls]'
-
-  ).forEach(button => {
-
-
-    button.onclick = () => {
-
-      const dialogId =
-        button.getAttribute('aria-controls');
-
-
-      document
-        .getElementById(dialogId)
-        .showModal();
-
-    };
-
-
-  });
-
-
-
-  /* ================================================
-     2. Journal Article Pagination
-     ================================================ */
-
+  // Book citations use native <details>.
+  // Journal article pagination
   // APA order is the server order. The complete list works without JavaScript.
   const section = root.querySelector('#journal-articles');
   const list = section.querySelector('.fp-list');
