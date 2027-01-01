@@ -1,15 +1,109 @@
-<nav>
+{# Shared navigation. Keep the page links in one place. #}
+<style>
+  @media screen {
+    /* Long pages must be able to grow beyond the initial viewport. */
+    html, body { height: auto; }
+    /* The legacy 130px side padding also affects the bar on narrow screens. */
+    body { min-height: 100vh; padding-inline: 0; }
+    body:has(> .rail) { overflow-x: clip; }
+
+    body > #fw-site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-shrink: 0;
+      background-color: #3C4246;
+    }
+    html:root {
+      scroll-padding-top: calc(var(--fw-nav-height, 0px) + 6px);
+    }
+
+    /* Keep the public sector tabs below the main navigation. */
+    #psw .ps-nav {
+      position: var(--fw-tabs-position, static);
+      top: var(--fw-nav-height, 0px);
+    }
+
+    /* The Lab reads the height of .local to highlight the current tab.
+       Include the site bar in that height without adding space to the page. */
+    #fm-lab .local {
+      position: var(--fw-tabs-position, static);
+      top: 0;
+      padding-top: var(--fw-nav-height, 0px);
+      margin-top: calc(0px - var(--fw-nav-height, 0px));
+      background-clip: content-box;
+      pointer-events: none;
+    }
+    #fm-lab .local .frame { pointer-events: auto; }
+    #fm-lab > section[id] { scroll-margin-top: var(--tab, 57px); }
+
+    /* The teaching drawer opens over both bars. */
+    #thesis-backdrop { z-index: 101; }
+    #thesis-drawer { z-index: 102; }
+  }
+
+  /* Leave room for the photo rails on the original Teaching page. */
+  @media screen and (min-width: 1001px) {
+    body:has(> .rail) > main.container { max-width: min(1400px, 100% - 260px - 2.8rem); }
+  }
+  /* Keep every link visible when the navigation wraps. */
+  @media screen and (max-width: 81rem) {
+    body > #fw-site-nav {
+      padding: .65rem 3%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .35rem 1.25rem;
+    }
+    body > #fw-site-nav .nav-links {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .2rem 1rem;
+    }
+    body > #fw-site-nav .nav-links a {
+      display: block;
+      padding: .12rem 0;
+      font-size: 1.04rem;
+      line-height: 1.45;
+    }
+  }
+  @media screen and (max-width: 44rem) {
+    body > #fw-site-nav { padding: .45rem .6rem; gap: .18rem; }
+    body > #fw-site-nav .brand a { font-size: 1.2rem; }
+    body > #fw-site-nav .nav-links { gap: .05rem .9rem; }
+    body > #fw-site-nav .nav-links a { font-size: .95rem; }
+  }
+</style>
+
+<nav id="fw-site-nav" aria-label="Main navigation">
   <span class="brand">
     <a href="{{ url_for('home') }}">Fanmei Wang, PhD</a>
   </span>
-
   <ul class="nav-links">
     <li><a href="{{ url_for('about') }}">About</a></li>
     <li><a href="{{ url_for('education') }}">Education</a></li>
     <li><a href="{{ url_for('projects') }}">Projects</a></li>
-    </li><a href="{{ url_for('publications') }}">Publications</a></li>
-    <li><a href="{{ url_for('teaching_overview') }}">Teaching & Training</a></li>
+    <li><a href="{{ url_for('publications') }}">Publications</a></li>
+    <li><a href="{{ url_for('teaching_overview') }}">Teaching &amp; Training</a></li>
     <li><a href="{{ url_for('presentations') }}">Presentations</a></li>
   </ul>
 </nav>
-
+<script>
+(() => {
+  const nav = document.getElementById('fw-site-nav');
+  const root = document.documentElement;
+  function measureNav() {
+    root.style.setProperty('--fw-nav-height', nav.getBoundingClientRect().height + 'px');
+  }
+  measureNav();
+  root.style.setProperty('--fw-tabs-position', 'sticky');
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(measureNav).observe(nav, {box: 'border-box'});
+  } else {
+    window.addEventListener('resize', measureNav);
+    window.addEventListener('load', measureNav);
+  }
+})();
+</script>
