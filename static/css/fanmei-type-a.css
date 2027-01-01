@@ -39,7 +39,6 @@
     font-family:inherit !important;
   }
   :where(main h1, #content h1, .pub-header h1):not(#home-name,.name,.profile-name,#large-title,#popTitle) {
-    font-size:clamp(1.875rem, 1.43rem + 1.36vw, 2.75rem) !important;
     line-height:1.2 !important;
     text-wrap:balance;
   }
@@ -58,11 +57,9 @@
   /* Global navigation only. Preserve the smaller page-level tabs. */
   @media (min-width: 54rem) {
     :where(body > nav .brand a, #fw-site-nav .brand a) {
-      font-size:1.4375rem !important;
       line-height:1.3 !important;
     }
     :where(body > nav .nav-links a, #fw-site-nav .nav-links a) {
-      font-size:1.0625rem !important;
       line-height:1.4 !important;
       letter-spacing:normal !important;
     }
