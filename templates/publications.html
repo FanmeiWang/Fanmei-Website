@@ -533,18 +533,6 @@ body > .site-footer {
   row-gap: .65rem;
   color: #4a3418;
 }
-.fp-controls select {
-  font: inherit;
-  font-weight: 600;
-  color: inherit;
-  cursor: pointer;
-  border: 1px solid #b18c4e;
-  background: #fff9ed;
-  border-radius: 6px;
-  padding: .3rem .45rem;
-  min-height: 34px;
-  max-width: 100%;
-}
 .fp-journals output {
   font-variant-numeric: tabular-nums;
   margin-inline: .6rem .3rem;
@@ -576,10 +564,18 @@ body > .site-footer {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: .4rem 1.2rem;
-  margin: .38rem 0 0 var(--fp-indent);
-  line-height: 1.5;
-  font: 600 .9rem/1.55 "Trebuchet MS", Arial, sans-serif;
+  gap: .3rem 1.1rem;
+  margin: .35rem 0 0 var(--fp-indent);
+  font: 600 .93rem/1.55 "Trebuchet MS", Arial, sans-serif;
+}
+.fp-entry .fp-language {
+  color: #4a5964;
+  font-weight: 400;
+  font-style: italic;
+}
+.fp-entry .fp-language:not(:last-child) {
+  border-inline-end: 1px solid #d7c7aa;
+  padding-inline-end: 1rem;
 }
 .fp-journals .fp-entry a {
   background: none;
@@ -592,20 +588,25 @@ body > .site-footer {
   overflow-wrap: anywhere;
 }
 .fp-entry .fp-resources a::after {
-  content: ' ↗';
-  font-size: .9em;
+  content: '';
+  display: inline-block;
+  width: .74em;
+  height: .74em;
+  margin-left: .3em;
+  background: currentColor;
+  clip-path: polygon(20% 0,100% 0,100% 80%,86% 80%,86% 24%,10% 100%,0 90%,76% 14%,20% 14%);
 }
 .fp-journals .fp-entry a:hover { color: #46300d; text-decoration-color: currentColor; }
-.fp-journals :is(a,select):focus-visible {
+.fp-journals a:focus-visible {
   outline: 2px solid #8c5f12;
   outline-offset: 3px;
 }
 @media (max-width: 720px) {
+  .fp-journals { --fp-indent: 1.3rem; }
   .fp-journals .fp-head { gap: .65rem; }
   .fp-journals .fp-controls { width: 100%; font-size: .9rem; }
-  .fp-journals .fp-controls select { flex-basis: 100%; }
   .fp-journals .fp-controls output { margin: 0 auto 0 0; }
-  .fp-journals .fp-controls :is(button,select) { min-height: 40px; }
+  .fp-journals .fp-controls button { min-height: 40px; }
   .fp-journals .fp-controls button { min-width: 40px; }
   .fp-entry .fp-cite { font-size: 1.04rem; line-height: 1.55; }
   .fp-entry .fp-resources { column-gap: 1rem; }
@@ -649,11 +650,13 @@ body > .site-footer {
 @media print {
 
   .fw-pubs .fp-controls,
-  .fw-pubs .fp-resources,
+  .fw-pubs .fp-resources a,
   #fma-widget {
     display: none !important;
   }
-  .fp-journals { overflow: visible; }
+  .fp-journals { overflow: visible; --fp-indent: .5in; }
+  .fp-entry .fp-language:not(:last-child) { border: 0; padding: 0; }
+  .fp-entry .fp-resources:not(:has(.fp-language)) { display: none; }
   .fp-journals .fp-list { padding: 0; }
   .fp-journals .fp-entry { background: none; box-shadow: none; padding: 0; border: 0; }
   .fp-entry .fp-cite { font-size: 12pt; line-height: 2; color: black; }
@@ -764,10 +767,6 @@ body > .site-footer {
     <div class="fp-head">
       <h2 id="journal-heading"><i>03</i> Journal Articles</h2>
       <div class="fp-controls" hidden>
-        <select aria-label="Sort journal articles">
-          <option value="apa">APA order</option>
-          <option value="recent">Newest first</option>
-        </select>
         <output aria-live="polite"></output>
         <button type="button" data-page="prev" aria-label="Previous articles">‹</button>
         <button type="button" data-page="next" aria-label="Next articles">›</button>
@@ -776,9 +775,9 @@ body > .site-footer {
     </div>
 
     <div class="fp-list">
-      {% for p in articles %}
+      {% for p in articles|sort(attribute='year', reverse=true) %}
         <article class="fp-entry" id="article-{{ p.id or loop.index }}" data-year="{{ p.year }}"
-                 aria-label="{{ p.label or 'Journal article' }}">
+                 aria-label="{{ p.title_en or p.label or 'Journal article' }}">
           <p class="fp-cite">
             {%- for part in p.cite.split('*') -%}
               {%- if loop.index is even -%}<em>{{ part }}</em>{%- else -%}{{ part }}{%- endif -%}
@@ -786,13 +785,29 @@ body > .site-footer {
             {%- if p.doi %} <a href="https://doi.org/{{ p.doi }}" target="_blank"
                   rel="noopener noreferrer">https://doi.org/{{ p.doi }}</a>{% endif -%}
           </p>
-          {% if p.journal_url or p.pdf %}
+          {# Public PDFs can be HTTPS links or file names in static/papers/. #}
+          {% set pdf = (p.pdf or '')|trim %}
+          {% set pdf_url = '' %}
+          {% if pdf.startswith('https://') or pdf.startswith('/static/papers/') %}
+            {% set pdf_url = pdf %}
+          {% elif pdf.lower().endswith('.pdf') and '/' not in pdf and '..' not in pdf %}
+            {% set pdf_url = url_for('static', filename='papers/' ~ pdf) %}
+          {% endif %}
+          {% set in_chinese = p.language == 'zh' or (not p.language and p.title_zh) %}
+          {% if in_chinese or p.journal_url or p.record_url or pdf_url or p.source_url %}
             <div class="fp-resources">
+              {% if in_chinese %}<span class="fp-language">In Chinese</span>{% endif %}
               {% if p.journal_url %}
-                <a href="{{ p.journal_url }}" target="_blank" rel="noopener noreferrer">Journal page</a>
+                <a href="{{ p.journal_url }}" target="_blank" rel="noopener noreferrer">{{ 'Project MUSE' if 'muse.jhu.edu/' in p.journal_url else 'Journal page' }}</a>
               {% endif %}
-              {% if p.pdf %}
-                <a href="{{ p.pdf }}" target="_blank" rel="noopener noreferrer">{{ 'Translation' if p.translated else 'Full text' }} (PDF)</a>
+              {% if p.record_url %}
+                <a href="{{ p.record_url }}" target="_blank" rel="noopener noreferrer">Article record</a>
+              {% endif %}
+              {% if pdf_url %}
+                <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer">{{ 'Accepted manuscript' if p.pdf_version == 'accepted' else ('Translation' if p.translated else 'Full text') }} (PDF)</a>
+              {% endif %}
+              {% if p.source_url %}
+                <a href="{{ p.source_url }}" target="_blank" rel="noopener noreferrer">English source{% if p.source_year %} ({{ p.source_year }}){% endif %}</a>
               {% endif %}
             </div>
           {% endif %}
@@ -903,24 +918,16 @@ body > .site-footer {
 (() => {
 
 
-  const root = document.querySelector('.fw-pubs');
-
-
-
-  // Book citations use native <details>.
-  // Journal article pagination
-  // APA order is the server order. The complete list works without JavaScript.
-  const section = root.querySelector('#journal-articles');
-  const list = section.querySelector('.fp-list');
-  const original = Array.from(list.children);
+  // The template sorts by publication year before pagination, including without JS.
+  const section = document.querySelector('.fw-pubs #journal-articles');
+  if (!section) return;
+  const entries = Array.from(section.querySelectorAll('.fp-entry'));
   const controls = section.querySelector('.fp-controls');
-  const order = controls.querySelector('select');
   const status = controls.querySelector('output');
   const prev = controls.querySelector('[data-page="prev"]');
   const next = controls.querySelector('[data-page="next"]');
   const all = controls.querySelector('[data-page="all"]');
   const size = 6;
-  let entries = original.slice();
   let page = 0;
   let expanded = false;
 
@@ -953,17 +960,8 @@ body > .site-footer {
   prev.onclick = () => { clearArticleHash(); page--; draw(); };
   next.onclick = () => { clearArticleHash(); page++; draw(); };
   all.onclick = () => { clearArticleHash(); expanded = !expanded; draw(); };
-  order.onchange = () => {
-    clearArticleHash();
-    entries = original.slice();
-    if (order.value === 'recent') entries.sort((a,b) => b.dataset.year - a.dataset.year);
-    list.replaceChildren(...entries);
-    page = 0;
-    draw();
-  };
-  if (original.length) {
+  if (entries.length) {
     controls.hidden = false;
-    order.value = 'apa';
     draw();
     reveal();
     window.addEventListener('hashchange', reveal);
