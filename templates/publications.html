@@ -817,8 +817,28 @@ body > .site-footer {
                 <a href="{{ p.record_url }}" target="_blank" rel="noopener noreferrer">Article record</a>
               {% endif %}
               {% if pdf_url %}
-                <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer">{{ 'Accepted manuscript' if p.pdf_version == 'accepted' else ('Translation' if p.translated else 'Full text') }} (PDF)</a>
-              {% endif %}
+
+  <a href="{{ pdf_url }}"
+     target="_blank"
+     rel="noopener noreferrer">
+    {{ 'Accepted manuscript' if p.pdf_version == 'accepted'
+       else ('Translation' if p.translated else 'Full text') }} (PDF)
+  </a>
+
+{% elif not (p.journal_url or '').startswith('https://bkds.ustb.edu.cn/') %}
+
+  {% set title = p.title_en or p.label %}
+
+  {% set subject = 'Article request (' ~ p.year ~ ') - ' ~ title %}
+
+  {% set body = 'Dear Dr. Wang,\r\n\r\nWould you be able to share a copy of your article "' ~ title ~ '" (' ~ p.year ~ ')?\r\n\r\nThank you very much.\r\n\r\nBest regards,\r\n' %}
+
+  <a href="mailto:emilyfmwang@gmail.com?subject={{ subject|urlencode }}&amp;body={{ body|urlencode }}"
+     aria-label="Request a copy of {{ title }}">
+    Request a copy
+  </a>
+
+{% endif %}
               {% if p.source_url %}
                 <a href="{{ p.source_url }}" target="_blank" rel="noopener noreferrer">English source{% if p.source_year %} ({{ p.source_year }}){% endif %}</a>
               {% endif %}
