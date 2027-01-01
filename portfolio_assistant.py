@@ -109,9 +109,6 @@ NOTES = (
     Note("advisory", "Research & Advisory Projects", RESEARCH,
          "consulting|advisory|consultancy|compensation|funded research|academic research|fieldwork|diversity|zhejiang|career development|employment research|咨询|田野|实地调查",
          "Her earlier work drew on fieldwork and quantitative and qualitative methods to study employment and career development. Her consulting projects examined staffing, performance and compensation in education, power distribution and food services."),
-    Note("labour", "2014 · Occupational structure & education", PAPERS,
-         "labour|labor|labour market|labor market|labour force|labor force|employment research|occupational structure|occupation|occupations|african american|2014 article|劳动力|职业结构|就业研究",
-         "Her 2014 article examined education and occupational structure in the African American labour force. The publication is listed in Chinese Journal of Population Science, issue 2, pages 84–95."),
     Note("publications", "Publications", PAPERS,
          "publications|publication|published|papers|articles|journal articles|scholarly work|what did she write|written|author|writing|论文|发表|出版物|著作",
          "Her publications include the 2015 book Affirmative Action and journal articles on occupational structure and career advancement. Her chapter on community AI is listed separately as a submitted manuscript."),
@@ -121,9 +118,6 @@ NOTES = (
     Note("books", "Books & translation", PAPERS,
          "book|books|monograph|affirmative action|social conflict|translated|translator of|专著|平权行动|译著",
          "Fanmei authored Affirmative Action in 2015, on U.S. preferential policies for ethnic minorities. She also translated the third edition of Social Conflict into Chinese in 2021."),
-    Note("tibet", "2019 · Career advancement", PAPERS,
-         "tibet|tibetan|career advancement|2019 article|西藏|职业晋升",
-         "Her 2019 article examines career advancement for Tibetan employees in companies in the Tibet Autonomous Region. It appeared in China: An International Journal, volume 17, issue 1, pages 194–222."),
     Note("four_s", "4S · Before the Decision", TALKS,
          "4s|4 s|conference|talk|talks|presentation|presentations|latest talk|toronto|robodebt|visa streaming|before the decision|pre decisional|会议|报告|演讲",
          "At the 4S meeting in Toronto on October 8, 2026, Fanmei presented “Before the Decision.” She examined how automated systems shape the evidence officials see, including examples from Australia’s Robodebt scheme and the UK visa streaming system."),
@@ -137,7 +131,6 @@ NOTES = (
          "this site|website|this assistant|assistant|how are you built|how are you designed|cite sources|handle citations|ai assistant|chatbot|rag|retrieval augmented|portfolio assistant|how do you work|how were you built|how does this work|flask|api|openai|jinja|引用来源|助手|网站|怎么实现",
          "This Python and Flask portfolio uses Jinja templates. The assistant searches short public portfolio notes, then asks the OpenAI API to draft an answer with source references when available. Portfolio search can also return a matching note directly. It does not search full papers or private records."),
 )
-BY_KEY = {item.key: item for item in NOTES}
 
 # Local lexical retrieval uses topic phrases, weighted by specificity.
 # Only curated notes are available to the language model.
@@ -148,6 +141,39 @@ def _normal(text):
 def _has(s, cue):
     return cue in s if not cue.isascii() else " " + cue + " " in " " + s + " "
 
+# Reuse the public bibliography. This index contains citations and title cues
+# only. No article files, subscriber records or web requests are needed.
+def _journal_notes():
+    path = os.path.join(os.path.dirname(__file__), "data", "journal_articles.json")
+    if not os.path.isfile(path):
+        return
+    with open(path, encoding="utf-8") as stream:
+        records = json.load(stream)
+    for row in records:
+        slug = row["id"]
+        title = row["label"]
+        citation = row["cite"].replace("*", "")
+        original = row.get("title_zh", "")
+        phrases = [title, row.get("topic_zh", ""), original, *row.get("keywords", [])]
+        # Preserve the two established topic IDs and their retrieval vocabulary.
+        key = {"occupational-structure": "labour", "tibet-career": "tibet"}.get(slug, "journal_" + slug)
+        if key == "labour":
+            phrases.extend("labour|labor|labour market|labor market|labour force|labor force|employment research|occupational structure|occupation|occupations|african american|2014 article|劳动力|职业结构|就业研究".split("|"))
+        elif key == "tibet":
+            phrases.extend("tibet|tibetan|career advancement|2019 article|西藏|职业晋升".split("|"))
+        phrases.extend(re.findall(r"\[([^\]]+)\]", citation))
+        cues = "|".join(dict.fromkeys(filter(None, map(_normal, phrases))))
+        text = citation
+        if row.get("doi"):
+            text += " DOI " + row["doi"]
+        if original:
+            text += "\n" + original
+        yield Note(key, str(row["year"]) + " · " + title,
+                   PAPERS + "#article-" + slug, cues, text)
+
+
+NOTES += tuple(_journal_notes())
+BY_KEY = {item.key: item for item in NOTES}
 INDEX = [(n, n.cues.split("|")) for n in NOTES]
 GENERIC = set("ai research projects experience background published publications education profile courses public sector skills book study reporting government technology".split())
 SAFETY = re.compile(
@@ -171,8 +197,13 @@ def retrieve(question):
         return []
     if re.search(r"\b(?:all|list|name|each|every|what are the)\b.*\b(?:27|indicators)\b", s):
         return []
-    if re.search(r"\b(?:doi|full text|citations count|h index|page number|exact quote|visa status|security clearance)\b", s):
+    if re.search(r"\b(?:full text|citations count|h index|page number|exact quote|visa status|security clearance)\b", s):
         return []
+    if _has(s, "doi"):
+        # No DOI is inferred. A topic and exactly one matching DOI are required.
+        matches = [n for n, cues in INDEX if " DOI " in n.text and
+                   any(_has(s, cue) for cue in cues)]
+        return matches if len(matches) == 1 else []
     if s in ("ai","ai projects","projects in ai"):
         return [BY_KEY["ai"]]
     if s in ("fanmei", "fanmei wang", "fanmei wang phd", "fanmei wang s bio", "who is dr wang"):
@@ -320,6 +351,8 @@ def answer_question(q):
     notes = retrieve(q)
     if not notes:
         return _unknown(q)
+    if _has(_normal(q), "doi"):
+        return _search(notes)
     key = os.getenv("OPENAI_API_KEY","").strip()
     if not key or not _slots.acquire(blocking=False):
         return _search(notes)
@@ -580,7 +613,7 @@ def self_test():
         ('What was her role in the Georgian College capstone?', '/projects/ai'),
         ('How did the candidates and HR professionals differ in her Reddit study?', '/projects/ai'),
         ('What are her current research interests?', '/projects/foundations'),
-        ('Has she published anything on the US labour force?', '/publications'),
+        ('Has she published anything on the US labour force?', '/publications#article-occupational-structure'),
         ('Is her Community AI book chapter published yet?', '/publications'),
         ('What did she present at 4S in Toronto?', '/presentations'),
         ("Has she supervised master's students?", '/teaching'),
@@ -621,6 +654,10 @@ def self_test():
         raise AssertionError("Check source IDs and paths.")
     print("Passed", len(cases)+len(topics), "offline retrieval and abstention checks.")
     print("This did not test deployment or the OpenAI service.")
+
+if __name__ == "__main__":
+    self_test()
+
 
 if __name__ == "__main__":
     self_test()
