@@ -60,6 +60,7 @@
       line-height:1.3 !important;
     }
     :where(body > nav .nav-links a, #fw-site-nav .nav-links a) {
+      font-size:1.55rem !important;
       line-height:1.4 !important;
       letter-spacing:normal !important;
     }
