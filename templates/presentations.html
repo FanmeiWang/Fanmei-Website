@@ -120,6 +120,27 @@ body{
   padding:1rem 1.6rem;
 }
 
+#fp .latest .fp-note{
+  margin-top:.4rem;
+  font-size:.875rem;
+  color:#46545e;
+}
+
+#fp .latest a.link{
+  display:inline-flex;
+  align-items:center;
+  background:transparent;
+  white-space:normal;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+
+#fp .latest a.link:hover{
+  text-decoration-thickness:2px;
+  opacity:1;
+  filter:none;
+}
+
 #fp .cover{
   width:6rem;
   height:7.6rem;
@@ -155,136 +176,6 @@ body{
   margin-top:.5rem;
   color:#46545e;
   font-size:1rem;
-}
-
-
-/* =========================================================
-   5. HARVARD UNIVERSITY
-   ========================================================= */
-
-#fp .harvard{
-  display:grid;
-  grid-template-columns:58% 42%;
-  background:#30383f;
-  color:white;
-}
-
-#fp .copy{
-  padding:1.6rem 2rem 1rem;
-}
-
-#fp .copy h2{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.6rem;
-  color:var(--light);
-  font-size:clamp(1.65rem,2.5vw,2.55rem);
-}
-
-#fp .copy small{
-  font-size:1.2rem;
-}
-
-#fp .role{
-  font-size:1.12rem;
-  padding:.2rem 0 1rem;
-  border-bottom:1px solid #ffffff40;
-  margin-bottom:.4rem;
-}
-
-
-/* Harvard presentation entries */
-
-#fp .event{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:.25rem 1rem;
-  width:100%;
-  padding:.8rem 0;
-}
-
-#fp .event span{
-  color:var(--light);
-  font-weight:700;
-}
-
-#fp .event strong{
-  grid-column:1;
-  font-size:1.16rem;
-  line-height:1.32;
-}
-
-#fp .event::after{
-  content:"›";
-  grid-area:1/2/3/3;
-  align-self:center;
-  color:var(--light);
-  font-size:1.6rem;
-}
-
-#fp .event:hover{
-  background:#ffffff0d;
-}
-
-
-/* =========================================================
-   6. HARVARD PHOTO GALLERY
-   ========================================================= */
-
-#fp .gallery{
-  position:relative;
-  min-height:24rem;
-  background:#232a30;
-}
-
-#fp .zoom{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  cursor:zoom-in;
-}
-
-#fp #photo{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:65% 50%;
-}
-
-#fp #photo.fit{
-  object-fit:contain;
-  padding-bottom:4.2rem;
-}
-
-#fp .controls{
-  position:absolute;
-  inset:auto 1rem 1rem;
-  display:flex;
-  align-items:center;
-  background:#20272df2;
-  color:white;
-  padding-left:1rem;
-  border-radius:9px;
-}
-
-#fp .controls span{
-  margin-left:auto;
-  padding:0 .6rem;
-}
-
-#fp .controls button,
-#fp .close{
-  width:44px;
-  height:44px;
-  text-align:center;
-  color:var(--light);
-  font-size:1.65rem;
-}
-
-#fp .controls button:hover{
-  background:#ffffff24;
 }
 
 
@@ -454,15 +345,11 @@ body{
 
 @media(max-width:62rem){
 
-  #fp .harvard,
   #fp .schools{
     grid-template-columns:1fr;
   }
 
-  #fp .gallery{
-    min-height:0;
-    height:clamp(18rem,62vw,29rem);
-  }
+
 
   #fp .school+.school{
     border:0;
@@ -534,6 +421,245 @@ body{
 
 }
 
+/* Presentations — light gallery for the Fairbank Center */
+#fp {
+  --ink:#292f33;
+  --muted:#4e5a60;
+  --gold:#805914;
+  --line:#e2dfd7;
+  width:min(90%,1240px);
+  margin:clamp(1.5rem,2.25vw,2.4rem) auto 3rem;
+}
+html:root,html body {background:#f6f6f3!important;}
+#fp .heading::after{background:linear-gradient(90deg,#c7aa72,#e9e7df);}
+#fp .fp-card{
+  background:white;
+  border:1px solid var(--line);
+  box-shadow:0 2px 5px #17241504;
+  border-radius:10px;
+  margin-top:1.25rem;
+}
+#fp .latest{gap:1.55rem;padding:1.3rem clamp(1.3rem,2vw,2rem);}
+#fp .cover{background:#3c4246;border-radius:5px;padding:5px;}
+#fp .latest .intro h2{font-size:clamp(1.38rem,1.9vw,1.66rem);}
+#fp .latest .intro h3{font-size:clamp(1.04rem,1.35vw,1.18rem);font-weight:400;}
+#fp .latest .fp-note{font-size:.91rem;margin-top:.24rem;}
+#fp .latest .fp-meta{margin:.65rem 0 .45rem;}
+#fp .latest a.link{display:inline-flex;align-items:center;justify-content:flex-end;font-size:1.02rem;line-height:1.5;}
+#fp .harvard{
+  display:grid;
+  grid-template-columns:minmax(0,1.21fr) minmax(0,1fr);
+  grid-template-areas:"identity gallery" "events gallery";
+  grid-template-rows:auto 1fr;
+  column-gap:clamp(1.7rem,3.2vw,3.1rem);
+  padding:clamp(1.35rem,2vw,2rem);
+  color:var(--ink);
+  background:white;
+}
+#fp .institution{
+  grid-area:identity;display:flex;align-items:center;
+  gap:clamp(1.05rem,1.5vw,1.5rem);
+  padding-bottom:1.4rem;
+}
+#fp .fairbank-mark{width:clamp(7.35rem,10.4vw,9.5rem);height:auto;flex:none;}
+#fp .identity{border-left:1px solid #d8d3c7;padding-left:clamp(1.05rem,1.5vw,1.5rem);}
+#fp .identity h2{font-size:clamp(1.37rem,1.9vw,1.66rem);line-height:1.19;letter-spacing:-.018em;}
+#fp .identity .center{font-size:clamp(.98rem,1.27vw,1.13rem);line-height:1.36;margin:.28rem 0;color:var(--muted);}
+#fp .identity .role{font-size:1rem;color:var(--gold);font-weight:700;line-height:1.4;}
+#fp .events{grid-area:events;display:grid;align-content:stretch;min-width:0;}
+#fp .event{display:grid;width:100%;grid-template-columns:1fr auto;gap:.42rem 1.25rem;
+  align-content:center;align-items:center;padding:1.12rem 0;border-top:1px solid var(--line);line-height:1.34;}
+#fp .event:last-child{padding-bottom:.28rem;}
+#fp .event .association{display:block;color:var(--muted);font-size:clamp(.925rem,1.13vw,1rem);line-height:1.45;}
+#fp .event .association b{color:var(--gold);}
+#fp .event strong{grid-column:1;font-size:clamp(1.04rem,1.3vw,1.18rem);font-weight:700;line-height:1.4;letter-spacing:-.009em;text-wrap:pretty;}
+#fp .event .arrow{width:1.15rem;height:1.15rem;grid-area:1/2/3/3;color:var(--gold);justify-self:end;}
+#fp .event:hover strong,#fp .event:focus-visible strong{color:var(--gold);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+#fp .gallery{grid-area:gallery;min-width:0;min-height:0;display:flex;flex-direction:column;align-self:stretch;gap:0;background:white;}
+#fp .zoom{
+  display:block;width:100%;position:relative;isolation:isolate;
+  flex:1 1 auto;aspect-ratio:1.5;overflow:hidden;cursor:zoom-in;border-radius:5px;
+  background:#f4f3ef;
+}
+#fp #photo{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 44%;}
+#fp #photo.fit{object-fit:contain;object-position:center;}
+#fp .zoom .expand{
+  display:grid;place-items:center;position:absolute;bottom:12px;right:12px;border-radius:4px;
+  width:34px;height:34px;background:#ffffffed;color:var(--ink);box-shadow:0 1px 5px #0003;
+}
+#fp .zoom .expand svg{width:19px;height:19px;}
+#fp .zoom:hover .expand{background:white;color:var(--gold);}
+#fp .controls{width:100%;display:flex;align-items:center;gap:.5rem;min-height:3.15rem;font-size:.94rem;color:var(--muted);padding:4px 0;}
+#fp #count{font-size:.92rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#fp #caption{margin-right:auto;line-height:1.38;}
+#fp .controls button{display:grid;place-items:center;width:34px;height:36px;flex:none;color:var(--gold);border-radius:4px;}
+#fp .controls button svg{width:19px;height:19px;}
+#fp .controls button:hover{background:#f7f2e8;}
+#fp .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.55rem,1vw,.85rem);padding:3px;}
+#fp .strip button{display:block;border-radius:3px;overflow:hidden;position:relative;background:#faf9f6;aspect-ratio:1.47;}
+#fp .strip img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;}
+#fp .strip .poster img{object-fit:contain;}
+#fp .strip button[aria-pressed="true"]{outline:2px solid #ac8037;outline-offset:2px;}
+#fp .strip button:hover{outline:1px solid #86653c;outline-offset:2px;}
+#fp .strip button:focus-visible{outline:3px solid #805914;outline-offset:2px;}
+#fp .more{margin:1.8rem 0 .7rem;}
+#fp .schools{margin-top:.65rem;}
+#fp .bar{background:white;color:var(--ink);border-bottom:1px solid var(--line);z-index:3;}
+#fp .bar .close{color:var(--ink);text-align:center;font-size:1.7rem;min-width:42px;height:42px;}
+#fp .bar .close:hover{color:var(--gold);}
+#fp dialog::backdrop{background:rgba(31,34,35,.42);}
+#fp #large{display:block;width:auto;max-width:100%;max-height:68dvh;}
+#fp #original p{text-align:center;font-size:1rem;}
+@media(max-width:1100px){
+  #fp{width:93%;}
+  #fp .latest{gap:1.1rem;}
+  #fp .latest a.link{max-width:9.6rem;}
+  #fp .event{gap:.3rem .65rem;}
+  #fp .controls{gap:.25rem;font-size:.91rem;}
+  #fp .harvard{column-gap:1.6rem;grid-template-columns:1.1fr minmax(0,1fr);}
+  #fp .institution{gap:.86rem;}
+  #fp .fairbank-mark{width:6.6rem;}
+  #fp .identity{padding-left:.86rem;}
+  #fp .gallery{align-self:center;}
+  #fp .zoom{aspect-ratio:1.18;}
+}
+@media(max-width:920px){
+  #fp .harvard{
+    grid-template-columns:minmax(0,1fr) minmax(0,.94fr);
+    grid-template-areas:"identity identity" "events gallery";
+  }
+  #fp .identity{padding-left:1.2rem;}
+  #fp .institution{gap:1.2rem;padding-bottom:1.15rem;}
+  #fp .fairbank-mark{width:7.8rem;}
+  #fp .event{padding-block:.86rem;}
+  #fp .event:last-child{padding-bottom:0;}
+  #fp .latest{display:grid;grid-template-columns:auto 1fr;align-items:center;row-gap:.4rem;}
+  #fp .latest .cover{grid-row:1 / 3;}
+  #fp .latest a.link{grid-column:2;max-width:none;justify-content:flex-start;min-height:2rem;}
+}
+@media(max-width:750px){
+  #fp{width:91%;margin-top:1.4rem;}
+  #fp .latest{display:block;padding:1.2rem;}
+  #fp .latest .cover{display:block;float:right;margin:0 0 .55rem .75rem;width:4rem;height:5.1rem;}
+  #fp .latest .fp-tag{font-size:.75rem;line-height:1.5;}
+  #fp .latest .intro h2{font-size:1.31rem;margin-bottom:.28rem;}
+  #fp .latest .intro h3{font-size:1.02rem;line-height:1.43;}
+  #fp .latest .fp-meta{font-size:.95rem;}
+  #fp .latest a.link{margin-top:.55rem;}
+  #fp .harvard{grid-template-columns:100%;grid-template-rows:auto auto auto;grid-template-areas:"identity" "gallery" "events";padding:1.16rem;}
+  #fp .institution{gap:.9rem;}
+  #fp .fairbank-mark{width:clamp(5.2rem,24vw,7.6rem);}
+  #fp .identity{padding-left:.88rem;}
+  #fp .identity h2{font-size:clamp(1.09rem,4.9vw,1.38rem);}
+  #fp .identity .center{font-size:.92rem;}
+  #fp .identity .role{font-size:.875rem;}
+  #fp .gallery{width:100%;margin-bottom:1.1rem;}
+  #fp .zoom{aspect-ratio:1.36;}
+  #fp .controls{font-size:.87rem;gap:.25rem;min-height:3rem;}
+  #fp .controls button{width:31px;}
+  #fp .controls #count{font-size:.85rem;}
+  #fp .strip button{aspect-ratio:1.15;}
+  #fp .event{gap:.44rem .85rem;padding-block:1.15rem;}
+  #fp .more{gap:.85rem; margin-top:1.2rem;}
+  #fp .more h2{font-size:1.17rem;}
+  #fp .more .link{font-size:.93rem;}
+}
+@media(max-width:365px){
+  #fp .fp-card{padding:1rem;}
+  #fp .institution{gap:.6rem;}
+  #fp .identity{padding-left:.58rem;}
+  #fp .fairbank-mark{width:4.6rem;}
+  #fp .more h2::after{display:none;}
+  #fp .more h2{font-size:1.06rem;}
+}
+
+/* Toronto annual meeting and chronological list */
+#fp .latest {
+  display:grid;
+  grid-template-columns:clamp(7.35rem,10.4vw,9.5rem) minmax(0,1fr) auto;
+  grid-template-areas:"mark bio action";
+  align-items:center;
+  gap:clamp(1.05rem,1.5vw,1.5rem);
+}
+#fp .latest .meeting-mark {
+  display:block;grid-area:mark;background:white;padding:0;filter:none;border-radius:0;
+  margin:0;line-height:0;
+}
+#fp .latest .meeting-mark img {
+  display:block;width:100%;height:auto;aspect-ratio:1444/1280;object-fit:contain;object-position:center;
+}
+#fp .latest .intro {grid-area:bio;border-left:1px solid var(--line);padding-left:clamp(1.05rem,1.5vw,1.5rem);}
+#fp .latest h3 {text-wrap:pretty;}
+#fp .latest a.link{grid-area:action;align-self:center;}
+#fp .more {display:flex;gap:1.2rem;align-items:center;margin:2rem 0 1rem;}
+#fp .more h2{flex:1;}
+#fp .more select{
+  width:13rem;min-height:2.55rem;max-width:100%;font-size:1rem;font-family:inherit;
+  padding:.52rem .65rem;color:var(--ink);background:white;
+  text-overflow:ellipsis;cursor:pointer;border:1px solid #cfcbbf;border-radius:5px;
+}
+#fp .fp-archive {
+  margin-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24%);
+  gap:clamp(1.8rem,3.3vw,3.2rem);
+  padding:clamp(1.35rem,2vw,2rem);align-items:start;
+}
+#fp .fp-archive.filtered{display:block;}
+#fp .talks {min-width:0;}
+#fp .entry {
+  display:grid;grid-template-columns:6.3rem minmax(0,1fr);gap:1.12rem;
+  padding:1.18rem 0;margin:0;align-items:start;
+}
+#fp .entry:first-child{padding-top:0;border-top:0;}
+#fp .entry:last-child{padding-bottom:0;}
+#fp .entry time{color:var(--gold);font-weight:700;line-height:1.35;font-size:1.21rem;font-variant-numeric:tabular-nums;}
+#fp .entry time span {display:block;margin-top:.15rem;font-weight:400;font-size:.94rem;color:var(--muted);}
+#fp .entry .where{font-size:1rem;line-height:1.4;color:var(--muted);text-wrap:pretty;}
+#fp .entry .where b{font-weight:700;color:var(--gold);}
+#fp .entry h3{font-size:clamp(1.06rem,1.28vw,1.17rem);line-height:1.39;margin:.28rem 0 .33rem;letter-spacing:-.008em;text-wrap:pretty;}
+#fp .entry .further{font-size:.94rem;line-height:1.5;color:var(--muted);text-wrap:pretty;}
+#fp .entry .further span{white-space:nowrap;}
+#fp .archive-photos{display:grid;gap:1.2rem;}
+#fp .archive-photos button{position:relative;width:100%;cursor:zoom-in;display:block;}
+#fp .archive-photos img{display:block;border-radius:5px;width:100%;height:auto;object-fit:cover;}
+#fp .archive-photos .expand{display:grid;place-items:center;position:absolute;width:1.85rem;height:1.85rem;bottom:.6rem;right:.6rem;background:#fffffff2;border-radius:3px;}
+#fp .archive-photos button:hover .expand{color:var(--gold);background:white;}
+#fp .archive-photos svg{width:16px;height:16px;}
+@media(max-width:1180px) {
+  #fp .latest {grid-template-columns:clamp(7.35rem,10.4vw,9.5rem) minmax(0,1fr);grid-template-areas:"mark bio" "mark action";row-gap:0;}
+  #fp .latest a.link {max-width:100%;justify-content:start;min-height:2.2rem;padding-left:clamp(1.05rem,1.5vw,1.5rem);padding-top:.45rem;border-left:1px solid var(--line);border-radius:0;}
+  #fp .entry{grid-template-columns:5.25rem minmax(0,1fr);gap:.85rem;}
+}
+@media(max-width:920px) {
+  #fp .fp-archive{display:block;}
+  #fp .archive-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.4rem;}
+  #fp .archive-photos button{aspect-ratio:1.24;}
+  #fp .archive-photos img{height:100%;position:absolute;inset:0;}
+}
+@media(max-width:750px) {
+  #fp .latest{grid-template-columns:minmax(0,1fr);grid-template-areas:"mark" "bio" "action";gap:0;}
+  #fp .latest .meeting-mark{width:min(32vw,8.3rem);margin:0 auto 1.12rem;}
+  #fp .latest .intro{border:0;padding:1rem 0 0;border-top:1px solid var(--line);}
+  #fp .latest a.link{padding:0;border:0;min-height:2rem;}
+  #fp .more{flex-wrap:wrap;gap:.7rem;justify-content:space-between;margin:1.5rem 0 .85rem;}
+  #fp .more h2{flex:auto;white-space:nowrap;}
+  #fp .more select{width:11rem;min-height:2.3rem;font-size:.92rem;}
+  #fp .fp-archive{padding:1.16rem;}
+  #fp .entry{display:block;padding:1.06rem 0;}
+  #fp .entry time{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.34rem;font-size:1rem;}
+  #fp .entry time span{font-size:.9rem;margin:0;}
+  #fp .entry .where{font-size:.925rem;}
+  #fp .entry .where b{color:var(--muted);}
+  #fp .entry .further{font-size:.9rem;}
+  #fp .entry h3{margin-top:.36rem;font-size:1.045rem;line-height:1.43;}
+  #fp .archive-photos{gap:.5rem;}
+  #fp .archive-photos button{aspect-ratio:.91;}
+  #fp .archive-photos .expand{width:1.4rem;height:1.4rem;bottom:.3rem;right:.3rem;}
+}
+@media(max-width:445px){
+  #fp .more select{width:100%;font-size:1rem;}
+}
+#fp #archive [hidden]{display:none!important;}
+
 </style>
 {% endblock %}
 
@@ -549,38 +675,11 @@ body{
 {% set gallery = right_photos + posters %}
 
 {% set labels = [
-  'Fanmei Wang presenting at the Fairbank Center',
+  'Presenting at the Fairbank Center',
   'Discussion at Harvard University',
   'Fairbank Center research presentation',
   'Visiting Scholar Presentations · May 1, 2018',
   'Fairbank Center event notice · April 26, 2018'
-] %}
-
-
-{# ========================================================
-   FEATURED UNIVERSITIES
-   ======================================================== #}
-
-{% set schools = [
-
-  (
-    'Zhejiang University',
-    '2019',
-    'Research talk & workshop'
-  ),
-
-  (
-    'Tsinghua University',
-    '2017',
-    'Guest lecture, Schwarzman College'
-  ),
-
-  (
-    'Peking University',
-    '2013',
-    'Guest lecture, American Studies Center'
-  )
-
 ] %}
 
 
@@ -664,17 +763,15 @@ body{
 
   <section class="fp-card latest">
 
-    <img
-      class="cover"
-      alt=""
-      src="{{ url_for('static',filename=path ~ '4s-2026-cover.png') }}"
-      onerror="this.hidden=true"
-    >
-
+    <a class="meeting-mark" href="https://www.4sonline.org/final_program_toronto.php"
+       target="_blank" rel="noopener noreferrer" aria-label="View the 4S 2026 Toronto meeting program">
+      <img src="{{ url_for('static', filename=path ~ '4s-2026-toronto.png') }}"
+           alt="4S 2026 Toronto · 50th Anniversary" width="1444" height="1280">
+    </a>
     <div class="intro">
 
       <p class="fp-tag">
-        4S 2026 · Latest Conference Presentation
+        Latest Conference Presentation
       </p>
 
       <h2>
@@ -691,14 +788,21 @@ body{
         · Toronto, Canada · October 8, 2026
       </p>
 
+      <p class="fp-note">
+        <strong>Fanmei Wang</strong> · Independent Scholar, Canada
+      </p>
+
+      <p class="fp-note">
+        The views expressed are my own and do not represent those of my employer.
+      </p>
+
     </div>
 
-        <a class="link"
+    <a class="link"
        href="https://zenodo.org/records/23240914"
        target="_blank"
-       rel="noopener noreferrer"
-       style="background:transparent; text-decoration:none;">
-      View abstract on Zenodo ↗
+       rel="noopener noreferrer">
+      View abstract on Zenodo&nbsp;↗
     </a>
 
   </section>
@@ -708,173 +812,128 @@ body{
        SECTION 2 — HARVARD UNIVERSITY
        ===================================================== -->
 
-  <section class="fp-card harvard">
-
-    <!-- Left side: academic activities -->
-
-    <div class="copy">
-
-      <h2>
-        Harvard University
-        <small>2018</small>
-      </h2>
-
-      <p class="role">
-        Visiting Scholar, Fairbank Center for Chinese Studies
-      </p>
-
-
-      <!-- Harvard Presentation 1 -->
-
-      <button
-        class="event"
-        data-image="3">
-
-        <span>
-          May · Fairbank Center Visiting Scholar Presentations
-        </span>
-
-        <strong>
-          A New Perspective in Analyzing China Ethnic-related
-          Employment Issues
-        </strong>
-
-      </button>
-
-
-      <!-- Harvard Presentation 2 -->
-
-      <button
-        class="event"
-        data-image="4">
-
-        <span>
-          April · Fairbank Center Affiliate Presentations
-        </span>
-
-        <strong>
-          Career Development for Ethnic Minority Employees:
-          A Case Study in the Tibetan Autonomous Region
-        </strong>
-
-      </button>
-
-
-      <!-- Harvard Panel Discussant -->
-
-      <button
-        class="event"
-        data-pane="panel">
-
-        <span>
-          February · Panel Discussant,
-          Harvard East Asia Society Conference
-        </span>
-
-        <strong>
-          (De)constructing Myths of Migration
-        </strong>
-
-      </button>
-
-    </div>
-
-
-    <!-- Right side: Harvard photographs and posters -->
-
-    <div class="gallery">
-
-      <button
-        class="zoom"
-        aria-label="Enlarge current photo or poster">
-
-        <img
-          id="photo"
-          src="{{ url_for('static',filename=path ~ gallery[0]) }}"
-          alt="{{ labels[0] }}"
-        >
-
-      </button>
-
-
-      <div class="controls">
-
-        <b>
-          Photos &amp; posters
-        </b>
-
-        <span
-          id="count"
-          aria-live="polite">
-          1 / {{ gallery|length }}
-        </span>
-
-        <button
-          id="prev"
-          aria-label="Previous image">
-          ‹
-        </button>
-
-        <button
-          id="next"
-          aria-label="Next image">
-          ›
-        </button>
-
+  <section class="fp-card harvard" aria-labelledby="harvard-heading">
+    <div class="institution">
+      <img class="fairbank-mark" src="{{ url_for('static', filename='img/logos/fairbank.png') }}"
+           width="285" height="138" alt="Harvard University and the Fairbank Center for Chinese Studies">
+      <div class="identity">
+        <h2 id="harvard-heading">Harvard University</h2>
+        <p class="center">Fairbank Center for Chinese Studies</p>
+        <p class="role">Visiting Scholar · 2018</p>
       </div>
-
     </div>
 
+    <div class="events">
+      {% for date,series,title in [
+        ('May 1', 'Visiting Scholar Presentations', 'A New Perspective in Analyzing China Ethnic-related Employment Issues'),
+        ('April 26', 'Affiliate Presentations', 'Career Development for Ethnic Minority Employees: A Case Study in the Tibetan Autonomous Region'),
+        ('February', 'Panel Discussant, Harvard East Asia Society Conference', '(De)constructing Myths of Migration')
+      ] %}
+      <button class="event" type="button" aria-haspopup="dialog"
+              {% if loop.last %}data-pane="panel"{% else %}data-image="{{ loop.index0 + 3 }}"{% endif %}>
+        <span class="association"><b>{{ date }}</b> &nbsp;·&nbsp; {{ series }}</span>
+        <strong>{{ title }}</strong>
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="m4 16 12-12M5 4h11v11"/></svg>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="gallery" role="group" aria-label="Photos and posters">
+      <button type="button" class="zoom" aria-label="Enlarge current photo or poster" aria-haspopup="dialog">
+        <img id="photo" src="{{ url_for('static',filename=path ~ gallery[0]) }}" alt="{{ labels[0] }}">
+        <span class="expand" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </span>
+      </button>
+      <div class="controls">
+        <span id="caption" aria-live="polite">{{ labels[0] }}</span>
+        <button type="button" id="prev" aria-label="Previous image">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+        </button>
+        <span id="count">1 / {{ gallery|length }}</span>
+        <button type="button" id="next" aria-label="Next image">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="strip" role="group" aria-label="Choose a photo or poster">
+        {% for file in gallery %}
+        <button data-slide="{{ loop.index0 }}" type="button" {% if loop.index0 >= 3 %}class="poster"{% endif %}
+                aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ labels[loop.index0] }}">
+          <img src="{{ url_for('static', filename=path ~ file) }}" alt="">
+        </button>
+        {% endfor %}
+      </div>
+    </div>
   </section>
+
 
 
   <!-- =====================================================
        SECTION 3 — MORE PRESENTATIONS
        ===================================================== -->
 
-  <div class="more">
+  <section aria-labelledby="archive-title" id="more-presentations">
+    <div class="more">
+      <h2 class="heading" id="archive-title">More Presentations</h2>
+      <select
+        id="filter"
+        aria-label="Filter by institution or presentation type">
 
-    <h2 class="heading">
-      More Presentations
-    </h2>
-
-    <button
-      class="link"
-      data-filter="">
-      View all {{ records|length }} →
-    </button>
-
-  </div>
+        <option value="">
+          All {{ records|length }} presentations
+        </option>
 
 
-  <div class="fp-card schools">
+        <optgroup label="Institution">
 
-    {% for school,year,description in schools %}
+          {% for school in records|map(attribute=0)|unique %}
 
-      <button
-        class="school"
-        data-filter="{{ school }}">
+            <option>{{ school }}</option>
 
-        <b>
-          {{ school }}
-          <small>{{ year }} ›</small>
-        </b>
+          {% endfor %}
 
-        <span>
-          {{ description }}
-        </span>
-
-      </button>
-
-    {% endfor %}
-
-  </div>
+        </optgroup>
 
 
-  <!-- =====================================================
-       POP-UP WINDOW
-       ===================================================== -->
+        <optgroup label="Type">
 
+          {% for kind in records|map(attribute=1)|unique %}
+
+            <option>{{ kind }}</option>
+
+          {% endfor %}
+
+        </optgroup>
+
+      </select>
+    </div>
+    <div class="fp-card fp-archive" id="archive">
+      <div class="talks">
+      {% for school,kind,date,title,info in records %}
+        {% set when = date.split(', ') %}
+        <article class="entry" data-school="{{ school }}" data-kind="{{ kind }}">
+          <time datetime="{{ when[-1] }}">{{ when[-1] }}{% if when|length > 1 %}<span>{{ when[0] }}</span>{% endif %}</time>
+          <div>
+            <p class="where"><b>{{ school }}</b> &nbsp;·&nbsp; {{ kind }}</p>
+            <h3>{{ title }}</h3>
+            <p class="further">{{ info | replace('Seminar for MBA students from','MBA students from') }}</p>
+          </div>
+        </article>
+      {% endfor %}
+      </div>
+      <div class="archive-photos" role="group" aria-label="Presentation photos">
+        {% set captions = ['Research presentation in a meeting room', 'Presenting research on employment', 'Discussion following a presentation'] %}
+        {% for file in left_photos %}
+          <button type="button" aria-haspopup="dialog" aria-label="Enlarge photo · {{ captions[loop.index0] }}">
+            <img src="{{ url_for('static', filename=path ~ file) }}" alt="{{ captions[loop.index0] }}">
+            <span class="expand" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+            </span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
   <dialog
     id="popup"
     aria-labelledby="popTitle">
@@ -893,7 +952,6 @@ body{
     </div>
 
 
- 
     <!-- ===================================================
          HARVARD PANEL DISCUSSANT
          =================================================== -->
@@ -952,99 +1010,6 @@ body{
 
     </div>
 
-
-    <!-- ===================================================
-         FULL PRESENTATION ARCHIVE
-         =================================================== -->
-
-    <div
-      class="pane"
-      id="archive"
-      data-title="More Presentations"
-      hidden>
-
-      <select
-        id="filter"
-        aria-label="Filter by institution or presentation type">
-
-        <option value="">
-          All {{ records|length }} presentations
-        </option>
-
-
-        <optgroup label="Institution">
-
-          {% for school in records|map(attribute=0)|unique %}
-
-            <option>{{ school }}</option>
-
-          {% endfor %}
-
-        </optgroup>
-
-
-        <optgroup label="Type">
-
-          {% for kind in records|map(attribute=1)|unique %}
-
-            <option>{{ kind }}</option>
-
-          {% endfor %}
-
-        </optgroup>
-
-      </select>
-
-
-      <!-- Presentation records -->
-
-      {% for school,kind,date,title,info in records %}
-
-        <article
-          data-school="{{ school }}"
-          data-kind="{{ kind }}">
-
-          <b style="color:var(--gold)">
-            {{ school }} · {{ date }}
-          </b>
-
-          <h3>
-            {{ title }}
-          </h3>
-
-          <div class="fp-meta">
-            {{ kind }} · {{ info }}
-          </div>
-
-        </article>
-
-      {% endfor %}
-
-
-      <!-- Additional original photographs -->
-
-      <div class="thumbs">
-
-        {% for file in left_photos %}
-
-          <a
-            href="{{ url_for('static',filename=path ~ file) }}"
-            target="_blank"
-            rel="noopener">
-
-            <img
-              loading="lazy"
-              src="{{ url_for('static',filename=path ~ file) }}"
-              alt="Open presentation photo {{ loop.index }}"
-            >
-
-          </a>
-
-        {% endfor %}
-
-      </div>
-
-    </div>
 
   </dialog>
 
@@ -1122,6 +1087,10 @@ body{
     $('#photo').src = images[i];
 
     $('#photo').alt = labels[i];
+    $('#caption').textContent = labels[i];
+    all('[data-slide]').forEach((button, n) => {
+      button.setAttribute('aria-pressed', String(i === n));
+    });
 
     $('#photo').classList.toggle('fit', i >= 3);
 
@@ -1155,27 +1124,41 @@ body{
      ======================================================= */
 
   function applyFilter() {
-
     const v = filter.value;
-
-    all('article').forEach(a => {
-
-      a.hidden =
-        !!v &&
-        v !== a.dataset.school &&
-        v !== a.dataset.kind;
-
+    const matches = Array.from(all('.entry')).filter(a => {
+      a.hidden = !!v && v !== a.dataset.school && v !== a.dataset.kind;
+      a.style.removeProperty('border-top');
+      a.style.removeProperty('padding-top');
+      a.style.removeProperty('padding-bottom');
+      return !a.hidden;
     });
-
-    $('.thumbs').hidden = !!v;
-
+    if (matches.length) {
+      matches[0].style.borderTop = 'none';
+      matches[0].style.paddingTop = '0';
+      matches[matches.length - 1].style.paddingBottom = '0';
+    }
+    $('.archive-photos').hidden = !!v;
+    $('#archive').classList.toggle('filtered', !!v);
   }
 
+  all('.archive-photos button').forEach(button => {
+    button.onclick = () => {
+      const image = button.querySelector('img');
+      $('#large').src = image.src;
+      $('#original').href = image.src;
+      $('#large').alt = image.alt;
+      show('viewer');
+      $('#popTitle').textContent = image.alt;
+    };
+  });
 
   /* =======================================================
      GALLERY CONTROLS
      ======================================================= */
 
+  all('[data-slide]').forEach((button, index) => {
+    button.onclick = () => slide(index - i);
+  });
   $('#prev').onclick = () => slide(-1);
 
   $('#next').onclick = () => slide(1);
@@ -1188,10 +1171,12 @@ body{
   $('.gallery').onkeydown = e => {
 
     if (e.key === 'ArrowLeft') {
+      e.preventDefault();
       slide(-1);
     }
 
     if (e.key === 'ArrowRight') {
+      e.preventDefault();
       slide(1);
     }
 
@@ -1210,7 +1195,7 @@ body{
 
 
   /* =======================================================
-     ABSTRACT AND PANEL DETAILS
+     PANEL DETAILS
      ======================================================= */
 
   all('[data-pane]').forEach(b => {
@@ -1220,28 +1205,8 @@ body{
   });
 
 
-  /* =======================================================
-     UNIVERSITY CARDS AND VIEW ALL
-     ======================================================= */
-
-  all('[data-filter]').forEach(b => {
-
-    b.onclick = () => {
-
-      filter.value = b.dataset.filter;
-
-      applyFilter();
-
-      show('archive');
-
-    };
-
-  });
-
-
-  /* Dropdown filter */
-
   filter.onchange = applyFilter;
+  applyFilter();
 
 
   /* =======================================================
