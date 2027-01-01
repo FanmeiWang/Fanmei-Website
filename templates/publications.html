@@ -842,7 +842,7 @@ body > .site-footer {
            border:1px solid #d7bc8e;
            border-radius:14px;
            overflow:hidden;
-           background:#fff;
+           background:#fffdf8;
          ">
 
   <div class="fp-head">
@@ -857,19 +857,26 @@ body > .site-footer {
     display:flex;
     flex-wrap:wrap;
     align-items:center;
-    gap:14px;
-    padding:16px 22px;
+    gap:18px;
+    padding:24px 30px;
   ">
 
     <div style="flex:1 1 34rem;min-width:0;">
 
+      <!-- Report Title -->
       <h3 style="
         margin:0;
-        font-size:1rem;
+        font-size:22px !important;
+        font-weight:700 !important;
+        line-height:1.5;
         color:#292f33;
       ">
 
-        <span style="color:#805815;">
+        <span style="
+          color:#805815;
+          font-size:22px !important;
+          font-weight:700;
+        ">
           {{ r.year }} ·
         </span>
 
@@ -877,33 +884,44 @@ body > .site-footer {
 
       </h3>
 
+      <!-- Authors and Institution -->
       <p style="
-        margin:5px 0 0;
-        font-size:.93rem;
-        color:#4f555b;
-        line-height:1.5;
+        margin:10px 0 0;
+        font-size:20px !important;
+        font-weight:400;
+        color:#343e47;
+        line-height:1.65;
       ">
 
         {{ r.authors }}
 
         <br>
 
-        <em>{{ r.institution }}</em>
+        <em style="
+          font-size:20px !important;
+          font-style:italic;
+          color:#4f555b;
+        ">
+          {{ r.institution }}
+        </em>
 
       </p>
 
     </div>
 
+    <!-- Full Report PDF -->
     <a href="{{ r.pdf }}"
        target="_blank"
        rel="noopener noreferrer"
        style="
          background:#292f33;
          color:#f6d59a;
-         padding:11px 16px;
+         padding:13px 20px;
          border-radius:8px;
+         font-size:17px !important;
          font-weight:700;
          text-decoration:none;
+         white-space:nowrap;
        ">
 
       Full report (PDF) ↗
